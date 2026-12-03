@@ -1,5 +1,5 @@
 // Στοχαστικά Α΄ Λυκείου: σκηνή WebXR για Magic Leap 2, Meta Quest 3 και tablet Samsung (Maths---AR)
-// Οι 8 καταστάσεις αντιστοιχούν στα 8 αρχεία GeoGebra «Στοχαστικά Α΄ Λυκείου - 01 … 08» (ίδια δεδομένα, παράμετροι, κείμενα και χρώματα).
+// Οι 10 καταστάσεις αντιστοιχούν στα 10 αρχεία GeoGebra «Στοχαστικά Α΄ Λυκείου - 01 … 10» (ίδια δεδομένα, παράμετροι, κείμενα και χρώματα).
 // Πολλαπλό βιβλίο: Ρεκούμης (Στατιστική, Πιθανότητες) και Πουκαμισάς (Στατιστική, Πιθανότητες).
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
@@ -178,45 +178,75 @@ const STATES = [
     },
   },
   {
-    id: 'tria', short: 'Τρία ενδεχόμενα', title: 'Τρία ενδεχόμενα: η πιθανότητα της ένωσης P(A ∪ B ∪ Γ)',
-    params: [{ key: 'nA', label: 'N(A) Αγγλικά', min: 0, max: 60, step: 1, val: 40 }, { key: 'nB', label: 'N(B) Γαλλικά', min: 0, max: 60, step: 1, val: 35 }, { key: 'nG', label: 'N(Γ) Γερμανικά', min: 0, max: 60, step: 1, val: 30 },
-      { key: 'nAB', label: 'N(A ∩ B)', min: 0, max: 60, step: 1, val: 15 }, { key: 'nAG', label: 'N(A ∩ Γ)', min: 0, max: 60, step: 1, val: 12 }, { key: 'nBG', label: 'N(B ∩ Γ)', min: 0, max: 60, step: 1, val: 10 }, { key: 'nABG', label: 'N(A ∩ B ∩ Γ)', min: 0, max: 60, step: 1, val: 5 }],
+    id: 'problima', short: 'Πρόβλημα', title: 'Λογισμός πιθανοτήτων: από τις P(A), P(B), P(A ∪ B) στις υπόλοιπες πιθανότητες',
+    params: [{ key: 'pa', label: 'P(A) σε % (μπάσκετ)', min: 0, max: 100, step: 1, val: 60 }, { key: 'pb', label: 'P(B) σε % (βόλεϊ)', min: 0, max: 100, step: 1, val: 45 }, { key: 'pu', label: 'P(A ∪ B) σε % (τουλάχιστον ένα)', min: 0, max: 100, step: 1, val: 80 }],
     compute(P) {
-      const { nA, nB, nG, nAB, nAG, nBG, nABG } = P;
-      const oA = nA - nAB - nAG + nABG, oB = nB - nAB - nBG + nABG, oG = nG - nAG - nBG + nABG, xAB = nAB - nABG, xAG = nAG - nABG, xBG = nBG - nABG;
-      const U = nA + nB + nG - nAB - nAG - nBG + nABG, nO = 100 - U; const ok = [oA, oB, oG, xAB, xAG, xBG, nO].every(v => v >= 0);
-      const R = 215, cA = [440, 250], cB = [700, 250], cG = [570, 450];
+      const { pa, pb, pu } = P; const pin = pa + pb - pu; const ok = pin >= 0 && pin <= Math.min(pa, pb); const a1 = pa - pin, b1 = pb - pin, pn = 100 - pu;
+      const pl = 60, pr = 1140, X = v => pl + v / 100 * (pr - pl), yt = 300, yb = 420;
       const op = chart((g) => {
-        [[cA, CB], [cB, CO], [cG, CG]].forEach(([c, col]) => { g.strokeStyle = col; g.lineWidth = 5; g.beginPath(); g.arc(c[0], c[1], R, 0, 2 * PI); g.stroke(); });
-        T(g, 'A', cA[0] - R + 10, cA[1] - R + 20, 38, CB); T(g, 'B', cB[0] + R - 30, cB[1] - R + 20, 38, CO); T(g, 'Γ', cG[0], cG[1] + R + 38, 38, CG, 'center');
-        [[oA, 350, 180], [oB, 790, 180], [oG, 570, 560], [xAB, 570, 140], [xAG, 450, 410], [xBG, 690, 410], [nABG, 570, 320]].forEach(([v, x, y]) => T(g, String(v), x, y, 40, CN, 'center'));
-        T(g, 'Καμία γλώσσα: ' + nO, 1110, 690, 28, CK, 'right');
+        const seg = (x0, x1, col, a) => { if (x1 > x0) { g.fillStyle = col + a; g.fillRect(X(x0), yt, X(x1) - X(x0), yb - yt); } };
+        seg(0, a1, CB, '80'); seg(a1, a1 + pin, CP, '90'); seg(a1 + pin, a1 + pin + b1, CO, '80'); seg(pu, 100, CK, '40');
+        g.strokeStyle = CN; g.lineWidth = 5; g.strokeRect(X(0), yt, X(100) - X(0), yb - yt);
+        T(g, 'Μόνο Α: ' + fmt(a1) + '%', X(0) + 6, yb + 40, 28, CB); T(g, 'Α ∩ Β: ' + fmt(pin) + '%', X(Math.max(a1, 0)) + 6, yb + 80, 28, CP); T(g, 'Μόνο Β: ' + fmt(b1) + '%', X(a1 + pin) + 6, yb + 120, 28, CO); T(g, 'Κανένα: ' + fmt(pn) + '%', X(100), yb + 40, 28, CK, 'right');
+        T(g, 'Ράβδος πιθανότητας: το 100% είναι ο δειγματικός χώρος Ω', pl, 220, 30, CK);
       });
-      const lines = [{ t: 'P(A∪B∪Γ) = P(A) + P(B) + P(Γ) − P(A∩B) − P(A∩Γ) − P(B∩Γ) + P(A∩B∩Γ)', c: CN },
-        { t: '= (' + nA + ' + ' + nB + ' + ' + nG + ' − ' + nAB + ' − ' + nAG + ' − ' + nBG + ' + ' + nABG + ')/100 = ' + U + '/100 = ' + fmt(U / 100), c: CO },
-        { t: 'P(καμία γλώσσα) = 1 − P(A∪B∪Γ) = ' + fmt(1 - U / 100), c: CK }, { t: ok ? 'Τα δεδομένα είναι συνεπή: όλες οι περιοχές έχουν μη αρνητικό πλήθος.' : 'Τα δεδομένα δεν είναι συνεπή: κάποια περιοχή έχει αρνητικό πλήθος.', c: ok ? CK : CR }];
-      return { formula: 'Σύνολο: 100 μαθητές', ops: [op], lines, lines3: lines };
+      const f = v => fmt(Math.round(v * 10) / 1000);
+      const lines = [{ t: 'P(A∩B) = P(A) + P(B) − P(A∪B) = ' + f(pa) + ' + ' + f(pb) + ' − ' + f(pu) + ' = ' + f(pin), c: CP }, { t: 'P(A−B) = P(A) − P(A∩B) = ' + f(pa) + ' − ' + f(pin) + ' = ' + f(a1) + '    P(B−A) = ' + f(b1), c: CB },
+        { t: 'P(ακριβώς ένα) = P(A−B) + P(B−A) = ' + f(a1 + b1), c: CO }, { t: 'P(κανένα) = 1 − P(A∪B) = ' + f(pn), c: CK },
+        { t: ok ? 'Τα δεδομένα είναι συνεπή: 0 ≤ P(A∩B) ≤ min{P(A), P(B)}.' : 'Τα δεδομένα δεν είναι συνεπή: η P(A∩B) βγαίνει αρνητική ή μεγαλύτερη από τη μικρότερη των P(A), P(B).', c: ok ? CN : CR }];
+      return { formula: 'P(A∪B) = P(A) + P(B) − P(A∩B)', ops: [op], lines, lines3: lines };
     },
   },
   {
-    id: 'ogive', short: 'Αθροιστική', title: 'Πολύγωνο αθροιστικών σχετικών συχνοτήτων και τεταρτημόρια',
-    params: [1, 2, 3, 4, 5].map((i, k) => ({ key: 'f' + i, label: 'Συχνότητα της κλάσης [' + 20 * (i - 1) + ', ' + 20 * i + ')', min: 0, max: 40, step: 1, val: [6, 14, 22, 12, 6][k] })),
+    id: 'stathmes', short: 'Στάθμες', title: 'Σχέση εξάρτησης ποσοτικού και κατηγορικού χαρακτηριστικού: ώρες ύπνου ανά στάθμη',
+    params: [{ key: 's', label: 'Ένταση της σχέσης', min: 0, max: 1.5, step: 0.1, val: 1 }],
     compute(P) {
-      const f = [P.f1, P.f2, P.f3, P.f4, P.f5]; const N = Math.max(1, sum(f)); const Fc = f.map((_, i) => 100 * sum(f.slice(0, i + 1)) / N); const Fp = Fc.map((_, i) => (i ? Fc[i - 1] : 0));
-      const qf = p => { for (let i = 0; i < 5; i++) if (Fp[i] <= p && p < Fc[i]) return { i: i + 1, v: 20 * i + 20 * (p - Fp[i]) / (Fc[i] - Fp[i]) }; return { i: 5, v: 100 }; };
-      const Q = [25, 50, 75].map(qf);
-      const pl = 120, pr = 1100, pt = 60, pb = 600, X = v => pl + v / 100 * (pr - pl), Y = v => pb - v / 100 * (pb - pt);
+      const dd = [-1.2, -0.8, -0.5, -0.3, -0.1, 0.1, 0.3, 0.5, 0.8, 1.2], ef = [0.7, 0.3, -0.3, -0.9], nm = ['Καθόλου', 'Σπάνια', 'Συχνά', 'Καθημερινά'], cl = [CG, CB, CO, CR];
+      const V = ef.map(e => dd.map(d => 7.4 + P.s * e + d)); const ms = V.map(med); const all = med(V.flat()); const spread = Math.max(...ms) - Math.min(...ms);
+      const lo = 4.5, hi = 10, pl = 300, pr = 1150, X = v => pl + (v - lo) / (hi - lo) * (pr - pl), y0 = 640;
       const op = chart((g) => {
-        axisX(g, 0, 100, pl, pr, pb, 20); axisY(g, 0, 100, pt, pb, pl, 10);
-        Q.forEach((q, k) => { const c = k === 1 ? CP : CB; const p = [25, 50, 75][k]; L(g, pl, Y(p), X(q.v), Y(p), c, 4, [12, 9]); L(g, X(q.v), Y(p), X(q.v), pb, c, 4, [12, 9]); });
-        g.strokeStyle = CN; g.lineWidth = 7; g.beginPath(); g.moveTo(X(0), Y(0)); Fc.forEach((v, i) => g.lineTo(X(20 * (i + 1)), Y(v))); g.stroke();
-        D(g, X(0), Y(0), 9, CN, CN); Fc.forEach((v, i) => D(g, X(20 * (i + 1)), Y(v), 9, CN, CN));
-        T(g, 'Χρόνος μελέτης (σε λεπτά)', (pl + pr) / 2, pb + 62, 26, CN, 'center'); T(g, 'Αθροιστική σχετική συχνότητα F (%)', pl + 14, pt - 24, 26, CN);
+        axisX(g, lo, hi, pl, pr, y0, 0.5); L(g, X(all), 60, X(all), y0, CK, 3, [10, 8]);
+        V.forEach((row, i) => { const y = 150 + i * 140; row.forEach(v => D(g, X(v), y, 11, cl[i])); L(g, X(ms[i]), y - 40, X(ms[i]), y + 40, CN, 7); T(g, nm[i], 40, y, 30, cl[i]); });
       });
-      const nm = ['Q₁', 'Q₂ = δ', 'Q₃'], pp = [25, 50, 75];
-      const lines = Q.map((q, k) => ({ t: nm[k] + ' = ' + 20 * (q.i - 1) + ' + 20·(' + pp[k] + ' − ' + fmt(Fp[q.i - 1]) + ')/(' + fmt(Fc[q.i - 1]) + ' − ' + fmt(Fp[q.i - 1]) + ') = ' + fmt(q.v), c: k === 1 ? CP : CB }));
-      lines.push({ t: 'IQR = Q₃ − Q₁ = ' + fmt(Q[2].v - Q[0].v) + '    N = ' + N, c: CN });
-      return { formula: 'Γραμμική παρεμβολή μέσα στην κλάση όπου η F φτάνει το p%', ops: [op], lines, lines3: lines };
+      const lines = ms.map((m, i) => ({ t: nm[i] + ': δ = ' + fmt(m) + ' ώρες', c: cl[i] }));
+      lines.push({ t: 'Μέγιστη διαφορά διαμέσων: ' + fmt(spread) + ' ώρες', c: CN }, { t: spread < 0.15 ? 'Οι διάμεσοι σχεδόν ταυτίζονται: δεν φαίνεται σχέση.' : 'Οι διάμεσοι διαφέρουν: στο δείγμα φαίνεται σχέση.', c: CK }, { t: 'Η σχέση στο δείγμα δεν αποδεικνύει ότι το ένα χαρακτηριστικό προκαλεί το άλλο.', c: CK });
+      return { formula: 'Ποσοτικό: ώρες ύπνου. Κατηγορικό: συχνότητα κατανάλωσης ποτών.', ops: [op], lines, lines3: lines.slice(0, 5) };
+    },
+  },
+  {
+    id: 'mad', short: 'Διασπορά', title: 'Μέση απόλυτη απόκλιση, διασπορά και τυπική απόκλιση: τα τετράγωνα των αποκλίσεων',
+    params: [{ key: 't', label: 'Η πέμπτη θερμοκρασία x5 (σε °C)', min: 18, max: 34, step: 1, val: 26 }],
+    compute(P) {
+      const xs = [5, 8, 14, 17, P.t]; const mu = mean(xs); const dv = xs.map(v => v - mu); const sa = sum(dv.map(Math.abs)), ss = sum(dv.map(v => v * v)); const mab = sa / 5, vr = ss / 5, sg = Math.sqrt(vr);
+      const lo = 0, hi = 40, pl = 70, pr = 1150, u = (pr - pl) / (hi - lo), X = v => pl + (v - lo) * u, y0 = 650; const cl = [CB, CO, CG, CP, CR];
+      const op = chart((g) => {
+        xs.forEach((v, i) => { const a = Math.abs(dv[i]) * u; const x1 = Math.min(X(v), X(mu)); g.fillStyle = cl[i] + '38'; g.fillRect(x1, y0 - a, Math.abs(X(v) - X(mu)), a); g.strokeStyle = cl[i]; g.lineWidth = 3; g.strokeRect(x1, y0 - a, Math.abs(X(v) - X(mu)), a); });
+        axisX(g, lo, hi, pl, pr, y0, 5); L(g, X(mu), 60, X(mu), y0, CK, 3, [10, 8]);
+        xs.forEach(v => D(g, X(v), y0, 10, CN)); D(g, X(mu), y0, 14, '#F4B400');
+      });
+      const lines = xs.map((v, i) => ({ t: 'x' + (i + 1) + ' = ' + fmt(v) + '    d' + (i + 1) + ' = ' + fmt(dv[i]) + '    |d' + (i + 1) + '| = ' + fmt(Math.abs(dv[i])) + '    d' + (i + 1) + '² = ' + fmt(dv[i] ** 2), c: cl[i] }));
+      lines.push({ t: 'x̄ = ' + fmt(sum(xs)) + '/5 = ' + fmt(mu), c: CN }, { t: 'MAD = Σ|di|/ν = ' + fmt(sa) + '/5 = ' + fmt(mab), c: CO }, { t: 's² = Σdi²/ν = ' + fmt(ss) + '/5 = ' + fmt(vr), c: CB }, { t: 's = √' + fmt(vr) + ' ≈ ' + fmt(sg), c: CP });
+      return { formula: 'Κάθε τετράγωνο έχει εμβαδόν di². Η διασπορά είναι ο μέσος όρος των εμβαδών.', ops: [op], lines, lines3: lines.slice(5) };
+    },
+  },
+  {
+    id: 'sygkrisi', short: 'Σύγκριση', title: 'Ερμηνεία πολλαπλών θηκογραμμάτων: ταχύτητες αυτοκινήτων και όριο 50 km/h',
+    params: [{ key: 'm', label: 'Μετατόπιση της πόλης Β (σε km/h)', min: -10, max: 10, step: 1, val: 0 }, { key: 'k', label: 'Συντελεστής διασποράς της πόλης Β', min: 0.5, max: 2, step: 0.1, val: 1 }],
+    compute(P) {
+      const A = [38, 42, 44, 45, 47, 48, 49, 50, 51, 52, 53, 55, 57, 60, 68], B0s = [40, 43, 45, 46, 47, 48, 48, 49, 50, 50, 51, 52, 53, 54, 56]; const mb = mean(B0s); const B = B0s.map(v => mb + P.k * (v - mb) + P.m);
+      const lo = 25, hi = 105, pl = 70, pr = 1150, X = v => pl + (v - lo) / (hi - lo) * (pr - pl), y0 = 650;
+      const qa = quart(A), qb = quart(B); const ia = qa.Q3 - qa.Q1, ib = qb.Q3 - qb.Q1; const eA = A.filter(v => v > 50).length, eB = B.filter(v => v > 50).length;
+      const draw = (g, q, yc, col, nm) => {
+        const iqr = q.Q3 - q.Q1, lf = q.Q1 - 1.5 * iqr, uf = q.Q3 + 1.5 * iqr, ins = q.s.filter(v => v >= lf && v <= uf), Lm = Math.min(...ins), Um = Math.max(...ins);
+        g.fillStyle = col + '40'; g.fillRect(X(q.Q1), yc - 60, X(q.Q3) - X(q.Q1), 120); g.strokeStyle = col; g.lineWidth = 4; g.strokeRect(X(q.Q1), yc - 60, X(q.Q3) - X(q.Q1), 120);
+        L(g, X(q.Q2), yc - 60, X(q.Q2), yc + 60, col, 8); L(g, X(Lm), yc, X(q.Q1), yc, col, 4); L(g, X(q.Q3), yc, X(Um), yc, col, 4); L(g, X(Lm), yc - 26, X(Lm), yc + 26, col, 4); L(g, X(Um), yc - 26, X(Um), yc + 26, col, 4);
+        q.s.filter(v => v < lf || v > uf).forEach(v => D(g, X(v), yc, 12, CR)); T(g, nm, 70, yc - 85, 30, col);
+      };
+      const op = chart((g) => { axisX(g, lo, hi, pl, pr, y0, 5); draw(g, qa, 240, CB, 'Αθήνα (A)'); draw(g, qb, 470, CO, 'Θεσσαλονίκη (B)'); L(g, X(50), 100, X(50), y0, CR, 5, [14, 10]); T(g, 'Όριο 50 km/h', X(50) + 12, 90, 26, CR); });
+      const more = (a, b) => (a > b ? 'η πόλη Α' : b > a ? 'η πόλη Β' : 'και οι δύο ίδια');
+      const lines = [{ t: 'δΑ = ' + fmt(qa.Q2) + '    IQRΑ = ' + fmt(ia), c: CB }, { t: 'δΒ = ' + fmt(qb.Q2) + '    IQRΒ = ' + fmt(ib), c: CO },
+        { t: 'α. Πάνω από το όριο: Α ' + eA + ' από 15, Β ' + eB + ' από 15', c: CN }, { t: 'β. Μεγαλύτερη μεταβλητότητα (IQR): ' + more(ia, ib), c: CN }, { t: 'γ. Μεγαλύτερη διάμεσος: ' + more(qa.Q2, qb.Q2), c: CN }];
+      return { formula: 'Σύγκριση θέσης (δ) και μεταβλητότητας (IQR) ανά κατηγορία', ops: [op], lines, lines3: lines };
     },
   },
 ];
