@@ -673,7 +673,13 @@ function resetView() {
 async function startXR(kind) {
   if (renderer.xr.isPresenting) return;
   try {
-    const session = await navigator.xr.requestSession(kind, { optionalFeatures: ['local-floor', 'hand-tracking'] });
+    // ο browser των Quest απορρίπτει περιστασιακά τη συνεδρία με NotSupportedError: δοκιμάζουμε πρώτα με 'local-floor', μετά χωρίς καμία προαιρετική ρύθμιση
+    let session = null, lastErr = null;
+    for (const opt of [{ optionalFeatures: ['local-floor'] }, {}]) {
+      try { session = await navigator.xr.requestSession(kind, opt); break; }
+      catch (e) { lastErr = e; if (e && e.name !== 'NotSupportedError') break; }
+    }
+    if (!session) throw lastErr || new Error('requestSession');
     let ref = 'local-floor';
     try { await session.requestReferenceSpace('local-floor'); } catch { ref = 'local'; }
     renderer.xr.setReferenceSpaceType(ref);
@@ -690,7 +696,7 @@ async function startXR(kind) {
     scene.background = opaque ? new THREE.Color(kind === 'immersive-vr' ? 0x9fc4e8 : 0x0e1420) : null;
     session.addEventListener('end', () => { xrKind = ''; resetView(); });
   } catch (err) {
-    note.textContent = 'Δεν ξεκίνησε η λειτουργία ' + (kind === 'immersive-ar' ? 'AR' : 'VR') + ': ' + (err.message || err);
+    note.textContent = 'Δεν ξεκίνησε η λειτουργία ' + (kind === 'immersive-ar' ? 'AR' : 'VR') + ' (' + (err.name || 'σφάλμα') + '): ' + (err.message || err);
     note.style.display = 'block';
   }
 }
