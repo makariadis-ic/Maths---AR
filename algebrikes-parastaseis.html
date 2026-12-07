@@ -34,7 +34,7 @@
 <body>
 <div id="ui">
   <div id="top">
-    <h1>Αλγεβρικές παραστάσεις<small>Κέντρο Καινοτομίας Θεσσαλίας, Μαθηματικά Β΄ Γυμνασίου</small></h1>
+    <h1>Αλγεβρικές παραστάσεις<small>Μαθηματικά Β΄ Γυμνασίου</small></h1>
     <a class="topback" href="index.html">‹ Πίσω στην αρχική</a>
     <select id="sel" aria-label="Σκηνή"></select>
     <button id="bAR" class="go" disabled>AR (tablet)</button>
@@ -231,7 +231,7 @@ let ctlHits=[];ctlMesh.visible=false;
 function drawInfo(){
   const x=infoCv.getContext('2d');x.fillStyle=C.panel;x.fillRect(0,0,1100,300);
   x.fillStyle=C.ink;x.font='700 26px system-ui,Arial,sans-serif';x.textBaseline='top';
-  x.fillText(cur().n,24,16);x.fillStyle=C.dim;x.font='400 18px system-ui,Arial,sans-serif';x.fillText('Κέντρο Καινοτομίας Θεσσαλίας, Μαθηματικά Β΄ Γυμνασίου, '+cur().sec,24,50);
+  x.fillText(cur().n,24,16);x.fillStyle=C.dim;x.font='400 18px system-ui,Arial,sans-serif';x.fillText('Μαθηματικά Β΄ Γυμνασίου, '+cur().sec,24,50);
   let y=88;cur().info(vals()).forEach(([t,c,s=1])=>{x.fillStyle=c;x.font='700 '+Math.round(26*s)+'px system-ui,Arial,sans-serif';x.fillText(t,24,y);y+=Math.round(26*s)+16;});
   infoTex.needsUpdate=true;
 }

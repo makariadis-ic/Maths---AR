@@ -391,7 +391,7 @@ export function start() {
   // ------------------------------------------------------------------ Περιβάλλον DOM (υπολογιστής και tablet)
   const ui = document.getElementById('ui');
   const uiTitle = ui.querySelector('#ui-title'), uiSub = ui.querySelector('#ui-sub'), uiStates = ui.querySelector('#ui-states'), uiParams = ui.querySelector('#ui-params'), uiInfo = ui.querySelector('#ui-info');
-  uiSub.textContent = 'Κέντρο Καινοτομίας Θεσσαλίας, Στοχαστικά Α΄ Λυκείου, πολλαπλό βιβλίο (Ρεκούμης, Πουκαμισάς)';
+  uiSub.textContent = 'Στοχαστικά Α΄ Λυκείου, πολλαπλό βιβλίο (Ρεκούμης, Πουκαμισάς)';
   STATES.forEach((s, i) => { const b = document.createElement('button'); b.textContent = s.short; b.dataset.i = i; b.onclick = () => setState(i); uiStates.appendChild(b); });
   let sliderEls = [];
   function buildUIParams() {

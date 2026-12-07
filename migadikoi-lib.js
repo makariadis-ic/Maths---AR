@@ -368,7 +368,7 @@ export function start() {
   // ------------------------------------------------------------------ Περιβάλλον DOM (υπολογιστής και tablet)
   const ui = document.getElementById('ui');
   const uiTitle = ui.querySelector('#ui-title'), uiSub = ui.querySelector('#ui-sub'), uiStates = ui.querySelector('#ui-states'), uiParams = ui.querySelector('#ui-params'), uiInfo = ui.querySelector('#ui-info'), uiAnim = ui.querySelector('#ui-anim');
-  uiSub.textContent = 'Κέντρο Καινοτομίας Θεσσαλίας, Γ΄ Λυκείου, Μιγαδικοί αριθμοί';
+  uiSub.textContent = 'Γ΄ Λυκείου, Μιγαδικοί αριθμοί';
   STATES.forEach((s, i) => { const b = document.createElement('button'); b.textContent = s.short; b.dataset.i = i; b.onclick = () => setState(i); uiStates.appendChild(b); });
   let sliderEls = [];
   function buildUIParams() {

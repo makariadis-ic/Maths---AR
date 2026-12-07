@@ -52,7 +52,7 @@ const L = (t, c) => ({ t, c });
 const sg = (v, nz = '') => (v > 0 ? ' + ' + fmtN(v) : v < 0 ? ' − ' + fmtN(-v) : nz);
 const cmpS = (x, y) => (x < y ? '<' : x > y ? '>' : '=');
 const IV = (lo, hi, cl, cr) => (cl ? '[' : '(') + fmtN(lo) + (Number.isInteger(lo) && Number.isInteger(hi) ? ', ' : '; ') + fmtN(hi) + (cr ? ']' : ')');
-const TSUB = 'Κέντρο Καινοτομίας Θεσσαλίας, Άλγεβρα Α΄ Λυκείου, Ανισότητες';
+const TSUB = 'Άλγεβρα Α΄ Λυκείου, Ανισότητες';
 
 const STATES = [
   // ---------------------------------------------------------------- 01
