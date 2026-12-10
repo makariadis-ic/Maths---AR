@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Τρίγωνα - Α΄ Λυκείου, Γεωμετρία, Κεφάλαιο 3</title>
+<style>
+  :root{ --blue:#1565C0; --green:#2E7D32; --red:#C62828; --purple:#6A1B9A; --teal:#00897B; --orange:#E65100; --ink:#1f2933; --mut:#64748B; }
+  *{ box-sizing:border-box; }
+  html,body{ margin:0; height:100%; overflow:hidden; background:#eef2f7; font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif; color:var(--ink); }
+  #c{ position:fixed; left:0; width:100%; display:block; touch-action:none; }
+  #ui{ position:fixed; inset:0; pointer-events:none; display:flex; flex-direction:column; justify-content:space-between; }
+  header{ pointer-events:auto; display:flex; align-items:center; gap:12px; padding:10px 14px; background:rgba(255,255,255,.92); border-bottom:1px solid #d5dde8; }
+  header a{ color:var(--blue); text-decoration:none; font-weight:600; }
+  header h1{ font-size:16px; margin:0; flex:1; font-weight:650; }
+  button{ font:inherit; cursor:pointer; border:1px solid #b9c6d6; background:#fff; color:var(--ink); padding:8px 14px; border-radius:8px; }
+  button:hover{ background:#f1f5fa; }
+  button.primary{ background:var(--blue); color:#fff; border-color:var(--blue); font-weight:600; }
+  button:disabled{ opacity:.45; cursor:default; }
+  footer{ pointer-events:auto; background:rgba(255,255,255,.94); border-top:1px solid #d5dde8; padding:10px 14px calc(10px + env(safe-area-inset-bottom)); display:grid; gap:8px; }
+  #tabs{ display:flex; gap:6px; flex-wrap:wrap; }
+  #tabs button{ padding:6px 10px; font-size:13px; }
+  #tabs button.on{ background:var(--blue); color:#fff; border-color:var(--blue); }
+  #ctl{ display:flex; align-items:center; gap:10px; }
+  #ctl label{ font-size:14px; white-space:nowrap; }
+  #u{ flex:1; accent-color:var(--orange); min-width:80px; }
+  #info{ font-size:15px; line-height:1.45; min-height:3.2em; }
+  #info div{ font-variant-numeric:tabular-nums; }
+  #info .t{ font-weight:650; }
+  #msg{ font-size:13px; color:var(--mut); }
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div id="ui">
+  <header>
+    <a href="index.html">Πίνακας σεναρίων</a>
+    <h1 id="title">Τρίγωνα</h1>
+    <button id="enter" class="primary" disabled>Έναρξη AR</button>
+  </header>
+  <footer id="dom">
+    <div id="tabs"></div>
+    <div id="ctl">
+      <button id="play">Παύση</button>
+      <label for="u" id="ulab">Μεταβολή</label>
+      <input id="u" type="range" min="0" max="1000" value="300">
+    </div>
+    <div id="info"></div>
+    <div id="msg"></div>
+  </footer>
+</div>
+
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/"
+} }
+</script>
+<script type="module">
+import * as THREE from 'three';
+import { Line2 } from 'three/addons/lines/Line2.js';
+import { LineMaterial } from 'three/addons/lines/LineMaterial.js';
+import { LineGeometry } from 'three/addons/lines/LineGeometry.js';
+
+/* ---------- Σταθερές ---------- */
+// Χρώματα ίδια με τις εφαρμογές GeoGebra του σεναρίου
+const COL={ blue:0x1565C0, green:0x2E7D32, red:0xC62828, purple:0x6A1B9A, teal:0x00897B, orange:0xE65100,
+  grey:0x64748B, pt:0x263238, wood:0xA1887F, brown:0x6D4C41, gold:0xF9A825, sky:0x42A5F5, ground:0xD7CCC8, wall:0x90A4AE, belt:0x37474F };
+const HEX=c=>'#'+c.toString(16).padStart(6,'0');
+const D2R=Math.PI/180, R2D=180/Math.PI;
+const fmt=(x,n=1)=>{ const s=(Math.abs(x)<0.5*Math.pow(10,-n)?0:x).toFixed(n).replace('.',','); return s.startsWith('-')?'−'+s.slice(1):s; };   // υποδιαστολή
+const deg=(r,n=1)=>fmt(r*R2D,n)+'°';
+
+/* ---------- Σκηνή three.js ---------- */
+const canvas=document.getElementById('c');
+const renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:true});
+renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+renderer.xr.enabled=true;
+renderer.xr.setReferenceSpaceType('local-floor');
+const scene=new THREE.Scene();
+scene.background=new THREE.Color(0xeef2f7);
+const camera=new THREE.PerspectiveCamera(45,innerWidth/innerHeight,0.05,60);
+camera.position.set(0,0,5.2);
+scene.add(new THREE.HemisphereLight(0xffffff,0x8899aa,1.15));
+const sun=new THREE.DirectionalLight(0xffffff,1.1); sun.position.set(2,5,4); scene.add(sun);
+
+const root=new THREE.Group();        // ολόκληρη η σκηνή
+scene.add(root);
+const fig=new THREE.Group();         // το περιεχόμενο της τρέχουσας σκηνής
+root.add(fig);
+
+/* ---------- Βοηθητικά σχεδίασης ---------- */
+const V=(x,y,z=0)=>new THREE.Vector3(x,y,z);
+const lineMats=[];
+function lmat(color,w,dashed=false){
+  const m=new LineMaterial({color,linewidth:w,worldUnits:true,dashed,dashSize:0.06,gapSize:0.05,transparent:true});
+  m.resolution.set(innerWidth,innerHeight); lineMats.push(m); return m;
+}
+function mkLine(color,w=0.018,dashed=false){
+  const g=new LineGeometry(); g.setPositions([0,0,0,0,0,0]);
+  const l=new Line2(g,lmat(color,w,dashed)); l.frustumCulled=false; fig.add(l); return l;
+}
+function setLine(l,pts){
+  const a=[]; pts.forEach(p=>a.push(p.x,p.y,p.z||0));
+  if(a.length<6) a.push(a[0],a[1],a[2]);
+  l.geometry.dispose(); const g=new LineGeometry(); g.setPositions(a); l.geometry=g;
+  if(l.material.dashed) l.computeLineDistances();
+}
+// Κύκλος σε οριζόντιο επίπεδο (έδαφος, άξονες x και z)
+function ringPts(c,r,n=96){ const o=[]; for(let i=0;i<=n;i++){ const a=2*Math.PI*i/n; o.push(V(c.x+r*Math.cos(a),c.y,c.z+r*Math.sin(a))); } return o; }
+function mat(color,op=1){ return new THREE.MeshStandardMaterial({color,roughness:.6,metalness:0,transparent:op<1,opacity:op,side:THREE.DoubleSide,depthWrite:op>=1}); }
+function mesh(geom,color,op=1){ const m=new THREE.Mesh(geom,mat(color,op)); fig.add(m); return m; }
+function dot(color,r=0.035){ return mesh(new THREE.SphereGeometry(r,20,14),color); }
+// Κύλινδρος από το σημείο a στο σημείο b
+function cyl(color,r=0.03){ return mesh(new THREE.CylinderGeometry(r,r,1,20),color); }
+const YUP=V(0,1,0);
+function setCyl(m,a,b){ const d=b.clone().sub(a), L=Math.max(d.length(),1e-6); m.position.copy(a).addScaledVector(d,.5); m.scale.set(1,L,1); m.quaternion.setFromUnitVectors(YUP,d.multiplyScalar(1/L)); }
+function box(w,h,d,color,op=1){ return mesh(new THREE.BoxGeometry(w,h,d),color,op); }
+// Επίπεδο τετράπλευρο με κορυφές p0..p3 (διάφανο)
+function quad(color,op=.18){ const m=mesh(new THREE.BufferGeometry(),color,op); m.renderOrder=2; return m; }
+function setQuad(m,p){ const v=[p[0],p[1],p[2],p[0],p[2],p[3]].flatMap(q=>[q.x,q.y,q.z]); m.geometry.dispose(); const g=new THREE.BufferGeometry(); g.setAttribute('position',new THREE.Float32BufferAttribute(v,3)); g.computeVertexNormals(); m.geometry=g; }
+function tri(color,op=.3){ const m=mesh(new THREE.BufferGeometry(),color,op); m.renderOrder=2; return m; }
+function setTri(m,a,b,c){ const v=[a,b,c].flatMap(q=>[q.x,q.y,q.z]); m.geometry.dispose(); const g=new THREE.BufferGeometry(); g.setAttribute('position',new THREE.Float32BufferAttribute(v,3)); g.computeVertexNormals(); m.geometry=g; }
+const labelTex=new Map();
+function label(text,color=COL.pt,size=0.2){
+  const key=text+color; let t=labelTex.get(key);
+  if(!t){
+    const c=document.createElement('canvas'); c.width=c.height=128; const x=c.getContext('2d');
+    x.font='bold 84px system-ui,Arial'; x.textAlign='center'; x.textBaseline='middle';
+    x.lineWidth=14; x.strokeStyle='rgba(255,255,255,.95)'; x.strokeText(text,64,70);
+    x.fillStyle=HEX(color); x.fillText(text,64,70);
+    t=new THREE.CanvasTexture(c); t.colorSpace=THREE.SRGBColorSpace; labelTex.set(key,t);
+  }
+  const s=new THREE.Sprite(new THREE.SpriteMaterial({map:t,transparent:true,depthTest:false}));
+  s.scale.set(size,size,1); s.renderOrder=10; fig.add(s); return s;
+}
+// Ετικέτα με πολλούς χαρακτήρες (π.χ. «ΚΑ = 70,4 m»)
+function wlabel(color=COL.pt,h=0.13){
+  const c=document.createElement('canvas'); c.width=1024; c.height=128;
+  const t=new THREE.CanvasTexture(c); t.colorSpace=THREE.SRGBColorSpace;
+  const s=new THREE.Sprite(new THREE.SpriteMaterial({map:t,transparent:true,depthTest:false})); s.renderOrder=11; fig.add(s);
+  s.userData.txt=null;
+  s.set=(txt,p)=>{ if(txt!==s.userData.txt){ s.userData.txt=txt; const x=c.getContext('2d'); x.clearRect(0,0,1024,128);
+      let f=64; x.font='bold '+f+'px system-ui,Arial'; const w=x.measureText(txt).width; if(w>990){ f=Math.floor(f*990/w); x.font='bold '+f+'px system-ui,Arial'; }
+      x.textAlign='center'; x.textBaseline='middle'; x.lineWidth=12; x.strokeStyle='rgba(255,255,255,.95)';
+      x.strokeText(txt,512,68); x.fillStyle=HEX(color); x.fillText(txt,512,68); t.needsUpdate=true; }
+    s.scale.set(h*8,h,1); s.position.copy(p); };
+  return s;
+}
+function Pt(name,color=COL.pt,r=0.035){ const d=dot(color,r), l=label(name,color===COL.pt?COL.pt:color); return {d,l,set(p,off){ d.position.copy(p); const o=off||V(0,.14,0); l.position.set(p.x+o.x,p.y+o.y,(p.z||0)+(o.z||0)+0.02); },vis(v){ d.visible=v; l.visible=v; },color(c){ d.material.color.setHex(c); }}; }
+// Σημάδι ορθής γωνίας στην κορυφή q, με πλευρές προς a και b
+function setRight(l,q,a,b,s=.1){ const e1=a.clone().sub(q).normalize().multiplyScalar(s), e2=b.clone().sub(q).normalize().multiplyScalar(s); setLine(l,[q.clone().add(e1),q.clone().add(e1).add(e2),q.clone().add(e2)]); }
+function dist(a,b){ return a.distanceTo(b); }
+
+/* ---------- Σκηνές ---------- */
+// Κάθε σκηνή: { title, init(), update(u) → [[κείμενο,χρώμα],…] }, u στο [0,1]
+// Προαιρετικά: w, h (πλάτος και ύψος που χωρούν στην οθόνη), cx, cy (κέντρο), pitch, yaw (αρχικός προσανατολισμός), ulab
+const S=[];
+
+// 0 Το αλφάδι στην πλαγιά (σταθμός 1): μονάδα 1 = 100 mm
+S.push({ title:'Το αλφάδι στην πλαγιά', ulab:'Κλίση εδάφους', w:4.8, h:4.0, cy:-0.08, init(){
+  const o={};
+  o.slab=box(4.4,0.3,0.5,COL.ground); o.gr=mkLine(COL.brown,.03); o.hz=mkLine(COL.grey,.012,true);
+  o.lAB=cyl(COL.wood,.045); o.lAG=cyl(COL.wood,.045); o.cr=cyl(COL.wood,.035);
+  o.ticks=[]; for(let i=-4;i<=4;i++) o.ticks.push(mkLine(COL.pt,.008));
+  o.str=mkLine(COL.red,.012); o.bob=mesh(new THREE.ConeGeometry(.07,.18,20),COL.gold);
+  o.ax=mkLine(COL.teal,.014,true); o.sq=mkLine(COL.teal,.01);
+  o.A=Pt('Α'); o.B=Pt('Β'); o.G=Pt('Γ'); o.M=Pt('Μ',COL.teal,.03); o.Mp=Pt('Μ΄',COL.red,.03); o.Sg=Pt('Σ',COL.red,.03);
+  return o; },
+  update(u,o){
+    const th=(-8+16*u)*D2R, c=Math.cos(th), s=Math.sin(th);
+    const M=V(0,-1.0,0), dir=V(c,s,0), nrm=V(-s,c,0);
+    const B=M.clone().addScaledVector(dir,-1), G=M.clone().addScaledVector(dir,1), A=M.clone().addScaledVector(nrm,Math.sqrt(2.4*2.4-1));
+    const D=A.clone().lerp(B,.5), E=A.clone().lerp(G,.5), Mp=D.clone().lerp(E,.5);
+    // σημείο Σ: η κατακόρυφος από το Α τέμνει τη δοκό ΔΕ
+    const t=(A.x-D.x)/(E.x-D.x), Sg=D.clone().lerp(E,t);
+    o.slab.position.copy(M).addScaledVector(nrm,-.17); o.slab.rotation.set(0,0,th);
+    setLine(o.gr,[M.clone().addScaledVector(dir,-2.2),M.clone().addScaledVector(dir,2.2)]);
+    setLine(o.hz,[V(-2.2,M.y,0),V(2.2,M.y,0)]);
+    setCyl(o.lAB,A,B); setCyl(o.lAG,A,G); setCyl(o.cr,D,E);
+    o.ticks.forEach((l,k)=>{ const i=k-4, p=Mp.clone().addScaledVector(dir,i*.025*4); setLine(l,[p.clone().addScaledVector(nrm,.04),p.clone().addScaledVector(nrm,(i%2===0?.12:.08))]); });
+    const W=A.clone().add(V(0,-1.75,0)); setLine(o.str,[A,W]); o.bob.position.copy(W).add(V(0,-.06,0)); o.bob.rotation.set(Math.PI,0,0);
+    setLine(o.ax,[A,M]); setRight(o.sq,M,G,A,.09);
+    o.A.set(A,V(0,.16,0)); o.B.set(B,V(-.12,.1,0)); o.G.set(G,V(.12,.1,0)); o.M.set(M,V(.12,-.14,0));
+    o.Mp.set(Mp,V(th>0?.13:-.13,-.13,0)); o.Sg.set(Sg,V(th>0?-.13:.13,.13,0));
+    const dev=109.09*Math.tan(Math.abs(th)), flat=Math.abs(th)<0.25*D2R;
+    return [['Κλίση εδάφους θ = '+deg(th),COL.orange],
+      ['ΑΒ = ΑΓ = 240 mm, ΒΜ = ΜΓ = 100 mm',COL.brown],
+      ['Το νήμα κόβει τη δοκό στο Σ, '+fmt(dev,1)+' mm από το μέσο Μ΄',COL.red],
+      ['Κλίση της ΒΓ: '+fmt(100*Math.tan(th),1)+' %',COL.pt],
+      [flat?'Το νήμα περνά από το Μ΄: η ΒΓ είναι οριζόντια':'Το νήμα δεν περνά από το Μ΄: η ΒΓ δεν είναι οριζόντια',flat?COL.teal:COL.pt],
+      ['ΑΒΜ = ΑΓΜ (ΠΠΠ) ⇒ ΑΜ ⟂ ΒΓ',COL.teal]]; } });
+
+// 1 Ο ιστός και οι τρεις αντηρίδες (σταθμός 2): μονάδα 1 = 100 mm, έδαφος y = -1
+S.push({ title:'Ο ιστός και οι τρεις αντηρίδες', ulab:'Κλίση του ιστού', w:4.6, h:4.3, cy:-0.25, pitch:.42, yaw:-.35, init(){
+  const o={}; const g=-1;
+  o.plate=box(3.0,.04,3.0,COL.ground,.55); o.plate.position.set(0,g-.02,0);
+  o.ring=mkLine(COL.brown,.012,true); setLine(o.ring,ringPts(V(0,g,0),1.2));
+  o.mast=cyl(0x455A64,.05);
+  o.wB=mkLine(COL.red,.022); o.wG=mkLine(COL.green,.022); o.wD=mkLine(COL.blue,.022);
+  o.kB=mkLine(COL.grey,.01,true); o.kG=mkLine(COL.grey,.01,true); o.kD=mkLine(COL.grey,.01,true);
+  o.sq=[mkLine(COL.teal,.01),mkLine(COL.teal,.01),mkLine(COL.teal,.01)];
+  o.K=Pt('Κ'); o.A=Pt('Α'); o.B=Pt('Β',COL.red); o.G=Pt('Γ',COL.green); o.D=Pt('Δ',COL.blue);
+  for(const p of [o.B,o.G,o.D]) p.d.scale.setScalar(1.4);
+  return o; },
+  update(u,o){
+    const g=-1, tau=12*u*D2R, K=V(0,g,0);
+    const an=[90,210,330].map(a=>a*D2R), P=an.map(a=>V(1.2*Math.cos(a),g,-1.2*Math.sin(a)));
+    const tdir=V(0,0,-1);                       // γέρνει προς την αντηρίδα Β
+    const A=V(1.6*Math.sin(tau)*tdir.x,g+1.6*Math.cos(tau),1.6*Math.sin(tau)*tdir.z);
+    const top=K.clone().addScaledVector(A.clone().sub(K).normalize(),2.05);
+    setCyl(o.mast,K,top);
+    setLine(o.wB,[A,P[0]]); setLine(o.wG,[A,P[1]]); setLine(o.wD,[A,P[2]]);
+    setLine(o.kB,[K,P[0]]); setLine(o.kG,[K,P[1]]); setLine(o.kD,[K,P[2]]);
+    const vert=tau<0.3*D2R;
+    o.sq.forEach((l,i)=>{ l.visible=vert; if(vert) setRight(l,K,P[i],A,.14); });
+    o.K.set(K,V(.12,-.12,.12)); o.A.set(A,V(.16,.08,0)); o.B.set(P[0],V(0,.15,0)); o.G.set(P[1],V(-.1,.15,0)); o.D.set(P[2],V(.1,.15,0));
+    const L=P.map(p=>100*dist(A,p));
+    return [['Κλίση του ιστού: '+deg(tau),COL.orange],
+      ['ΑΒ = '+fmt(L[0],1)+' mm',COL.red],['ΑΓ = '+fmt(L[1],1)+' mm',COL.green],['ΑΔ = '+fmt(L[2],1)+' mm',COL.blue],
+      [vert?'Ο ιστός είναι κάθετος στο έδαφος: ΑΒ = ΑΓ = ΑΔ':'Ο ιστός γέρνει: οι αντηρίδες δεν είναι ίσες',vert?COL.teal:COL.pt],
+      ['ΚΑ ⟂ ΚΒ, ΚΑ ⟂ ΚΓ, ΚΑ ⟂ ΚΔ και ΚΒ = ΚΓ = ΚΔ = 120 mm ⇒ ίσα ορθογώνια τρίγωνα',COL.teal]]; } });
+
+// 2 Δύο κεραίες: μεσοκάθετος και μεσοκάθετο επίπεδο (σταθμός 3): μονάδα 1 = 1 m, έδαφος y = -0.7
+S.push({ title:'Δύο κεραίες: το μεσοκάθετο επίπεδο', ulab:'Θέση του κινητού', w:4.4, h:3.4, pitch:.5, yaw:-.3, init(){
+  const o={}; const g=-.7;
+  o.rA=box(2.0,.02,2.6,COL.blue,.16); o.rA.position.set(-1.0,g-.01,0);
+  o.rB=box(2.0,.02,2.6,COL.green,.16); o.rB.position.set(1.0,g-.01,0);
+  o.pl=quad(COL.purple,.16); setQuad(o.pl,[V(0,g,-1.3),V(0,g,1.3),V(0,g+1.5,1.3),V(0,g+1.5,-1.3)]);
+  o.mb=mkLine(COL.purple,.02,true); setLine(o.mb,[V(0,g,-1.3),V(0,g,1.3)]);
+  o.ab=mkLine(COL.grey,.01); setLine(o.ab,[V(-1.2,g,0),V(1.2,g,0)]);
+  o.mA=cyl(COL.blue,.04); setCyl(o.mA,V(-1.2,g,0),V(-1.2,g+1.0,0)); o.hA=dot(COL.blue,.07); o.hA.position.set(-1.2,g+1.0,0);
+  o.mB=cyl(COL.green,.04); setCyl(o.mB,V(1.2,g,0),V(1.2,g+1.0,0)); o.hB=dot(COL.green,.07); o.hB.position.set(1.2,g+1.0,0);
+  o.sq=mkLine(COL.purple,.01); setRight(o.sq,V(0,g,0),V(1.2,g,0),V(0,g,1),.12);
+  o.pa=mkLine(COL.blue,.016,true); o.pb=mkLine(COL.green,.016,true);
+  o.A=Pt('Α',COL.blue); o.A.set(V(-1.2,g,0),V(-.12,-.05,.14)); o.B=Pt('Β',COL.green); o.B.set(V(1.2,g,0),V(.12,-.05,.14));
+  o.M=Pt('Μ',COL.purple,.03); o.M.set(V(0,g,0),V(-.12,-.02,.12));
+  o.P=Pt('Ρ',COL.red,.05);
+  return o; },
+  update(u,o){
+    const g=-.7, P=V(-1.5+3.0*u,g,.75);
+    setLine(o.pa,[P,V(-1.2,g,0)]); setLine(o.pb,[P,V(1.2,g,0)]); o.P.set(P,V(0,.16,0));
+    const dA=dist(P,V(-1.2,g,0)), dB=dist(P,V(1.2,g,0)), eq=Math.abs(dA-dB)<0.02;
+    return [[eq?'ΡΑ = ΡΒ: το κινητό είναι πάνω στη μεσοκάθετο':(dA<dB?'Το κινητό συνδέεται με την κεραία Α':'Το κινητό συνδέεται με την κεραία Β'),eq?COL.purple:(dA<dB?COL.blue:COL.green)],
+      ['ΡΑ = '+fmt(dA,2)+' m',COL.blue],['ΡΒ = '+fmt(dB,2)+' m',COL.green],['ΑΒ = 2,40 m (16 βήματα των 15 cm)',COL.pt],
+      ['Στο έδαφος: ΡΑ = ΡΒ ⇔ το Ρ ανήκει στη μεσοκάθετο του ΑΒ',COL.purple],
+      ['Στον χώρο: τα σημεία με ΡΑ = ΡΒ σχηματίζουν το μεσοκάθετο επίπεδο',COL.purple]]; } });
+
+// 3 Ο διάδρομος και η διχοτόμος (σταθμός 4): μονάδα 1 = 40 cm, έδαφος y = -0.5
+const CORR=(()=>{ // προσομοίωση του ελεγκτή: αισθητήρες ±45° μπροστά, βήμα 2 cm, στάση όταν το άθροισμα < 30 cm
+  const ph=30*D2R, al=45*D2R, k=.015; let x=-70, y=12, t=0; const pts=[];
+  for(let i=0;i<60;i++){
+    const tL=-(Math.sin(ph)*x+Math.cos(ph)*y)/Math.sin(ph+t+al), tR=-(Math.sin(ph)*x-Math.cos(ph)*y)/Math.sin(ph+al-t);
+    pts.push({x,y,t,tL,tR}); if(tL+tR<30) break;
+    const dt=Math.max(-.25,Math.min(.25,k*(tL-tR))); x+=2*Math.cos(t); y+=2*Math.sin(t); t+=dt;
+  } return pts; })();
+S.push({ title:'Ο διάδρομος και η διχοτόμος', ulab:'Πορεία του ρομπότ', loop:true, w:3.5, h:3.2, cy:-0.1, pitch:.75, yaw:0, init(){
+  const o={}; const g=-.5, sc=1/40, O=V(1.2,g,0), ph=30*D2R, L=84*sc;
+  const fl=box(3.4,.03,2.6,COL.ground,.45); fl.position.set(0,g-.02,0);
+  const w1=V(1.2-L*Math.cos(ph),g,-L*Math.sin(ph)), w2=V(1.2-L*Math.cos(ph),g,L*Math.sin(ph));
+  for(const w of [w1,w2]){ const b=box(L,.175,.05,COL.wall); const m=O.clone().lerp(w,.5); b.position.set(m.x,g+.0875,m.z); b.rotation.y=-Math.atan2(w.z-O.z,w.x-O.x); }
+  o.bis=mkLine(COL.teal,.016,true); setLine(o.bis,[O,V(1.2-L*Math.cos(ph),g,0)]);
+  o.bpl=quad(COL.teal,.13); setQuad(o.bpl,[O,V(1.2-L*Math.cos(ph),g,0),V(1.2-L*Math.cos(ph),g+.7,0),V(1.2,g+.7,0)]);
+  o.path=mkLine(COL.orange,.02); setLine(o.path,CORR.map(p=>V(1.2+p.x*sc,g+.005,-p.y*sc)));
+  o.robot=new THREE.Group(); fig.add(o.robot);
+  const body=new THREE.Mesh(new THREE.BoxGeometry(.36,.16,.3),mat(COL.orange)); body.position.y=.1; o.robot.add(body);
+  for(const s of [-1,1]){ const se=new THREE.Mesh(new THREE.BoxGeometry(.06,.06,.06),mat(COL.pt)); se.position.set(.17,.2,.11*s); se.rotation.y=s*Math.PI/4; o.robot.add(se); }
+  o.rL=mkLine(COL.purple,.012,true); o.rR=mkLine(COL.orange,.012,true);
+  o.pE=mkLine(COL.red,.014); o.pZ=mkLine(COL.blue,.014);
+  o.O=Pt('Ο'); o.O.set(O,V(.12,.1,0));
+  o.ws=[w1,w2]; o.g=g; o.sc=sc; o.Ov=O;
+  return o; },
+  update(u,o){
+    const n=CORR.length-1, f=u*n, i=Math.min(n-1,Math.floor(f)), r=f-i, a=CORR[i], b=CORR[i+1];
+    const x=a.x+(b.x-a.x)*r, y=a.y+(b.y-a.y)*r, t=a.t+(b.t-a.t)*r, sc=o.sc, g=o.g;
+    const P=V(1.2+x*sc,g,-y*sc);
+    o.robot.position.copy(P); o.robot.rotation.y=t;
+    const ph=30*D2R, al=45*D2R;
+    const tL=-(Math.sin(ph)*x+Math.cos(ph)*y)/Math.sin(ph+t+al), tR=-(Math.sin(ph)*x-Math.cos(ph)*y)/Math.sin(ph+al-t);
+    const hL=V(P.x+tL*sc*Math.cos(t+al),g+.2,P.z-tL*sc*Math.sin(t+al)), hR=V(P.x+tR*sc*Math.cos(t-al),g+.2,P.z-tR*sc*Math.sin(t-al));
+    setLine(o.rL,[V(P.x,g+.2,P.z),hL]); setLine(o.rR,[V(P.x,g+.2,P.z),hR]);
+    // κάθετες αποστάσεις από τους τοίχους
+    const dE=-(Math.sin(ph)*x+Math.cos(ph)*y), dZ=-(Math.sin(ph)*x-Math.cos(ph)*y);
+    // ίχνη των καθέτων από το Ρ στους δύο τοίχους
+    const Pg=V(P.x,g+.01,P.z);
+    setLine(o.pE,[Pg,Pg.clone().addScaledVector(V(Math.sin(ph),0,-Math.cos(ph)),dE*sc)]);
+    setLine(o.pZ,[Pg,Pg.clone().addScaledVector(V(Math.sin(ph),0,Math.cos(ph)),dZ*sc)]);
+    const on=Math.abs(dE-dZ)<0.3, stop=(tL+tR)<30.05&&u>0.995;
+    return [[stop?'Το ρομπότ σταμάτησε: άθροισμα ενδείξεων < 30 cm':'Ο ελεγκτής εξισώνει τις δύο ενδείξεις',COL.orange],
+      ['Αριστερός αισθητήρας (45° μπροστά): '+fmt(tL,1)+' cm',COL.purple],['Δεξιός αισθητήρας (45° μπροστά): '+fmt(tR,1)+' cm',COL.orange],
+      ['Απόσταση από τους τοίχους: '+fmt(dE,1)+' cm και '+fmt(dZ,1)+' cm',COL.red],
+      [on?'Ίσες αποστάσεις: το ρομπότ κινείται πάνω στη διχοτόμο':'Απόσταση από τη διχοτόμο: '+fmt(Math.abs(y),1)+' cm',on?COL.teal:COL.pt],
+      ['Στον χώρο: τα σημεία που ισαπέχουν από τους δύο τοίχους σχηματίζουν το διχοτόμο επίπεδο',COL.teal]]; } });
+
+// 4 Ο εκτοξευτήρας και ο δρόμος: κάθετη, πλάγιες, ευθεία και κύκλος (σταθμός 5): μονάδα 1 = 41,67 m
+S.push({ title:'Ο εκτοξευτήρας και ο δρόμος', ulab:'Απόσταση του δρόμου', w:4.4, h:3.4, pitch:.85, yaw:0, cy:.1, init(){
+  const o={}; const g=0;
+  o.lawn=box(4.2,.02,3.2,0x81C784,.35); o.lawn.position.set(0,g-.02,-.1);
+  o.disk=mesh(new THREE.CircleGeometry(1.2,72),COL.sky,.28); o.disk.rotation.x=-Math.PI/2; o.disk.position.y=g+.002;
+  o.circ=mkLine(COL.sky,.02); setLine(o.circ,ringPts(V(0,g+.004,0),1.2));
+  o.spr=cyl(COL.blue,.05); setCyl(o.spr,V(0,g,0),V(0,g+.22,0));
+  o.road=box(4.2,.02,.28,0x616161); o.wet=mkLine(0x00ACC1,.06);
+  o.kh=mkLine(COL.pt,.016,true); o.ka=mkLine(COL.grey,.012); o.kb=mkLine(COL.grey,.012); o.sq=mkLine(COL.pt,.01);
+  o.K=Pt('Κ',COL.blue); o.K.set(V(0,g,0),V(-.12,.12,-.1)); o.H=Pt('Η'); o.T1=Pt('Τ',COL.red,.03); o.T2=Pt('Τ΄',COL.red,.03);
+  o.A1=Pt('Α',COL.grey,.03); o.lab=wlabel(COL.pt,.15);
+  return o; },
+  update(u,o){
+    const g=0, R=1.2, m=50/R, dl=R*(0.3+u*1.0), H=V(0,g+.005,dl);
+    o.road.position.set(0,g-.005,dl);
+    setLine(o.kh,[V(0,g+.006,0),H]); setRight(o.sq,H,V(0,g,0),V(1,g,dl),.1); o.H.set(H,V(-.12,.08,.14));
+    const A=V(1.5,g+.006,dl); setLine(o.ka,[V(0,g+.006,0),A]); o.A1.set(A,V(.1,.1,.12));
+    o.lab.set('ΚΑ = '+fmt(m*Math.hypot(1.5,dl),1)+' m',V(1.25,g+.15,dl*.5));
+    const cut=dl<R-0.012, tan=Math.abs(dl-R)<=0.012;
+    if(cut){ const h=Math.sqrt(R*R-dl*dl); setLine(o.wet,[V(-h,g+.01,dl),V(h,g+.01,dl)]); o.wet.visible=true; o.T1.set(V(h,g,dl),V(.1,.12,.12)); o.T2.set(V(-h,g,dl),V(-.1,.12,.12)); o.T1.vis(true); o.T2.vis(true); }
+    else { o.wet.visible=false; o.T1.vis(tan); o.T2.vis(false); if(tan) o.T1.set(H,V(.12,.12,.12)); }
+    const d=m*dl;
+    return [['δ = '+fmt(d,1)+' m, R = 50 m',COL.pt],
+      [cut?'δ < R: ο δρόμος τέμνει τον κύκλο':(tan?'δ = R: ο δρόμος εφάπτεται στον κύκλο':'δ > R: ο δρόμος μένει στεγνός'),COL.blue],
+      [cut?'Βρέχεται τμήμα ΤΤ΄ = 2√(R² − δ²) = '+fmt(2*Math.sqrt(Math.max(0,2500-d*d)),1)+' m':'Δεν βρέχεται κανένα τμήμα του δρόμου',0x00838F],
+      ['ΚΗ = δ = '+fmt(d,1)+' m < ΚΑ = '+fmt(m*Math.hypot(1.5,dl),1)+' m',COL.pt],
+      ['Η κάθετη ΚΗ είναι μικρότερη από κάθε πλάγια: η απόσταση του Κ από τον δρόμο',COL.teal]]; } });
+
+// 5 Τριλατέρωση: το επίκεντρο του σεισμού (σταθμός 6): μονάδα 1 = 25 km
+S.push({ title:'Τριλατέρωση: το επίκεντρο', ulab:'Ταχύτητα v', w:4.6, h:3.6, pitch:.9, yaw:0, cy:.05, init(){
+  const o={}; const g=0;
+  o.map=box(4.6,.02,3.8,0xECEFF1,.9); o.map.position.set(0,g-.02,-.25);
+  o.grid=[]; for(let i=-9;i<=9;i++){ const l=mkLine(0xCFD8DC,.004); setLine(l,[V(i*.25,g,-2.1),V(i*.25,g,1.6)]); }
+  for(let j=-8;j<=6;j++){ const l=mkLine(0xCFD8DC,.004); setLine(l,[V(-2.3,g,j*.25),V(2.3,g,j*.25)]); }
+  const st=[[100,105,COL.blue,'Σ₁'],[34,80,COL.green,'Σ₂'],[90,44,COL.orange,'Σ₃']];
+  o.S=st.map(([X,Y,c,n])=>{ const p=V((X-70)/25,g,-(Y-65)/25); const m=cyl(c,.035); setCyl(m,p,p.clone().add(V(0,.35,0))); const P=Pt(n,c,.06); P.set(p.clone().add(V(0,.35,0)),V(0,.15,0)); return {p,c,ring:mkLine(c,.018)}; });
+  o.ix=[]; for(let i=0;i<6;i++) o.ix.push(dot(COL.purple,.04));
+  o.E=Pt('Ε',COL.red,.06); o.E.set(V(0,g,0),V(.14,.12,0));
+  return o; },
+  update(u,o){
+    const g=0, v=4+8*u, dt=[6.25,4.875,3.625], r=dt.map(t=>v*t/25);
+    o.S.forEach((s,i)=>setLine(s.ring,ringPts(V(s.p.x,g+.004,s.p.z),r[i],120)));
+    // σημεία τομής ανά δύο κύκλους
+    let k=0; const pairs=[[0,1],[0,2],[1,2]];
+    for(const [a,b] of pairs){ const P1=o.S[a].p, P2=o.S[b].p, d=dist(P1,P2), r1=r[a], r2=r[b];
+      if(d<=r1+r2 && d>=Math.abs(r1-r2)){ const x=(d*d+r1*r1-r2*r2)/(2*d), h=Math.sqrt(Math.max(0,r1*r1-x*x)), e=P2.clone().sub(P1).normalize(), n=V(-e.z,0,e.x);
+        const M=P1.clone().addScaledVector(e,x); for(const s of [1,-1]){ const q=M.clone().addScaledVector(n,s*h); o.ix[k].position.set(q.x,g+.01,q.z); o.ix[k].visible=true; k++; } }
+      else { o.ix[k++].visible=false; o.ix[k++].visible=false; } }
+    const hit=Math.abs(v-8)<0.06; o.E.vis(hit);
+    const d12=dist(o.S[0].p,o.S[1].p)*25, R=r.map(x=>x*25);
+    return [['v = '+fmt(v,2)+' km για κάθε δευτερόλεπτο Δt',COL.pt],
+      ['r₁ = '+fmt(R[0],1)+' km, r₂ = '+fmt(R[1],1)+' km, r₃ = '+fmt(R[2],1)+' km',COL.pt],
+      ['Σ₁Σ₂ = '+fmt(d12,1)+' km, |r₁ − r₂| = '+fmt(Math.abs(R[0]-R[1]),1)+' km, r₁ + r₂ = '+fmt(R[0]+R[1],1)+' km',COL.blue],
+      [hit?'v = 8: οι τρεις κύκλοι περνούν από το ίδιο σημείο, το επίκεντρο Ε':(v<8?'Μικρές ακτίνες: οι τρεις κύκλοι δεν έχουν κοινό σημείο':'Μεγάλες ακτίνες: οι κύκλοι τέμνονται ανά δύο, χωρίς κοινό σημείο και των τριών'),hit?COL.red:COL.pt],
+      ['Δύο κύκλοι τέμνονται όταν |r₁ − r₂| < Σ₁Σ₂ < r₁ + r₂',COL.teal]]; } });
+
+// 6 Ποιοτικός έλεγχος (σταθμός 7): μονάδα 1 = 166,7 mm
+const PARTS=[ // κομμάτια: πλευρές ΑΒ, ΑΓ (mm), γωνία Α (μοίρες), κατοπτρισμός, απόφαση
+  {n:'Τ1',ab:100,ac:80,A:50,m:false,rot:25,ok:true,why:'Ίσο με το πρότυπο: ΑΒ, ΑΓ και γωνία Α ίδιες (ΠΓΠ)'},
+  {n:'Τ2',ab:100,ac:80,A:50,m:true,rot:-15,ok:true,why:'Ίσο (ανεστραμμένο): οι τρεις πλευρές ίδιες (ΠΠΠ)'},
+  {n:'Τ3',ab:100,ac:80,A:56,m:false,rot:40,ok:false,why:'Απόρριψη: γωνία Α = 56° αντί για 50°'},
+  {n:'Τ4',ab:115,ac:92,A:50,m:false,rot:-30,ok:false,why:'Απόρριψη: ίδιες γωνίες, πλευρές × 1,15 (όμοιο)'},
+  {n:'Τ5',ab:100,ac:90,A:41.66,m:false,rot:10,ok:false,why:'Απόρριψη: ίδια περίμετρος, διαφορετικές πλευρές'}];
+S.push({ title:'Ποιοτικός έλεγχος στη γραμμή παραγωγής', ulab:'Κίνηση του ιμάντα', loop:true, w:4.8, h:3.4, pitch:.5, yaw:0, cy:.3, init(){
+  const o={}; const g=0, s=1/166.7;
+  o.belt=box(5.4,.08,.9,COL.belt); o.belt.position.set(0,g-.04,0);
+  for(const x of [-2.6,2.6]){ const r=mesh(new THREE.CylinderGeometry(.06,.06,.92,20),0x90A4AE); r.rotation.x=Math.PI/2; r.position.set(x,g-.04,0); }
+  // κάμερα (πύλη ελέγχου) στο x = 0
+  const p1=cyl(COL.pt,.025), p2=cyl(COL.pt,.025), p3=cyl(COL.pt,.025);
+  setCyl(p1,V(-.15,g,-.55),V(-.15,g+.75,-.55)); setCyl(p2,V(-.15,g,.55),V(-.15,g+.75,.55)); setCyl(p3,V(-.15,g+.75,-.55),V(-.15,g+.75,.55));
+  const cam=box(.16,.1,.16,COL.pt); cam.position.set(-.15,g+.7,0);
+  o.beam=mesh(new THREE.ConeGeometry(.42,.68,24,1,true),COL.sky,.12); o.beam.position.set(-.15,g+.34,0);
+  // πρότυπο σε όρθιο πίνακα πίσω από τον ιμάντα
+  const brd=box(1.6,.95,.03,0xFFFFFF); brd.position.set(1.3,g+.62,-.95);
+  const tp=triPts(100,80,50,false,0,s*1.3); o.tpl=mkLine(COL.pt,.025); setLine(o.tpl,[...tp,tp[0]].map(q=>V(q.x+1.3,g+.52+q.y,-.93)));
+  o.tlab=wlabel(COL.pt,.13); o.tlab.set('Πρότυπο: 100 mm, 80 mm, 50°',V(1.3,g+.98,-.92));
+  o.parts=PARTS.map(p=>{ const pts=triPts(p.ab,p.ac,p.A,p.m,p.rot,s); const sh=new THREE.Shape(pts.map(q=>new THREE.Vector2(q.x,q.y)));
+    const geo=new THREE.ExtrudeGeometry(sh,{depth:.04,bevelEnabled:false}); geo.rotateX(-Math.PI/2); const c=geo.boundingBox||(geo.computeBoundingBox(),geo.boundingBox);
+    const cx=(c.min.x+c.max.x)/2, cz=(c.min.z+c.max.z)/2; geo.translate(-cx,0,-cz);
+    const m=mesh(geo,0xFFB74D); const kn=dot(p.ok?COL.green:COL.red,.06); const lb=wlabel(COL.pt,.14); return {m,kn,lb}; });
+  return o; },
+  update(u,o){
+    const g=0, sp=1.15, D=4*sp+3.0;
+    let cur=null;
+    o.parts.forEach((q,i)=>{ const X=-2.0+u*D-i*sp; q.m.position.set(X,g,0);
+      const vis=X>-2.75&&X<2.75, passed=X>.15;
+      q.m.visible=vis; q.kn.visible=vis&&passed; q.kn.position.set(X,g+.12,0); q.lb.visible=vis; q.lb.set(PARTS[i].n,V(X,g+.3,.32));
+      if(Math.abs(X+.15)<.45) cur=i; });
+    if(cur===null) return [['Τα κομμάτια πλησιάζουν την κάμερα ελέγχου',COL.pt],['Πρότυπο: ΑΒ = 100 mm, ΑΓ = 80 mm, Α = 50°',COL.grey],['ΒΓ ≈ 78,2 mm, Β ≈ 51,6°, Γ ≈ 78,4°',COL.grey],
+      ['Πράσινη σήμανση: αποδοχή, κόκκινη: απόρριψη',COL.pt]];
+    const p=PARTS[cur], bc=Math.sqrt(p.ab*p.ab+p.ac*p.ac-2*p.ab*p.ac*Math.cos(p.A*D2R));
+    const Bang=Math.acos((p.ab*p.ab+bc*bc-p.ac*p.ac)/(2*p.ab*bc))*R2D;
+    return [['Κομμάτι '+p.n+' κάτω από την κάμερα',COL.orange],
+      ['ΑΒ = '+fmt(p.ab,1)+' mm, ΑΓ = '+fmt(p.ac,1)+' mm, ΒΓ = '+fmt(bc,1)+' mm',COL.pt],
+      ['Α = '+fmt(p.A,1)+'°, Β = '+fmt(Bang,1)+'°, Γ = '+fmt(180-p.A-Bang,1)+'°',COL.pt],
+      [p.why,p.ok?COL.green:COL.red],
+      ['Πρότυπο: ΑΒ = 100 mm, ΑΓ = 80 mm, Α = 50° (ΒΓ ≈ 78,2 mm)',COL.grey]]; } });
+// Κορυφές τριγώνου με ΑΒ = ab, ΑΓ = ac, γωνία Α (μοίρες), προαιρετικά κατοπτρισμένου και στραμμένου
+function triPts(ab,ac,A,mir,rot,s){
+  let p=[V(0,0),V(ab,0),V(ac*Math.cos(A*D2R),ac*Math.sin(A*D2R))];
+  if(mir) p=p.map(q=>V(q.x,-q.y));
+  const c=V((p[0].x+p[1].x+p[2].x)/3,(p[0].y+p[1].y+p[2].y)/3), r=rot*D2R;
+  return p.map(q=>{ const x=q.x-c.x, y=q.y-c.y; return V(s*(x*Math.cos(r)-y*Math.sin(r)),s*(x*Math.sin(r)+y*Math.cos(r))); });
+}
+
+// 7 Ο ορίζοντας: εφαπτόμενα τμήματα από την κορυφή του πύργου (σταθμός 8): μονάδα 1 = 100 mm
+S.push({ title:'Ο ορίζοντας από την κορυφή του πύργου', ulab:'Ύψος του πύργου', w:3.4, h:2.9, pitch:.28, yaw:-.4, cy:1.0, init(){
+  const o={};
+  o.earth=mesh(new THREE.SphereGeometry(1.2,72,40,0,2*Math.PI,0,Math.acos(.7/1.2)),0x8D6E63,1);
+  o.ball=mesh(new THREE.SphereGeometry(1.195,64,40),0xBCAAA4,.18);
+  o.base=mesh(new THREE.CircleGeometry(Math.sqrt(1.44-.49),72),0x6D4C41,1); o.base.rotation.x=-Math.PI/2; o.base.position.y=.7;
+  o.tw=cyl(COL.pt,.035); o.hor=mkLine(COL.purple,.03); o.gens=[]; for(let i=0;i<16;i++) o.gens.push(mkLine(COL.purple,.007));
+  o.cone=mesh(new THREE.BufferGeometry(),COL.purple,.12);
+  o.pt=mkLine(COL.purple,.026); o.ot=mkLine(COL.grey,.014,true); o.op=mkLine(COL.grey,.012,true); o.sq=mkLine(COL.purple,.012);
+  o.O=Pt('Ο'); o.O.set(V(0,0,0),V(.12,-.1,.1)); o.P=Pt('Ρ',COL.red,.045); o.T=Pt('Τ',COL.purple,.04);
+  return o; },
+  update(u,o){
+    const R=1.2, h=.1+.7*u, P=V(0,R+h,0), yT=R*R/(R+h), rho=Math.sqrt(R*R-yT*yT);
+    setCyl(o.tw,V(0,R-.01,0),P); o.P.set(P,V(.14,.08,0));
+    setLine(o.hor,ringPts(V(0,yT*1.004,0),rho*1.004,128));
+    o.gens.forEach((l,i)=>{ const a=2*Math.PI*i/16; setLine(l,[P,V(rho*Math.cos(a),yT,rho*Math.sin(a))]); });
+    // διάφανος κώνος των εφαπτομένων
+    const v=[]; const n=48; for(let i=0;i<n;i++){ const a0=2*Math.PI*i/n, a1=2*Math.PI*(i+1)/n; v.push(P.x,P.y,P.z, rho*Math.cos(a0),yT,rho*Math.sin(a0), rho*Math.cos(a1),yT,rho*Math.sin(a1)); }
+    o.cone.geometry.dispose(); const gg=new THREE.BufferGeometry(); gg.setAttribute('position',new THREE.Float32BufferAttribute(v,3)); gg.computeVertexNormals(); o.cone.geometry=gg;
+    const a=0.35, T=V(rho*Math.cos(a),yT,rho*Math.sin(a));
+    setLine(o.pt,[P,T]); setLine(o.ot,[V(0,0,0),T]); setLine(o.op,[V(0,0,0),P]); setRight(o.sq,T,V(0,0,0),P,.1); o.T.set(T,V(.12,.05,.1));
+    const hm=100*h, PT=Math.sqrt((120+hm)*(120+hm)-14400);
+    return [['Ύψος του πύργου h = '+fmt(hm,0)+' mm (ακτίνα R = 120 mm)',COL.orange],
+      ['ΡΤ = √((R + h)² − R²) = '+fmt(PT,1)+' mm',COL.purple],['Γωνία ΤΟΡ = '+deg(Math.acos(120/(120+hm))),COL.pt],
+      ['ΟΤ ⟂ ΡΤ: όλα τα εφαπτόμενα τμήματα από το Ρ είναι ίσα, ο ορίζοντας είναι κύκλος',COL.teal],
+      ['Γη (R = 6371 km): μάτι στα 1,7 m → 4,65 km, Μύτικας 2918 m → 192,8 km',COL.pt]]; } });
+
+/* ---------- Κατάσταση ---------- */
+let cur=-1, o=null, u=0.3, playing=true, dir=1, lastLines=[];
+const qs=new URLSearchParams(location.search);
+const $=id=>document.getElementById(id);
+
+function clearFig(){ while(fig.children.length){ const c=fig.children[0]; fig.remove(c); c.traverse?.(x=>{ x.geometry?.dispose?.(); }); } lineMats.length=0; }
+function load(k){
+  k=((k%S.length)+S.length)%S.length;
+  clearFig(); cur=k; o=S[k].init(); u=0.3; playing=true;
+  pitch=S[k].pitch||0; yaw=S[k].yaw||0; zoom=1;
+  $('title').textContent=S[k].title; document.title=S[k].title+' - Τρίγωνα Α΄ Λυκείου';
+  $('ulab').textContent=S[k].ulab||'Μεταβολή';
+  [...$('tabs').children].forEach((b,i)=>b.classList.toggle('on',i===k));
+  $('u').value=Math.round(u*1000); $('play').textContent='Παύση';
+  history.replaceState(null,'','?k='+k); if(session) placeRoot(); refresh(); drawPanel();
+}
+function refresh(){
+  lastLines=S[cur].update(u,o);
+  const h=lastLines.map(([t,c],i)=>'<div'+(i===0?' class="t"':'')+' style="color:'+HEX(c)+'">'+t+'</div>').join('');
+  if(h!==refresh.h){ refresh.h=h; $('info').innerHTML=h; if(typeof resize==='function'&&refresh.n!==lastLines.length){ refresh.n=lastLines.length; resize(); } }
+}
+S.forEach((s,i)=>{ const b=document.createElement('button'); b.textContent=(i+1)+'. '+s.title; b.onclick=()=>load(i); $('tabs').appendChild(b); });
+$('u').oninput=e=>{ u=e.target.value/1000; playing=false; $('play').textContent='Συνέχεια'; refresh(); drawPanel(); };
+$('play').onclick=togglePlay;
+function togglePlay(){ playing=!playing; $('play').textContent=playing?'Παύση':'Συνέχεια'; drawPanel(); }
+function step(dv){ u=Math.min(1,Math.max(0,u+dv)); playing=false; $('play').textContent='Συνέχεια'; $('u').value=Math.round(u*1000); refresh(); drawPanel(); }
+
+/* ---------- Πίνακας μέσα στο XR ---------- */
+const panelCanvas=document.createElement('canvas'); panelCanvas.width=1024; panelCanvas.height=640;
+const panelTex=new THREE.CanvasTexture(panelCanvas); panelTex.colorSpace=THREE.SRGBColorSpace;
+const panel=new THREE.Mesh(new THREE.PlaneGeometry(1.6,1),new THREE.MeshBasicMaterial({map:panelTex,transparent:true}));
+panel.visible=false; scene.add(panel);
+const BTN=[['◀ Προηγούμενη',()=>load(cur-1)],['Παύση / Συνέχεια',togglePlay],['Επόμενη ▶',()=>load(cur+1)],['−',()=>step(-0.05)],['+',()=>step(0.05)]];
+const btnMeshes=[];
+function mkBtn(text,i){
+  const c=document.createElement('canvas'); c.width=256; c.height=96; const x=c.getContext('2d');
+  x.fillStyle='#ffffff'; x.fillRect(0,0,256,96); x.strokeStyle='#1565C0'; x.lineWidth=6; x.strokeRect(3,3,250,90);
+  x.fillStyle='#1f2933'; x.font='bold 30px system-ui,Arial'; x.textAlign='center'; x.textBaseline='middle'; x.fillText(text,128,50);
+  const t=new THREE.CanvasTexture(c); t.colorSpace=THREE.SRGBColorSpace;
+  const m=new THREE.Mesh(new THREE.PlaneGeometry(.5,.1875),new THREE.MeshBasicMaterial({map:t}));
+  m.userData.i=i; return m;
+}
+// Ο πίνακας και τα κουμπιά είναι σε δική τους ομάδα, δίπλα στη σκηνή, πάντα όρθια
+const hud=new THREE.Group(); scene.add(hud); hud.add(panel); panel.position.set(0,0.1,0);
+BTN.forEach(([t],i)=>{ const m=mkBtn(t,i); const small=i>=3; m.scale.setScalar(small?.5:1);
+  m.position.set(small?(i===3?-.3:.3):(i-1)*.55, small?-.82:-.62,.01); hud.add(m); btnMeshes.push(m); m.visible=false; });
+function drawPanel(){
+  const x=panelCanvas.getContext('2d'); x.clearRect(0,0,1024,640);
+  x.fillStyle='rgba(255,255,255,.94)'; x.fillRect(0,0,1024,640); x.strokeStyle='#d5dde8'; x.lineWidth=4; x.strokeRect(2,2,1020,636);
+  x.fillStyle='#1f2933'; x.font='bold 42px system-ui,Arial'; x.fillText(S[cur].title,32,70,960);
+  lastLines.forEach(([t,c],i)=>{ x.fillStyle=HEX(c); x.font=(i===0?'bold ':'')+'32px system-ui,Arial'; x.fillText(t,32,140+i*72,960); });
+  panelTex.needsUpdate=true;
+}
+
+/* ---------- Είσοδος σε AR / XR ---------- */
+let session=null, tabletMode=false, hitSource=null, reticle=null;
+const ctrls=[0,1].map(i=>{ const c=renderer.xr.getController(i); scene.add(c);
+  const ray=new THREE.Line(new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(),new THREE.Vector3(0,0,-1)]),new THREE.LineBasicMaterial({color:0x1565C0}));
+  ray.scale.z=3; c.add(ray);
+  c.addEventListener('select',()=>onSelect(c)); return c; });
+const ray=new THREE.Raycaster(), tmpM=new THREE.Matrix4();
+function onSelect(c){
+  if(tabletMode){ if(reticle&&reticle.visible){ root.position.setFromMatrixPosition(reticle.matrix); root.position.y+=0.3; root.scale.setScalar(.18); } return; }
+  tmpM.identity().extractRotation(c.matrixWorld);
+  ray.ray.origin.setFromMatrixPosition(c.matrixWorld); ray.ray.direction.set(0,0,-1).applyMatrix4(tmpM);
+  const hit=ray.intersectObjects(btnMeshes.filter(b=>b.visible))[0];
+  if(hit) BTN[hit.object.userData.i][1](); else togglePlay();
+}
+// Θέση της σκηνής μέσα στο XR: τα τρισδιάστατα σχήματα με το έδαφος οριζόντιο
+function placeRoot(){
+  root.rotation.set(0,0,0);
+  if(tabletMode){ return; }
+  root.position.set(0,1.15,-1.3); root.scale.setScalar(.3);
+  hud.position.set(0.95,1.3,-1.25); hud.rotation.set(0,-.35,0); hud.scale.setScalar(.6);
+}
+const supports={ar:false,vr:false};
+async function detect(){
+  const msg=$('msg');
+  if(!navigator.xr){ msg.textContent='Η συσκευή δεν υποστηρίζει WebXR. Μπορείτε να περιστρέψετε το σχήμα με το δάχτυλο ή το ποντίκι.'; return; }
+  try{ supports.ar=await navigator.xr.isSessionSupported('immersive-ar'); }catch(e){}
+  try{ supports.vr=await navigator.xr.isSessionSupported('immersive-vr'); }catch(e){}
+  if(supports.ar||supports.vr){ $('enter').disabled=false; $('enter').textContent=supports.ar?'Έναρξη AR':'Έναρξη VR'; }
+  else msg.textContent='Δεν βρέθηκε συσκευή AR/VR. Η προβολή 3D στην οθόνη λειτουργεί κανονικά.';
+}
+$('enter').onclick=async()=>{
+  if(session){ session.end(); return; }
+  const mode=supports.ar?'immersive-ar':'immersive-vr';
+  const init={ optionalFeatures:['local-floor','hit-test','dom-overlay','hand-tracking'], domOverlay:{root:document.getElementById('ui')} };
+  try{ session=await navigator.xr.requestSession(mode,init); }catch(e){ $('msg').textContent='Δεν ήταν δυνατή η έναρξη της συνεδρίας: '+e.message; return; }
+  const isAR=mode==='immersive-ar';
+  renderer.xr.setReferenceSpaceType('local-floor');
+  await renderer.xr.setSession(session);
+  tabletMode=isAR && !!session.domOverlayState;   // tablet ή κινητό: DOM overlay διαθέσιμο
+  scene.background=isAR?null:new THREE.Color(0x101820);
+  placeRoot();
+  const headset=!tabletMode;
+  panel.visible=headset; btnMeshes.forEach(b=>b.visible=headset);
+  if(headset) document.getElementById('dom').style.display='none';
+  $('enter').textContent='Έξοδος'; resize();
+  if(tabletMode){
+    const ref=await session.requestReferenceSpace('viewer');
+    try{ hitSource=await session.requestHitTestSource({space:ref});
+      reticle=new THREE.Mesh(new THREE.RingGeometry(.12,.16,32).rotateX(-Math.PI/2),new THREE.MeshBasicMaterial({color:0x1565C0}));
+      reticle.matrixAutoUpdate=false; reticle.visible=false; scene.add(reticle); }catch(e){}
+    root.position.set(0,.9,-1.2); root.scale.setScalar(.18);
+  }
+  drawPanel();
+  session.addEventListener('end',()=>{
+    session=null; hitSource=null; if(reticle){ scene.remove(reticle); reticle=null; }
+    panel.visible=false; btnMeshes.forEach(b=>b.visible=false); document.getElementById('dom').style.display='';
+    scene.background=new THREE.Color(0xeef2f7); root.position.set(0,0,0); root.scale.setScalar(1);
+    $('enter').textContent=supports.ar?'Έναρξη AR':'Έναρξη VR'; resize();
+  });
+};
+
+/* ---------- Περιστροφή και ζουμ στην οθόνη ---------- */
+let drag=null, yaw=0, pitch=0, zoom=1;
+canvas.addEventListener('pointerdown',e=>{ if(session)return; drag={x:e.clientX,y:e.clientY}; canvas.setPointerCapture(e.pointerId); });
+canvas.addEventListener('pointermove',e=>{ if(!drag||session)return; yaw+=(e.clientX-drag.x)*.008; pitch=Math.max(-1.4,Math.min(1.4,pitch+(e.clientY-drag.y)*.008)); drag={x:e.clientX,y:e.clientY}; });
+canvas.addEventListener('pointerup',()=>{ drag=null; });
+canvas.addEventListener('wheel',e=>{ zoom=Math.min(2.2,Math.max(.5,zoom*(e.deltaY>0?.92:1.08))); },{passive:true});
+
+/* ---------- Βρόχος σχεδίασης ---------- */
+const clock=new THREE.Clock(); let acc=0;
+function resize(){
+  const hh=session&&!tabletMode?0:document.querySelector('header').offsetHeight;
+  const fh=session&&!tabletMode?0:document.getElementById('dom').offsetHeight;
+  const w=innerWidth, h=session?innerHeight:Math.max(160,innerHeight-hh-fh);
+  if(!session){ canvas.style.top=hh+'px'; canvas.style.height=h+'px'; }
+  renderer.setSize(w,h,false); camera.aspect=w/h; camera.updateProjectionMatrix();
+  lineMats.forEach(m=>m.resolution.set(w,h));
+}
+function fitCamera(){
+  if(session) return;
+  const sc=S[cur]||{}, ww=sc.w||2.8, hh=sc.h||2.8, t=Math.tan(camera.fov*D2R/2);
+  camera.position.set(0,0,Math.max(hh/2/t, ww/2/(t*camera.aspect))/zoom);
+  fig.position.set(-(sc.cx||0),-(sc.cy||0),0);
+}
+addEventListener('resize',resize);
+renderer.setAnimationLoop((t,frame)=>{
+  const dt=Math.min(clock.getDelta(),.1);
+  if(playing){ if(S[cur].loop){ u+=dt/14; if(u>1) u=0; } else { u+=dir*dt/10; if(u>=1){u=1;dir=-1;} if(u<=0){u=0;dir=1;} } acc+=dt; }
+  // Μοχλός αναλογικής εισόδου (XR): ο μοχλός αριστερά και δεξιά αλλάζει την παράμετρο
+  if(session){ for(const src of session.inputSources){ const g=src.gamepad; if(g&&g.axes.length>=4&&Math.abs(g.axes[2])>.3){ u=Math.min(1,Math.max(0,u+g.axes[2]*dt*.4)); playing=false; } } }
+  if(frame&&hitSource&&reticle){ const hits=frame.getHitTestResults(hitSource); if(hits.length){ const pose=hits[0].getPose(renderer.xr.getReferenceSpace()); reticle.visible=true; reticle.matrix.fromArray(pose.transform.matrix);} else reticle.visible=false; }
+  if(!session){ root.rotation.set(pitch,yaw,0); fitCamera(); }
+  refresh();
+  if(session && !tabletMode && (acc>.15)){ acc=0; drawPanel(); }
+  if(!session) $('u').value=Math.round(u*1000);
+  renderer.render(scene,camera);
+});
+
+resize();
+load(Math.max(0,Math.min(S.length-1,parseInt(qs.get('k')||'0',10)||0)));
+detect();
+window.__egg={load,S,get u(){return u;},set u(v){u=v;playing=false;refresh();},get lines(){return lastLines;}};   // για δοκιμές
+</script>
+</body>
+</html>

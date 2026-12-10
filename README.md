@@ -13,7 +13,7 @@
 - `.nojekyll` — λέει στο GitHub Pages να σερβίρει τα αρχεία ως έχουν.
 - 31 μοντέλα `.glb` + 7 `.usdz` (για iPhone).
 - Οι σελίδες WebXR για τα γυαλιά (`pythagoras.html`, `emvada.html`, `klasmata.html`, `gonies-symmetria.html`, `trigona.html`, `trionymo.html`,
-  `mkd-ekp.html`, `analoga.html`, `trigonometria.html`, `oria.html`, `olokliromata.html`, `kanonika-polygona.html`, `parallilogramma.html`, `paralliles-eutheies.html`, `egegrammena-sximata.html`, `systimata.html`, `proodoi.html`, `polyonyma.html`, `dekadika-pososta.html`, `fysikoi-arithmoi.html`, `protoi-dyadiko.html`, `rhtoi.html`, `eksiswseis.html`, `dianysmata.html`, `eutheia.html`, `metrikes-scheseis.html`, `emvada-b-lykeiou.html`, `symmetria-paralliles.html`, `rolle.html`, `mvt.html`, `kyrtotita.html`, `asymptotes.html`, `migadikoi.html`, `pinakes-orizouses.html`, `grammika-systimata-lykeiou.html`, `metrisi-kyklou.html`, `sfaira-epifaneia-ogkos.html`, `pragmatikoi-rizes.html`, `algebrikes-parastaseis.html`, `ritei-parastaseis.html`, `eksiswseis-paragontopoiisi-anisoseis.html`, `kanonikotites-an2.html`, `kanonikotites-a-gymnasiou.html`, `grammikes-kanonikotites.html`, `emvada-b-gymnasiou.html`, `metasximatismoi.html`, `trigonometria-oxeias-gonias.html`, `vasikes-ennoies.html`, `trigona-tetraplevra.html`) και το εργαλείο `kare-kare.html` για βίντεο καρέ-καρέ.
+  `mkd-ekp.html`, `analoga.html`, `trigonometria.html`, `oria.html`, `olokliromata.html`, `kanonika-polygona.html`, `parallilogramma.html`, `paralliles-eutheies.html`, `egegrammena-sximata.html`, `trigona-a-lykeiou.html`, `systimata.html`, `proodoi.html`, `polyonyma.html`, `dekadika-pososta.html`, `fysikoi-arithmoi.html`, `protoi-dyadiko.html`, `rhtoi.html`, `eksiswseis.html`, `dianysmata.html`, `eutheia.html`, `metrikes-scheseis.html`, `emvada-b-lykeiou.html`, `symmetria-paralliles.html`, `rolle.html`, `mvt.html`, `kyrtotita.html`, `asymptotes.html`, `migadikoi.html`, `pinakes-orizouses.html`, `grammika-systimata-lykeiou.html`, `metrisi-kyklou.html`, `sfaira-epifaneia-ogkos.html`, `pragmatikoi-rizes.html`, `algebrikes-parastaseis.html`, `ritei-parastaseis.html`, `eksiswseis-paragontopoiisi-anisoseis.html`, `kanonikotites-an2.html`, `kanonikotites-a-gymnasiou.html`, `grammikes-kanonikotites.html`, `emvada-b-gymnasiou.html`, `metasximatismoi.html`, `trigonometria-oxeias-gonias.html`, `vasikes-ennoies.html`, `trigona-tetraplevra.html`) και το εργαλείο `kare-kare.html` για βίντεο καρέ-καρέ.
 - Η βιβλιοθήκη QR είναι **ενσωματωμένη** μέσα στο `index.html` (δεν χρειάζεται ξεχωριστό αρχείο).
 
 | Μοντέλο | Επίπεδο | AR |
@@ -75,6 +75,7 @@
 | Συστήματα (`systimata.html`) | Β΄ Λυκείου, Άλγεβρα, Κεφάλαιο 1 (§1.1 Γραμμικά συστήματα, §1.2 Μη γραμμικά συστήματα) | Γυαλιά XR, tablet Samsung και προβολή 3D, χωρίς μοντέλο `.glb` |
 | Παράλληλες ευθείες (`paralliles-eutheies.html`) | Α΄ Λυκείου, Γεωμετρία, Κεφάλαιο 4 (παράλληλες ευθείες, κύκλοι τριγώνου, άθροισμα γωνιών) | Γυαλιά XR, tablet Samsung και προβολή 3D, χωρίς μοντέλο `.glb` |
 | Εγγεγραμμένα σχήματα (`egegrammena-sximata.html`) | Α΄ Λυκείου, Γεωμετρία, Κεφάλαιο 6 (§6.1 έως §6.6, κύκλος, εγγεγραμμένες γωνίες και εγγεγραμμένο τετράπλευρο) | Γυαλιά XR, tablet Samsung και προβολή 3D, χωρίς μοντέλο `.glb` |
+| Τρίγωνα στη δουλειά (`trigona-a-lykeiou.html`) | Α΄ Λυκείου, Γεωμετρία, Κεφάλαιο 3, Τρίγωνα (πολλαπλό βιβλίο, σενάριο 8, έκδοση 2) | Γυαλιά XR, tablet Samsung και προβολή 3D, χωρίς μοντέλο `.glb` |
 | Πρόοδοι (`proodoi.html`) | Α΄ Λυκείου, Άλγεβρα, Κεφάλαιο 5 (ακολουθίες, αριθμητική και γεωμετρική πρόοδος, ανατοκισμός) | Γυαλιά XR, tablet Samsung και προβολή 3D, χωρίς μοντέλο `.glb` |
 
 Όλα τα μοντέλα είναι περίπου **25 εκατοστά** — μέγεθος που κάθεται σε θρανίο.
@@ -89,7 +90,7 @@
 2. Επίλεξε **όλα** τα αρχεία αυτού του φακέλου:
    `index.html`, `m.html`, `check.html`, `404.html`, `.nojekyll`,
    31 × `.glb`, 7 × `.usdz`, `QR_pythagoras.png`, `pythagoras.html`, `emvada.html`, `klasmata.html`, `gonies-symmetria.html`, `trigona.html`,
-   `trionymo.html`, `kare-kare.html`, `mkd-ekp.html`, `analoga.html`, `trigonometria.html`, `grammika-systimata.html`, `oria.html`, `olokliromata.html`, `kanonika-polygona.html`, `parallilogramma.html`, `paralliles-eutheies.html`, `egegrammena-sximata.html`, `systimata.html`, `proodoi.html`, `polyonyma.html`, `dekadika-pososta.html`, `fysikoi-arithmoi.html`, `protoi-dyadiko.html`, `rhtoi.html`, `eksiswseis.html`, `dianysmata.html`, `eutheia.html`, `metrikes-scheseis.html`, `emvada-b-lykeiou.html`, `symmetria-paralliles.html`, `sterea-ogkoi.html`, `rolle.html`, `rolle-lib.js`, `mvt.html`, `mvt-lib.js`, `kyrtotita.html`, `kyrtotita-lib.js`, `asymptotes.html`, `asymptotes-lib.js`, `migadikoi.html`, `migadikoi-lib.js`, `pinakes-orizouses.html`, `grammika-systimata-lykeiou.html`, `grammika-systimata-lykeiou-lib.js`, `metrisi-kyklou.html`, `pragmatikoi-rizes.html`, `algebrikes-parastaseis.html`, `ritei-parastaseis.html`, `eksiswseis-paragontopoiisi-anisoseis.html`, `kanonikotites-an2.html`, `kanonikotites-a-gymnasiou.html`, `grammikes-kanonikotites.html`, `emvada-b-gymnasiou.html`, `metasximatismoi.html`, `trigonometria-oxeias-gonias.html`, `vasikes-ennoies.html`, `trigona-tetraplevra.html`, `README.md`.
+   `trionymo.html`, `kare-kare.html`, `mkd-ekp.html`, `analoga.html`, `trigonometria.html`, `grammika-systimata.html`, `oria.html`, `olokliromata.html`, `kanonika-polygona.html`, `parallilogramma.html`, `paralliles-eutheies.html`, `egegrammena-sximata.html`, `trigona-a-lykeiou.html`, `systimata.html`, `proodoi.html`, `polyonyma.html`, `dekadika-pososta.html`, `fysikoi-arithmoi.html`, `protoi-dyadiko.html`, `rhtoi.html`, `eksiswseis.html`, `dianysmata.html`, `eutheia.html`, `metrikes-scheseis.html`, `emvada-b-lykeiou.html`, `symmetria-paralliles.html`, `sterea-ogkoi.html`, `rolle.html`, `rolle-lib.js`, `mvt.html`, `mvt-lib.js`, `kyrtotita.html`, `kyrtotita-lib.js`, `asymptotes.html`, `asymptotes-lib.js`, `migadikoi.html`, `migadikoi-lib.js`, `pinakes-orizouses.html`, `grammika-systimata-lykeiou.html`, `grammika-systimata-lykeiou-lib.js`, `metrisi-kyklou.html`, `pragmatikoi-rizes.html`, `algebrikes-parastaseis.html`, `ritei-parastaseis.html`, `eksiswseis-paragontopoiisi-anisoseis.html`, `kanonikotites-an2.html`, `kanonikotites-a-gymnasiou.html`, `grammikes-kanonikotites.html`, `emvada-b-gymnasiou.html`, `metasximatismoi.html`, `trigonometria-oxeias-gonias.html`, `vasikes-ennoies.html`, `trigona-tetraplevra.html`, `README.md`.
    (Σύρε τα αρχεία, **όχι** τον φάκελο — αλλιώς μπαίνουν σε υποφάκελο και σπάνε οι διευθύνσεις.)
 3. **Commit changes**.
 4. **Settings → Pages** → Deploy from a branch → **main / (root)** → **Save**.
@@ -213,6 +214,9 @@ i/2, j/3, k/4 έχει όγκο ¼ όταν i · j · k = 6, με i ≤ 2, j ≤
 
 Για τα σενάρια «Τα Τρίγωνα στο Κέντρο Καινοτομίας» (Γ΄ Γυμνασίου, §1.1 και §1.5, και η επέκταση στην
 Α΄ Λυκείου, Κεφάλαιο 3), Σταθμός 4 «Η πυραμίδα του Θαλή»:
+
+Η έκδοση 2 του σεναρίου 8 (Α΄ Λυκείου, πολλαπλό βιβλίο, Δεκέμβριος 2026) έχει δικούς της σταθμούς και δική της
+σελίδα, την `trigona-a-lykeiou.html`: δείτε την ενότητα «Τρίγωνα στη δουλειά» πιο κάτω.
 
 - `trigona.html` — WebXR για τα γυαλιά Magic Leap 2 και Meta Quest 3 (και προβολή 3D σε κάθε συσκευή).
   Η Μεγάλη Πυραμίδα (βάση 230,3 m, αρχικό ύψος περίπου 146,6 m) και μια κατακόρυφη ράβδος h = 2 m
@@ -1240,6 +1244,60 @@ g και το επίπεδό της, χρυσό #E8A32C η λύση, πορτο�
 
 Η σελίδα δεν έχει δοκιμαστεί μέσα στα γυαλιά ή στο tablet Samsung, μόνο σε headless Chrome (προβολή 3D, και οι οκτώ σκηνές, έλεγχος σφαλμάτων και τιμές των παραμέτρων). Οι εφαρμογές GeoGebra 03, 06, 07, 12, 14, 16 και 17 δεν έχουν αντίστοιχη σκηνή XR. Στο GeoGebra οι αριθμοί στους ολισθητές και στους άξονες εμφανίζονται με τελεία, ενώ τα κείμενα του πίνακα έχουν κόμμα.
 
+
+## Τρίγωνα στη δουλειά στο Κέντρο Καινοτομίας (σενάριο 8, έκδοση 2, Α΄ Λυκείου, Γεωμετρία, Κεφάλαιο 3, πολλαπλό βιβλίο)
+
+Η έκδοση 2 του σεναρίου 8 αντικαθιστά την «Επέκταση στην Α΄ Λυκείου» του Οκτωβρίου 2026, που χρησιμοποιούσε τους
+σταθμούς της Γ΄ Γυμνασίου. Ακολουθεί το πολλαπλό βιβλίο Γεωμετρίας (Ελληνική Γραφή, Μεθοδικό, Πεδίο, Ρεκούμης) και
+την ενότητα «Τρίγωνα» του ενιαίου βιβλίου (Κεφάλαιο 3), με οκτώ σταθμούς εφαρμογών από την καθημερινότητα.
+Το σενάριο έχει 16 εφαρμογές GeoGebra (αρχεία `Τρίγωνα Α Λυκείου NN - Τίτλος.ggb`) και μία σελίδα WebXR με 8 σκηνές.
+Τα αρχεία .ggb έχουν ανέβει στον λογαριασμό στο geogebra.org (δεν μπαίνουν στο GitHub) και οι σύνδεσμοι είναι στην τελευταία στήλη.
+
+| Αρχείο GeoGebra | Σταθμός, παράγραφος | Τι δείχνει | Σύνδεσμος |
+|---|---|---|---|
+| 01 Το αλφάδι - ισοσκελές τρίγωνο και νήμα της στάθμης | 1, §3.2 έως §3.5 | Το νήμα περνά από το μέσο Μ΄ της δοκού μόνο όταν η ΒΓ είναι οριζόντια, ΑΒΜ = ΑΓΜ (ΠΠΠ) ⇒ ΑΜ ⟂ ΒΓ | https://www.geogebra.org/m/fktedrqf |
+| 02 Η αναστροφή του αλφαδιού - βαθμονόμηση | 1, §3.5 | Δύο ενδείξεις πριν και μετά την αναστροφή: (r₁ + r₂)/2 δίνει το σφάλμα της χαραγής, (r₁ − r₂)/2 την κλίση | https://www.geogebra.org/m/jdxf7x9n |
+| 03 Ο ιστός και οι τρεις αντηρίδες σε 3D | 2, §3.5, §3.6 | Ιστός κάθετος στο έδαφος και ίσες αγκυρώσεις δίνουν ίσες αντηρίδες, ενώ με κλίση οι αντηρίδες διαφέρουν | https://www.geogebra.org/m/kubwv9gu |
+| 04 Ορθογώνια τρίγωνα - δύο στοιχεία αρκούν | 2, §3.6 | Τα κριτήρια ισότητας ορθογωνίων τριγώνων με τη γωνία στήριξης ραφιού 120, 90 και 150 mm | https://www.geogebra.org/m/dwscaunx |
+| 05 Δύο κεραίες - η μεσοκάθετος ως γεωμετρικός τόπος | 3, §3.7 | Οι περιοχές των δύο κεραιών, η μεσοκάθετος με ΡΑ = ΡΒ και τα σχοινιά ίσου μήκους | https://www.geogebra.org/m/p4mbf3ku |
+| 06 Τρεις κεραίες - περιοχές εξυπηρέτησης | 3, §3.7 | Τα σύνορα είναι κομμάτια των τριών μεσοκαθέτων, που περνούν από το ίδιο σημείο | https://www.geogebra.org/m/rxhpqkfh |
+| 07 Σημεία που ισαπέχουν από δύο τοίχους - η διχοτόμος | 4, §3.6, §3.7 | ΡΕ = ΡΖ μόνο πάνω στη διχοτόμο, αισθητήρες στις 45° μπροστά, απόδειξη με υποτείνουσα και κάθετη | https://www.geogebra.org/m/cyrwba2f |
+| 08 Η πορεία του ρομπότ στον διάδρομο | 4, §3.7, §3.17 | Ο ελεγκτής εξισώνει τις δύο ενδείξεις, στάση όταν το άθροισμα γίνει μικρότερο από 30 cm, διχοτόμος με κανόνα και διαβήτη | https://www.geogebra.org/m/dmz9njg3 |
+| 09 Κάθετη και πλάγιες - ο συντομότερος αγωγός | 5, §3.10, §3.11 | ΠΗ < ΠΑ στο ορθογώνιο τρίγωνο ΠΗΑ και το κόστος του σωλήνα (12 € το μέτρο) | https://www.geogebra.org/m/ebkfzjnd |
+| 10 Ευθεία και κύκλος - θα βραχεί ο δρόμος | 5, §3.14 | Σύγκριση του δ με το R: τέμνει, εφάπτεται ή μένει στεγνός, βρεγμένο τμήμα 2√(R² − δ²) | https://www.geogebra.org/m/tpwxyvva |
+| 11 Δύο κύκλοι και η τριγωνική ανισότητα | 6, §3.12, §3.16 | Οι θέσεις δύο κύκλων και η συνθήκη \|r₁ − r₂\| < d < r₁ + r₂ | https://www.geogebra.org/m/hcve72pp |
+| 12 Τριλατέρωση - το επίκεντρο του σεισμού | 6, §3.16, §3.18 | Τρεις σταθμοί, ακτίνες r = 8 · Δt και το κοινό σημείο των τριών κύκλων | https://www.geogebra.org/m/qmu2f4mz |
+| 13 Ο ελεγκτής ποιότητας - ποιες μετρήσεις αρκούν | 7, §3.2 έως §3.4 | ΠΓΠ, ΓΠΓ και ΠΠΠ αρκούν, ενώ δύο πλευρές με μη περιεχόμενη γωνία, οι τρεις γωνίες ή η περίμετρος δεν αρκούν | https://www.geogebra.org/m/vxsu5ejd |
+| 14 Ίσο ανεστραμμένο ή απλώς όμοιο | 7, §3.1 έως §3.4 | Μετατόπιση, στροφή και αναποδογύρισμα δίνουν ίσο κομμάτι, η κλίμακα k ≠ 1 δίνει όμοιο | https://www.geogebra.org/m/egqc8vjf |
+| 15 Ο ορίζοντας σε τομή - η εφαπτομένη από την κορυφή του πύργου | 8, §3.14, §3.15 | ΟΤ ⟂ ΡΤ, ΡΤ = ΡΤ΄ = √((R + h)² − R²) και η ΟΡ διχοτομεί τη γωνία ΤΡΤ΄ | https://www.geogebra.org/m/xdmhv8j7 |
+| 16 Πόσο μακριά βλέπω - ύψος και απόσταση ορίζοντα | 8, §3.15 | d = √((R + h)² − R²) για R = 6371 km και η προσέγγιση 3,57 · √h | https://www.geogebra.org/m/dwgjqybj |
+
+- `trigona-a-lykeiou.html` — WebXR για τα γυαλιά Magic Leap 2 και Meta Quest 3, για tablet Samsung και ως προβολή 3D σε κάθε συσκευή,
+  https://makariadis-ic.github.io/Maths---AR/trigona-a-lykeiou.html. Είναι ένα αυτόνομο αρχείο (το three.js 0.187 φορτώνεται από CDN,
+  χρειάζεται σύνδεση στο διαδίκτυο). Η σκηνή ανοίγει με `?k=0` έως `?k=7`, μία για κάθε σταθμό. Στα γυαλιά οι σκηνές εμφανίζονται
+  μπροστά στον μαθητή με το έδαφος οριζόντιο, και ο πίνακας με τις τιμές και τα κουμπιά (Προηγούμενη, Παύση / Συνέχεια, Επόμενη,
+  − και +) βρίσκεται δεξιά· η σκανδάλη (ή το τσίμπημα στα χέρια) πατά το κουμπί που δείχνει η ακτίνα και αλλιώς σταματά ή συνεχίζει
+  την κίνηση, και ο μοχλός αριστερά και δεξιά αλλάζει την παράμετρο. Στο tablet Samsung η σελίδα ανοίγει σε AR με επιφάνεια: το
+  πάτημα στην οθόνη τοποθετεί τη σκηνή στην επιφάνεια που δείχνει ο κύκλος-στόχος, και ο ολισθητής και τα κουμπιά ελέγχουν τη σκηνή.
+  Στην προβολή 3D (υπολογιστής ή tablet χωρίς AR) η σκηνή στρέφεται με σύρσιμο και ο τροχός του ποντικιού τη μεγεθύνει.
+
+| Σκηνή | Τίτλος | Σταθμός | Τι δείχνει |
+|---|---|---|---|
+| 1 (`?k=0`) | Το αλφάδι στην πλαγιά | 1 | Κλίση εδάφους από −8° έως 8° και η απόσταση του νήματος από το μέσο Μ΄ της δοκού |
+| 2 (`?k=1`) | Ο ιστός και οι τρεις αντηρίδες | 2 | Κλίση του ιστού από 0° έως 12° και τα μήκη ΑΒ, ΑΓ, ΑΔ, ίσα μόνο με κατακόρυφο ιστό |
+| 3 (`?k=2`) | Δύο κεραίες: το μεσοκάθετο επίπεδο | 3 | Το κινητό διασχίζει τη μεσοκάθετο του ΑΒ, στον χώρο το μεσοκάθετο επίπεδο |
+| 4 (`?k=3`) | Ο διάδρομος και η διχοτόμος | 4 | Το ρομπότ με αισθητήρες στις 45° εξισώνει τις ενδείξεις και κινείται πάνω στη διχοτόμο, στον χώρο το διχοτόμο επίπεδο |
+| 5 (`?k=4`) | Ο εκτοξευτήρας και ο δρόμος | 5 | Η κάθετη ΚΗ, μια πλάγια ΚΑ και οι θέσεις του δρόμου ως προς τον κύκλο ποτίσματος |
+| 6 (`?k=5`) | Τριλατέρωση: το επίκεντρο | 6 | Με ταχύτητα v = 8 km ανά δευτερόλεπτο Δt οι τρεις κύκλοι περνούν από το επίκεντρο |
+| 7 (`?k=6`) | Ποιοτικός έλεγχος στη γραμμή παραγωγής | 7 | Πέντε τριγωνικά κομμάτια περνούν από την κάμερα και παίρνουν πράσινη ή κόκκινη σήμανση |
+| 8 (`?k=7`) | Ο ορίζοντας από την κορυφή του πύργου | 8 | Ο κώνος των εφαπτομένων από το Ρ και ο κύκλος του ορίζοντα στο κομμάτι σφαίρας R = 120 mm |
+
+Χρώματα (ίδια σε GeoGebra και XR): σταθερά σημεία και κείμενα σκούρα, πρώτο στοιχείο μπλε, δεύτερο πράσινο, ίχνη και αισθητήρες
+κόκκινα και μωβ, διχοτόμος και συμπεράσματα τιρκουάζ, ολισθητές και πορεία του ρομπότ πορτοκαλί.
+
+Η σελίδα δεν έχει δοκιμαστεί μέσα στα γυαλιά ή στο tablet Samsung, μόνο σε headless Chrome (προβολή 3D, και οι οκτώ σκηνές,
+έλεγχος σφαλμάτων και τιμές των παραμέτρων). Οι εφαρμογές GeoGebra 02, 04, 06, 08, 09, 11, 13, 14 και 16 δεν έχουν αντίστοιχη
+σκηνή XR.
 
 ## Στερεομετρία στο Κέντρο Καινοτομίας (σενάριο 71, Α΄ Λυκείου, Γεωμετρία, Κεφάλαιο 5)
 
