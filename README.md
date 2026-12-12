@@ -13,7 +13,7 @@
 - `.nojekyll` — λέει στο GitHub Pages να σερβίρει τα αρχεία ως έχουν.
 - 31 μοντέλα `.glb` + 7 `.usdz` (για iPhone).
 - Οι σελίδες WebXR για τα γυαλιά (`pythagoras.html`, `emvada.html`, `klasmata.html`, `gonies-symmetria.html`, `trigona.html`, `trionymo.html`,
-  `mkd-ekp.html`, `analoga.html`, `trigonometria.html`, `oria.html`, `olokliromata.html`, `kanonika-polygona.html`, `parallilogramma.html`, `paralliles-eutheies.html`, `egegrammena-sximata.html`, `trigona-a-lykeiou.html`, `systimata.html`, `proodoi.html`, `polyonyma.html`, `dekadika-pososta.html`, `fysikoi-arithmoi.html`, `protoi-dyadiko.html`, `rhtoi.html`, `eksiswseis.html`, `dianysmata.html`, `eutheia.html`, `metrikes-scheseis.html`, `emvada-b-lykeiou.html`, `symmetria-paralliles.html`, `rolle.html`, `mvt.html`, `kyrtotita.html`, `asymptotes.html`, `migadikoi.html`, `pinakes-orizouses.html`, `grammika-systimata-lykeiou.html`, `metrisi-kyklou.html`, `sfaira-epifaneia-ogkos.html`, `pragmatikoi-rizes.html`, `algebrikes-parastaseis.html`, `ritei-parastaseis.html`, `eksiswseis-paragontopoiisi-anisoseis.html`, `kanonikotites-an2.html`, `kanonikotites-a-gymnasiou.html`, `grammikes-kanonikotites.html`, `emvada-b-gymnasiou.html`, `metasximatismoi.html`, `trigonometria-oxeias-gonias.html`, `vasikes-ennoies.html`, `trigona-tetraplevra.html`) και το εργαλείο `kare-kare.html` για βίντεο καρέ-καρέ.
+  `mkd-ekp.html`, `analoga.html`, `trigonometria.html`, `oria.html`, `olokliromata.html`, `kanonika-polygona.html`, `parallilogramma.html`, `paralliles-eutheies.html`, `egegrammena-sximata.html`, `trigona-a-lykeiou.html`, `systimata.html`, `proodoi.html`, `polyonyma.html`, `dekadika-pososta.html`, `fysikoi-arithmoi.html`, `protoi-dyadiko.html`, `rhtoi.html`, `eksiswseis.html`, `dianysmata.html`, `eutheia.html`, `metrikes-scheseis.html`, `emvada-b-lykeiou.html`, `symmetria-paralliles.html`, `rolle.html`, `mvt.html`, `kyrtotita.html`, `asymptotes.html`, `migadikoi.html`, `pinakes-orizouses.html`, `grammika-systimata-lykeiou.html`, `metrisi-kyklou.html`, `sfaira-epifaneia-ogkos.html`, `pragmatikoi-rizes.html`, `algebrikes-parastaseis.html`, `ritei-parastaseis.html`, `eksiswseis-paragontopoiisi-anisoseis.html`, `kanonikotites-an2.html`, `kanonikotites-a-gymnasiou.html`, `grammikes-kanonikotites.html`, `emvada-b-gymnasiou.html`, `metasximatismoi.html`, `trigonometria-oxeias-gonias.html`, `vasikes-ennoies.html`, `trigona-tetraplevra.html`, `st-1-arithmoi-prakseis-xr.html`) και το εργαλείο `kare-kare.html` για βίντεο καρέ-καρέ.
 - Η βιβλιοθήκη QR είναι **ενσωματωμένη** μέσα στο `index.html` (δεν χρειάζεται ξεχωριστό αρχείο).
 
 | Μοντέλο | Επίπεδο | AR |
@@ -44,6 +44,7 @@
 | Ανισότητες και απόλυτες τιμές (`anisotites.html`) | Α΄ Λυκείου, Άλγεβρα, Κεφάλαιο 2, §2.2 έως §2.4 (σενάριο 73) | Γυαλιά XR και tablet Samsung, χωρίς μοντέλο `.glb` |
 | Ανισώσεις 1ου και 2ου βαθμού στην καθημερινότητα (`anisoseis-xr.html`) | Α΄ Λυκείου, Άλγεβρα, §2.3.2, 2.3.3, 2.3.8 έως 2.3.10, 2.4.8 (σενάριο «Ανισώσεις 1ου και 2ου βαθμού», πολλαπλό βιβλίο) | Γυαλιά XR και tablet Samsung, χωρίς μοντέλο `.glb` |
 | Απόλυτες τιμές, νιοστές ρίζες και δυνάμεις με ρητό εκθέτη στην καθημερινότητα (`rizes-dynameis-xr.html`) | Α΄ Λυκείου, Άλγεβρα, §1.1.4 έως 1.1.8, 2.3.3, 2.3.4 (σενάριο «Απόλυτες τιμές, νιοστές ρίζες και δυνάμεις με ρητό εκθέτη», πολλαπλό βιβλίο) | Γυαλιά XR και tablet Samsung, χωρίς μοντέλο `.glb` |
+| Αριθμοί και πράξεις (`st-1-arithmoi-prakseis-xr.html`) | ΣΤ΄ Δημοτικού, Ενότητα 1 (§ 1–11), πολλαπλό βιβλίο (Πουκαμισάς) | Γυαλιά XR και tablet Samsung, χωρίς μοντέλο `.glb` |
 | Μιγαδικοί αριθμοί (`migadikoi.html`) | Γ΄ Λυκείου, Μιγαδικοί αριθμοί (εκτός ύλης) | Γυαλιά XR και tablet Samsung, χωρίς μοντέλο `.glb` |
 | Πίνακες και ορίζουσες (`pinakes-orizouses.html`) | Γ΄ Λυκείου, Πίνακες και ορίζουσες (εκτός ύλης) | Γυαλιά XR και tablet Samsung, χωρίς μοντέλο `.glb` |
 | Γραμμικά συστήματα (`grammika-systimata-lykeiou.html`) | Γ΄ Λυκείου, Γραμμικά συστήματα (εκτός ύλης) | Γυαλιά XR και tablet Samsung, χωρίς μοντέλο `.glb` |
@@ -1750,3 +1751,22 @@ g και το επίπεδό της, χρυσό #E8A32C η λύση, πορτο�
   7. Σχέση εξάρτησης ποσοτικού και κατηγορικού χαρακτηριστικού: ώρες ύπνου ανά στάθμη (ένταση της σχέσης).
   8. Μέση απόλυτη απόκλιση, διασπορά και τυπική απόκλιση ως εμβαδά τετραγώνων (πέμπτη τιμή x5).
   9. Ερμηνεία πολλαπλών θηκογραμμάτων: ταχύτητες δύο πόλεων και όριο 50 km/h (μετατόπιση, διασπορά).
+
+## Αριθμοί και πράξεις στο Κέντρο Καινοτομίας (ΣΤ΄ Δημοτικού, Ενότητα 1, πολλαπλό βιβλίο)
+
+Συνοδεύει τις 8 εφαρμογές GeoGebra «st1-geogebra-01 … 08» του σεναρίου «Αριθμοί και πράξεις και εφαρμογές τους στο Κέντρο Καινοτομίας ΣΤ΄ Δημοτικού» (12 σταθμοί σε 3 επισκέψεις, ένας για κάθε παράγραφο της Ενότητας 1).
+
+- `st-1-arithmoi-prakseis-xr.html`: WebXR για τα γυαλιά Magic Leap 2 και Meta Quest 3, και AR ή προβολή 3D στο tablet Samsung (και σε κάθε άλλη συσκευή),
+  https://makariadis-ic.github.io/Maths---AR/st-1-arithmoi-prakseis-xr.html. Αυτόνομο αρχείο (three.js 0.160.0 από το jsDelivr), δεν χρειάζεται `-lib.js` ούτε `.glb`.
+  Η διεύθυνση `st-1-arithmoi-prakseis-xr.html?k=0` ανοίγει κατευθείαν μια κατάσταση (από 0 έως 8). Οθόνη: ολισθητές HTML. AR σε tablet: τοποθέτηση με hit-test και ολισθητές HTML. Στα γυαλιά: πάνελ με κουμπιά − και +.
+- Εννέα καταστάσεις:
+  0. Ο κύβος του εκατομμυρίου: από το κυβάκι του 1 cm ως τον κύβο ακμής 1 m, σε πραγματικό μέγεθος στο πάτωμα (§ 1 και § 4).
+  1. Ο κύβος του δισεκατομμυρίου: 1.000 κύβοι του εκατομμυρίου, ακμή 10 m, δίπλα σε παιδί 1,5 m και σε τριώροφο σπίτι 9 m.
+  2. Ο Blue-Bot στον πίνακα θέσης: πληθυσμοί χωρών, βήματα των 15 cm, αξία του ψηφίου (§ 1).
+  3. Πληθυσμοί στην αριθμογραμμή: τρεις μεγεθύνσεις (§ 2).
+  4. Το κοντέρ: προηγούμενος και επόμενος αριθμός, οι τροχοί που αλλάζουν (§ 1 και § 3).
+  5. Η πολυκατοικία των δυνάμεων: βάση 2 έως 6, εκθέτης 1 έως 3 (§ 4).
+  6. Τα γρανάζια και το ΕΚΠ: γρανάζια 12, 20, 28 και 36 δοντιών με δείκτες (§ 9).
+  7. Το κόσκινο του Ερατοσθένη: καπάκια στα πολλαπλάσια των 2, 3, 5 και 7, οι 25 πρώτοι έως το 100 (§ 10).
+  8. Το δέντρο των παραγόντων: 48, 84, 495, 360, 36, 54, 150, 210 βήμα προς βήμα, με την ανάλυση σε δυνάμεις (§ 11).
+  Δεν έχει δοκιμαστεί σε Magic Leap 2, Meta Quest 3 και tablet (δοκιμή μόνο σε headless Chrome: όλοι οι συνδυασμοί τιμών χωρίς NaN ή σφάλματα σελίδας).
