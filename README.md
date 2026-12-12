@@ -13,7 +13,7 @@
 - `.nojekyll` — λέει στο GitHub Pages να σερβίρει τα αρχεία ως έχουν.
 - 31 μοντέλα `.glb` + 7 `.usdz` (για iPhone).
 - Οι σελίδες WebXR για τα γυαλιά (`pythagoras.html`, `emvada.html`, `klasmata.html`, `gonies-symmetria.html`, `trigona.html`, `trionymo.html`,
-  `mkd-ekp.html`, `analoga.html`, `trigonometria.html`, `oria.html`, `olokliromata.html`, `kanonika-polygona.html`, `parallilogramma.html`, `paralliles-eutheies.html`, `egegrammena-sximata.html`, `trigona-a-lykeiou.html`, `systimata.html`, `proodoi.html`, `polyonyma.html`, `dekadika-pososta.html`, `fysikoi-arithmoi.html`, `protoi-dyadiko.html`, `rhtoi.html`, `eksiswseis.html`, `dianysmata.html`, `eutheia.html`, `metrikes-scheseis.html`, `emvada-b-lykeiou.html`, `symmetria-paralliles.html`, `rolle.html`, `mvt.html`, `kyrtotita.html`, `asymptotes.html`, `migadikoi.html`, `pinakes-orizouses.html`, `grammika-systimata-lykeiou.html`, `metrisi-kyklou.html`, `sfaira-epifaneia-ogkos.html`, `pragmatikoi-rizes.html`, `algebrikes-parastaseis.html`, `ritei-parastaseis.html`, `eksiswseis-paragontopoiisi-anisoseis.html`, `kanonikotites-an2.html`, `kanonikotites-a-gymnasiou.html`, `grammikes-kanonikotites.html`, `emvada-b-gymnasiou.html`, `metasximatismoi.html`, `trigonometria-oxeias-gonias.html`, `vasikes-ennoies.html`, `trigona-tetraplevra.html`, `st-1-arithmoi-prakseis-xr.html`, `st-3-exisoseis-logoi-analogies-xr.html`) και το εργαλείο `kare-kare.html` για βίντεο καρέ-καρέ.
+  `mkd-ekp.html`, `analoga.html`, `trigonometria.html`, `oria.html`, `olokliromata.html`, `kanonika-polygona.html`, `parallilogramma.html`, `paralliles-eutheies.html`, `egegrammena-sximata.html`, `trigona-a-lykeiou.html`, `systimata.html`, `proodoi.html`, `polyonyma.html`, `dekadika-pososta.html`, `fysikoi-arithmoi.html`, `protoi-dyadiko.html`, `rhtoi.html`, `eksiswseis.html`, `dianysmata.html`, `eutheia.html`, `metrikes-scheseis.html`, `emvada-b-lykeiou.html`, `symmetria-paralliles.html`, `rolle.html`, `mvt.html`, `kyrtotita.html`, `asymptotes.html`, `migadikoi.html`, `pinakes-orizouses.html`, `grammika-systimata-lykeiou.html`, `metrisi-kyklou.html`, `sfaira-epifaneia-ogkos.html`, `pragmatikoi-rizes.html`, `algebrikes-parastaseis.html`, `ritei-parastaseis.html`, `eksiswseis-paragontopoiisi-anisoseis.html`, `kanonikotites-an2.html`, `kanonikotites-a-gymnasiou.html`, `grammikes-kanonikotites.html`, `emvada-b-gymnasiou.html`, `metasximatismoi.html`, `trigonometria-oxeias-gonias.html`, `vasikes-ennoies.html`, `trigona-tetraplevra.html`, `st-1-arithmoi-prakseis-xr.html`, `st-2-rhtoi-prakseis-xr.html`, `st-3-exisoseis-logoi-analogies-xr.html`) και το εργαλείο `kare-kare.html` για βίντεο καρέ-καρέ.
 - Η βιβλιοθήκη QR είναι **ενσωματωμένη** μέσα στο `index.html` (δεν χρειάζεται ξεχωριστό αρχείο).
 
 | Μοντέλο | Επίπεδο | AR |
@@ -45,6 +45,7 @@
 | Ανισώσεις 1ου και 2ου βαθμού στην καθημερινότητα (`anisoseis-xr.html`) | Α΄ Λυκείου, Άλγεβρα, §2.3.2, 2.3.3, 2.3.8 έως 2.3.10, 2.4.8 (σενάριο «Ανισώσεις 1ου και 2ου βαθμού», πολλαπλό βιβλίο) | Γυαλιά XR και tablet Samsung, χωρίς μοντέλο `.glb` |
 | Απόλυτες τιμές, νιοστές ρίζες και δυνάμεις με ρητό εκθέτη στην καθημερινότητα (`rizes-dynameis-xr.html`) | Α΄ Λυκείου, Άλγεβρα, §1.1.4 έως 1.1.8, 2.3.3, 2.3.4 (σενάριο «Απόλυτες τιμές, νιοστές ρίζες και δυνάμεις με ρητό εκθέτη», πολλαπλό βιβλίο) | Γυαλιά XR και tablet Samsung, χωρίς μοντέλο `.glb` |
 | Αριθμοί και πράξεις (`st-1-arithmoi-prakseis-xr.html`) | ΣΤ΄ Δημοτικού, Ενότητα 1 (§ 1–11), πολλαπλό βιβλίο (Πουκαμισάς) | Γυαλιά XR και tablet Samsung, χωρίς μοντέλο `.glb` |
+| Θετικοί ρητοί αριθμοί και πράξεις (`st-2-rhtoi-prakseis-xr.html`) | ΣΤ΄ Δημοτικού, Ενότητα 2 (§ 1–9 και Επαναληπτικό), πολλαπλό βιβλίο (Πουκαμισάς) | Γυαλιά XR και tablet Samsung, χωρίς μοντέλο `.glb` |
 | Εξισώσεις, λόγοι, αναλογίες (`st-3-exisoseis-logoi-analogies-xr.html`) | ΣΤ΄ Δημοτικού, Ενότητα 3 (§ 1–11), πολλαπλό βιβλίο (Πουκαμισάς) | Γυαλιά XR και tablet Samsung, χωρίς μοντέλο `.glb` |
 | Μιγαδικοί αριθμοί (`migadikoi.html`) | Γ΄ Λυκείου, Μιγαδικοί αριθμοί (εκτός ύλης) | Γυαλιά XR και tablet Samsung, χωρίς μοντέλο `.glb` |
 | Πίνακες και ορίζουσες (`pinakes-orizouses.html`) | Γ΄ Λυκείου, Πίνακες και ορίζουσες (εκτός ύλης) | Γυαλιά XR και tablet Samsung, χωρίς μοντέλο `.glb` |
@@ -1771,6 +1772,26 @@ g και το επίπεδό της, χρυσό #E8A32C η λύση, πορτο�
   7. Το κόσκινο του Ερατοσθένη: καπάκια στα πολλαπλάσια των 2, 3, 5 και 7, οι 25 πρώτοι έως το 100 (§ 10).
   8. Το δέντρο των παραγόντων: 48, 84, 495, 360, 36, 54, 150, 210 βήμα προς βήμα, με την ανάλυση σε δυνάμεις (§ 11).
   Δεν έχει δοκιμαστεί σε Magic Leap 2, Meta Quest 3 και tablet (δοκιμή μόνο σε headless Chrome: όλοι οι συνδυασμοί τιμών χωρίς NaN ή σφάλματα σελίδας).
+
+## Θετικοί ρητοί αριθμοί και πράξεις στο Κέντρο Καινοτομίας (ΣΤ΄ Δημοτικού, Ενότητα 2, πολλαπλό βιβλίο)
+
+Συνοδεύει τις 13 εφαρμογές GeoGebra «st2-geogebra-01 … 13» του σεναρίου «Θετικοί ρητοί αριθμοί και πράξεις και εφαρμογές τους στο Κέντρο Καινοτομίας ΣΤ΄ Δημοτικού» (12 σταθμοί σε 3 επισκέψεις: § 1 έως § 9 της Ενότητας 2, με δύο σταθμούς για την § 6 και δύο για την § 8, και ένας σταθμός για το Επαναληπτικό).
+
+- `st-2-rhtoi-prakseis-xr.html`: WebXR για τα γυαλιά Magic Leap 2 και Meta Quest 3, και AR ή προβολή 3D στο tablet Samsung (και σε κάθε άλλη συσκευή),
+  https://makariadis-ic.github.io/Maths---AR/st-2-rhtoi-prakseis-xr.html. Αυτόνομο αρχείο (three.js 0.160.0 από το jsDelivr), δεν χρειάζεται `-lib.js` ούτε `.glb`.
+  Η διεύθυνση `st-2-rhtoi-prakseis-xr.html?k=0` ανοίγει κατευθείαν μια κατάσταση (από 0 έως 9). Οθόνη: ολισθητές HTML. AR σε tablet: τοποθέτηση με hit-test και ολισθητές HTML. Στα γυαλιά: πάνελ με κουμπιά − και +.
+- Δέκα καταστάσεις:
+  0. Ο κήπος του κ. Νίκου: κυκλικός κήπος διαμέτρου 2 m σε 12 ίσα κομμάτια, σε πραγματικό μέγεθος στο πάτωμα (§ 1).
+  1. Μοιράζουμε δίκαια: a μπάρες ενέργειας σε b παιδιά, a : b = a/b (§ 2).
+  2. Ο τοίχος των κλασμάτων: ισοδύναμα κλάσματα και απλοποίηση (§ 3).
+  3. Οι σοκολάτες και η κοινή μονάδα: σύγκριση ετερώνυμων κλασμάτων με το Ε.Κ.Π. των παρονομαστών (§ 4).
+  4. Το ρολόι των κλασμάτων: πρόσθεση και αφαίρεση κλασμάτων της ώρας με κοινό παρονομαστή το 12 (§ 5).
+  5. Το κέικ στο ταψί: γινόμενο κλασμάτων ως εμβαδόν (§ 6).
+  6. Το μπουκάλι και τα ποτήρια: διαίρεση κλασμάτων, ποτήρια 1/6, 1/4, 1/3 και 1/2 λίτρου σε πραγματικό μέγεθος (§ 6).
+  7. Τα δώρα των γενεθλίων: κλάσμα ποσότητας και κλάσμα του υπολοίπου (§ 7).
+  8. Η κορδέλα της ρυθμικής: αναγωγή στην κλασματική μονάδα, κορδέλα 9 m σε πραγματικό μέγεθος στο πάτωμα (§ 8).
+  9. Λάρισα – Βόλος: τα κλάσματα της διαδρομής των 60 km στον δρόμο των 2,40 m του Κέντρου (Επαναληπτικό).
+  Δεν έχει δοκιμαστεί σε Magic Leap 2, Meta Quest 3 και tablet (δοκιμή μόνο σε headless Chrome: όλες οι καταστάσεις χωρίς σφάλματα σελίδας).
 
 ## Εξισώσεις, λόγοι, αναλογίες στο Κέντρο Καινοτομίας (ΣΤ΄ Δημοτικού, Ενότητα 3, πολλαπλό βιβλίο)
 
