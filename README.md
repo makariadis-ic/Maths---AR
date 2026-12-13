@@ -13,7 +13,7 @@
 - `.nojekyll` — λέει στο GitHub Pages να σερβίρει τα αρχεία ως έχουν.
 - 31 μοντέλα `.glb` + 7 `.usdz` (για iPhone).
 - Οι σελίδες WebXR για τα γυαλιά (`pythagoras.html`, `emvada.html`, `klasmata.html`, `gonies-symmetria.html`, `trigona.html`, `trionymo.html`,
-  `mkd-ekp.html`, `analoga.html`, `trigonometria.html`, `oria.html`, `olokliromata.html`, `kanonika-polygona.html`, `parallilogramma.html`, `paralliles-eutheies.html`, `egegrammena-sximata.html`, `trigona-a-lykeiou.html`, `systimata.html`, `proodoi.html`, `polyonyma.html`, `dekadika-pososta.html`, `fysikoi-arithmoi.html`, `protoi-dyadiko.html`, `rhtoi.html`, `eksiswseis.html`, `dianysmata.html`, `eutheia.html`, `metrikes-scheseis.html`, `emvada-b-lykeiou.html`, `symmetria-paralliles.html`, `rolle.html`, `mvt.html`, `kyrtotita.html`, `asymptotes.html`, `migadikoi.html`, `pinakes-orizouses.html`, `grammika-systimata-lykeiou.html`, `metrisi-kyklou.html`, `sfaira-epifaneia-ogkos.html`, `pragmatikoi-rizes.html`, `algebrikes-parastaseis.html`, `ritei-parastaseis.html`, `eksiswseis-paragontopoiisi-anisoseis.html`, `kanonikotites-an2.html`, `kanonikotites-a-gymnasiou.html`, `grammikes-kanonikotites.html`, `emvada-b-gymnasiou.html`, `metasximatismoi.html`, `trigonometria-oxeias-gonias.html`, `vasikes-ennoies.html`, `trigona-tetraplevra.html`, `st-1-arithmoi-prakseis-xr.html`, `st-2-rhtoi-prakseis-xr.html`, `st-3-exisoseis-logoi-analogies-xr.html`) και το εργαλείο `kare-kare.html` για βίντεο καρέ-καρέ.
+  `mkd-ekp.html`, `analoga.html`, `trigonometria.html`, `oria.html`, `olokliromata.html`, `kanonika-polygona.html`, `parallilogramma.html`, `paralliles-eutheies.html`, `egegrammena-sximata.html`, `trigona-a-lykeiou.html`, `systimata.html`, `proodoi.html`, `polyonyma.html`, `dekadika-pososta.html`, `fysikoi-arithmoi.html`, `protoi-dyadiko.html`, `rhtoi.html`, `eksiswseis.html`, `dianysmata.html`, `eutheia.html`, `metrikes-scheseis.html`, `emvada-b-lykeiou.html`, `symmetria-paralliles.html`, `rolle.html`, `mvt.html`, `kyrtotita.html`, `asymptotes.html`, `migadikoi.html`, `pinakes-orizouses.html`, `grammika-systimata-lykeiou.html`, `metrisi-kyklou.html`, `sfaira-epifaneia-ogkos.html`, `pragmatikoi-rizes.html`, `algebrikes-parastaseis.html`, `ritei-parastaseis.html`, `eksiswseis-paragontopoiisi-anisoseis.html`, `kanonikotites-an2.html`, `kanonikotites-a-gymnasiou.html`, `grammikes-kanonikotites.html`, `emvada-b-gymnasiou.html`, `metasximatismoi.html`, `trigonometria-oxeias-gonias.html`, `vasikes-ennoies.html`, `trigona-tetraplevra.html`, `st-1-arithmoi-prakseis-xr.html`, `st-2-rhtoi-prakseis-xr.html`, `st-3-exisoseis-logoi-analogies-xr.html`, `st-4-statistiki-pithanotites-xr.html`) και το εργαλείο `kare-kare.html` για βίντεο καρέ-καρέ.
 - Η βιβλιοθήκη QR είναι **ενσωματωμένη** μέσα στο `index.html` (δεν χρειάζεται ξεχωριστό αρχείο).
 
 | Μοντέλο | Επίπεδο | AR |
@@ -47,6 +47,7 @@
 | Αριθμοί και πράξεις (`st-1-arithmoi-prakseis-xr.html`) | ΣΤ΄ Δημοτικού, Ενότητα 1 (§ 1–11), πολλαπλό βιβλίο (Πουκαμισάς) | Γυαλιά XR και tablet Samsung, χωρίς μοντέλο `.glb` |
 | Θετικοί ρητοί αριθμοί και πράξεις (`st-2-rhtoi-prakseis-xr.html`) | ΣΤ΄ Δημοτικού, Ενότητα 2 (§ 1–9 και Επαναληπτικό), πολλαπλό βιβλίο (Πουκαμισάς) | Γυαλιά XR και tablet Samsung, χωρίς μοντέλο `.glb` |
 | Εξισώσεις, λόγοι, αναλογίες (`st-3-exisoseis-logoi-analogies-xr.html`) | ΣΤ΄ Δημοτικού, Ενότητα 3 (§ 1–11), πολλαπλό βιβλίο (Πουκαμισάς) | Γυαλιά XR και tablet Samsung, χωρίς μοντέλο `.glb` |
+| Στατιστική, πιθανότητες (`st-4-statistiki-pithanotites-xr.html`) | ΣΤ΄ Δημοτικού, Ενότητα 4 (§ 1–6), πολλαπλό βιβλίο (Πουκαμισάς) | Γυαλιά XR και tablet Samsung, χωρίς μοντέλο `.glb` |
 | Μιγαδικοί αριθμοί (`migadikoi.html`) | Γ΄ Λυκείου, Μιγαδικοί αριθμοί (εκτός ύλης) | Γυαλιά XR και tablet Samsung, χωρίς μοντέλο `.glb` |
 | Πίνακες και ορίζουσες (`pinakes-orizouses.html`) | Γ΄ Λυκείου, Πίνακες και ορίζουσες (εκτός ύλης) | Γυαλιά XR και tablet Samsung, χωρίς μοντέλο `.glb` |
 | Γραμμικά συστήματα (`grammika-systimata-lykeiou.html`) | Γ΄ Λυκείου, Γραμμικά συστήματα (εκτός ύλης) | Γυαλιά XR και tablet Samsung, χωρίς μοντέλο `.glb` |
@@ -1814,4 +1815,28 @@ g και το επίπεδό της, χρυσό #E8A32C η λύση, πορτο�
   10. Το πλέγμα των 100: κλάσμα, δεκαδικός και ποσοστό (25, 30, 4 και 41 στα 100) (§ 9).
   11. Τελική και αρχική τιμή: τηλεόραση 550 € με έκπτωση 24%, υπολογιστής 418 € (§ 10).
   12. Το ποσοστό στα εκατό: παπούτσια 72 → 54 €, πουλόβερ 44 → 66 €, ερωτηματολόγια 375 από 500 (§ 11).
+  Δεν έχει δοκιμαστεί σε Magic Leap 2, Meta Quest 3 και tablet (δοκιμή μόνο σε headless Chrome: όλες οι καταστάσεις και οι ακραίες τιμές χωρίς σφάλματα σελίδας).
+
+
+## Στατιστική, πιθανότητες στο Κέντρο Καινοτομίας (ΣΤ΄ Δημοτικού, Ενότητα 4, πολλαπλό βιβλίο)
+
+Συνοδεύει τις 12 εφαρμογές GeoGebra «st4-geogebra-01 … 12» του σεναρίου «Στατιστική, πιθανότητες και εφαρμογές τους στο Κέντρο Καινοτομίας ΣΤ΄ Δημοτικού» (12 σταθμοί σε 3 επισκέψεις, δύο για κάθε παράγραφο της Ενότητας 4, σ. 83–96).
+
+- `st-4-statistiki-pithanotites-xr.html`: WebXR για τα γυαλιά Magic Leap 2 και Meta Quest 3, και AR ή προβολή 3D στο tablet Samsung (και σε κάθε άλλη συσκευή),
+  https://makariadis-ic.github.io/Maths---AR/st-4-statistiki-pithanotites-xr.html. Αυτόνομο αρχείο (three.js 0.160.0 από το jsDelivr), δεν χρειάζεται `-lib.js` ούτε `.glb`.
+  Η διεύθυνση `st-4-statistiki-pithanotites-xr.html?k=0` ανοίγει κατευθείαν μια κατάσταση (από 0 έως 11). Οθόνη: ολισθητές HTML. AR σε tablet: τοποθέτηση με hit-test και ολισθητές HTML. Στα γυαλιά: πάνελ με κουμπιά − και +.
+- Δώδεκα καταστάσεις, μία για κάθε σταθμό, με τα παραδείγματα και τους αριθμούς του βιβλίου:
+  0. Η κάλπη με τα κατοικίδια: τα 20 ψηφοδέλτια του Πίνακα 1 γίνονται πίνακας συχνοτήτων (γάτα 5, καναρίνι 3, σκύλος 4, χάμστερ 1, ψαράκια 3, άλλο 3, κανένα 1) (§ 1).
+  1. Η εικοσάδα της Βασιλικής: σχετική συχνότητα 5 : 20 = 25%, ομαδοποίηση με τον αριθμό των ποδιών (11, 4, 4, 1), η ίδια συχνότητα στα 50 και στα 100 δεδομένα (§ 1).
+  2. Το ραβδόγραμμα σε πραγματικό μέγεθος: βιβλία 20 μαθητών (2, 5, 8, 4, 1), συχνότητα και σχετική συχνότητα στα εκατό (§ 2).
+  3. Το κυκλικό διάγραμμα και ο δείκτης του ρομπότ: γωνία = σχετική συχνότητα · 360° (36°, 90°, 144°, 72°, 18° και 150°, 75°, 45°, 90°) (§ 2).
+  4. 500 οικογένειες σε έναν κύκλο: 10%, 20%, 50%, 12%, 8%, δηλαδή 50, 100, 250, 60, 40 οικογένειες (§ 3).
+  5. Από το μέρος στο όλο: το 10% είναι 100 υπάλληλοι, άρα 1.000 υπάλληλοι, και οι γωνίες 1ω, 2ω, 3ω, 4ω με ω = 36° (§ 3).
+  6. Το κυλικείο: μέσος όρος 44 : 10 = 4,4 €, διάμεσος (3 + 4) : 2 = 3,5 € με δύο Blue-Bot, επικρατούσα τιμή 3 € (§ 4).
+  7. Ο ζυγός του μέσου όρου: το τεστ (μέσος όρος 8, εύρος 4), το κυλικείο και οι δύο σβησμένοι βαθμοί (5 και 6) (§ 4).
+  8. Το δενδροδιάγραμμα για δύο νομίσματα σε μέγεθος δαπέδου: {(Κ1, Κ2), (Κ1, Γ2), (Γ1, Κ2), (Γ1, Γ2)}, 2 · 2 = 4 (§ 5).
+  9. Το μπλε και το κόκκινο ζάρι: πίνακας 6 × 6 με 36 δυνατά αποτελέσματα, αθροίσματα, νόμισμα και ζάρι 2 · 6 = 12 (§ 5).
+  10. Ο δίσκος του Κώστα με τα 8 ίσα μέρη: πιθανότητα (1/8, 4/8, 0, 1) και σχετική συχνότητα σε έως 200 περιστροφές (§ 6).
+  11. Η κληρωτίδα της τάξης: ποδόσφαιρο 9, μπάσκετ 6, βόλεϊ 5, πιθανότητες 0,45, 0,3, 0,25 και σχετική συχνότητα σε έως 1.000 κληρώσεις (§ 6).
+  Τα «πειράματα τύχης» των καταστάσεων 8, 10 και 11 χρησιμοποιούν γεννήτρια ψευδοτυχαίων αριθμών με σταθερό σπόρο, ώστε όλες οι συσκευές να δείχνουν το ίδιο πείραμα.
   Δεν έχει δοκιμαστεί σε Magic Leap 2, Meta Quest 3 και tablet (δοκιμή μόνο σε headless Chrome: όλες οι καταστάσεις και οι ακραίες τιμές χωρίς σφάλματα σελίδας).
