@@ -13,7 +13,7 @@
 - `.nojekyll` — λέει στο GitHub Pages να σερβίρει τα αρχεία ως έχουν.
 - 31 μοντέλα `.glb` + 7 `.usdz` (για iPhone).
 - Οι σελίδες WebXR για τα γυαλιά (`pythagoras.html`, `emvada.html`, `klasmata.html`, `gonies-symmetria.html`, `trigona.html`, `trionymo.html`,
-  `mkd-ekp.html`, `analoga.html`, `trigonometria.html`, `oria.html`, `olokliromata.html`, `kanonika-polygona.html`, `parallilogramma.html`, `paralliles-eutheies.html`, `egegrammena-sximata.html`, `trigona-a-lykeiou.html`, `systimata.html`, `proodoi.html`, `polyonyma.html`, `dekadika-pososta.html`, `fysikoi-arithmoi.html`, `protoi-dyadiko.html`, `rhtoi.html`, `eksiswseis.html`, `dianysmata.html`, `eutheia.html`, `metrikes-scheseis.html`, `emvada-b-lykeiou.html`, `symmetria-paralliles.html`, `rolle.html`, `mvt.html`, `kyrtotita.html`, `asymptotes.html`, `migadikoi.html`, `pinakes-orizouses.html`, `grammika-systimata-lykeiou.html`, `metrisi-kyklou.html`, `sfaira-epifaneia-ogkos.html`, `pragmatikoi-rizes.html`, `algebrikes-parastaseis.html`, `ritei-parastaseis.html`, `eksiswseis-paragontopoiisi-anisoseis.html`, `kanonikotites-an2.html`, `kanonikotites-a-gymnasiou.html`, `grammikes-kanonikotites.html`, `emvada-b-gymnasiou.html`, `metasximatismoi.html`, `trigonometria-oxeias-gonias.html`, `vasikes-ennoies.html`, `trigona-tetraplevra.html`, `st-1-arithmoi-prakseis-xr.html`, `st-2-rhtoi-prakseis-xr.html`, `st-3-exisoseis-logoi-analogies-xr.html`, `st-4-statistiki-pithanotites-xr.html`) και το εργαλείο `kare-kare.html` για βίντεο καρέ-καρέ.
+  `mkd-ekp.html`, `analoga.html`, `trigonometria.html`, `oria.html`, `olokliromata.html`, `kanonika-polygona.html`, `parallilogramma.html`, `paralliles-eutheies.html`, `egegrammena-sximata.html`, `trigona-a-lykeiou.html`, `systimata.html`, `proodoi.html`, `polyonyma.html`, `dekadika-pososta.html`, `fysikoi-arithmoi.html`, `protoi-dyadiko.html`, `rhtoi.html`, `eksiswseis.html`, `dianysmata.html`, `eutheia.html`, `metrikes-scheseis.html`, `emvada-b-lykeiou.html`, `symmetria-paralliles.html`, `rolle.html`, `mvt.html`, `kyrtotita.html`, `asymptotes.html`, `migadikoi.html`, `pinakes-orizouses.html`, `grammika-systimata-lykeiou.html`, `metrisi-kyklou.html`, `sfaira-epifaneia-ogkos.html`, `pragmatikoi-rizes.html`, `algebrikes-parastaseis.html`, `ritei-parastaseis.html`, `eksiswseis-paragontopoiisi-anisoseis.html`, `kanonikotites-an2.html`, `kanonikotites-a-gymnasiou.html`, `grammikes-kanonikotites.html`, `emvada-b-gymnasiou.html`, `metasximatismoi.html`, `trigonometria-oxeias-gonias.html`, `vasikes-ennoies.html`, `trigona-tetraplevra.html`, `st-1-arithmoi-prakseis-xr.html`, `st-2-rhtoi-prakseis-xr.html`, `st-3-exisoseis-logoi-analogies-xr.html`, `st-4-statistiki-pithanotites-xr.html`, `st-5-geometria-xr.html`) και το εργαλείο `kare-kare.html` για βίντεο καρέ-καρέ.
 - Η βιβλιοθήκη QR είναι **ενσωματωμένη** μέσα στο `index.html` (δεν χρειάζεται ξεχωριστό αρχείο).
 
 | Μοντέλο | Επίπεδο | AR |
@@ -48,6 +48,7 @@
 | Θετικοί ρητοί αριθμοί και πράξεις (`st-2-rhtoi-prakseis-xr.html`) | ΣΤ΄ Δημοτικού, Ενότητα 2 (§ 1–9 και Επαναληπτικό), πολλαπλό βιβλίο (Πουκαμισάς) | Γυαλιά XR και tablet Samsung, χωρίς μοντέλο `.glb` |
 | Εξισώσεις, λόγοι, αναλογίες (`st-3-exisoseis-logoi-analogies-xr.html`) | ΣΤ΄ Δημοτικού, Ενότητα 3 (§ 1–11), πολλαπλό βιβλίο (Πουκαμισάς) | Γυαλιά XR και tablet Samsung, χωρίς μοντέλο `.glb` |
 | Στατιστική, πιθανότητες (`st-4-statistiki-pithanotites-xr.html`) | ΣΤ΄ Δημοτικού, Ενότητα 4 (§ 1–6), πολλαπλό βιβλίο (Πουκαμισάς) | Γυαλιά XR και tablet Samsung, χωρίς μοντέλο `.glb` |
+| Γεωμετρία του επιπέδου και του χώρου (`st-5-geometria-xr.html`) | ΣΤ΄ Δημοτικού, Ενότητα 5 (§ 1–12), πολλαπλό βιβλίο (Πουκαμισάς) | Γυαλιά XR και tablet Samsung, χωρίς μοντέλο `.glb` |
 | Μιγαδικοί αριθμοί (`migadikoi.html`) | Γ΄ Λυκείου, Μιγαδικοί αριθμοί (εκτός ύλης) | Γυαλιά XR και tablet Samsung, χωρίς μοντέλο `.glb` |
 | Πίνακες και ορίζουσες (`pinakes-orizouses.html`) | Γ΄ Λυκείου, Πίνακες και ορίζουσες (εκτός ύλης) | Γυαλιά XR και tablet Samsung, χωρίς μοντέλο `.glb` |
 | Γραμμικά συστήματα (`grammika-systimata-lykeiou.html`) | Γ΄ Λυκείου, Γραμμικά συστήματα (εκτός ύλης) | Γυαλιά XR και tablet Samsung, χωρίς μοντέλο `.glb` |
@@ -1840,3 +1841,25 @@ g και το επίπεδό της, χρυσό #E8A32C η λύση, πορτο�
   11. Η κληρωτίδα της τάξης: ποδόσφαιρο 9, μπάσκετ 6, βόλεϊ 5, πιθανότητες 0,45, 0,3, 0,25 και σχετική συχνότητα σε έως 1.000 κληρώσεις (§ 6).
   Τα «πειράματα τύχης» των καταστάσεων 8, 10 και 11 χρησιμοποιούν γεννήτρια ψευδοτυχαίων αριθμών με σταθερό σπόρο, ώστε όλες οι συσκευές να δείχνουν το ίδιο πείραμα.
   Δεν έχει δοκιμαστεί σε Magic Leap 2, Meta Quest 3 και tablet (δοκιμή μόνο σε headless Chrome: όλες οι καταστάσεις και οι ακραίες τιμές χωρίς σφάλματα σελίδας).
+
+## Γεωμετρία του επιπέδου και του χώρου στο Κέντρο Καινοτομίας (ΣΤ΄ Δημοτικού, Ενότητα 5, πολλαπλό βιβλίο)
+
+Συνοδεύει τις 12 εφαρμογές GeoGebra «st5-geogebra-01 … 12» του σεναρίου «Γεωμετρία του επιπέδου και του χώρου και εφαρμογές της στο Κέντρο Καινοτομίας ΣΤ΄ Δημοτικού» (12 σταθμοί σε 3 επισκέψεις, ένας για κάθε παράγραφο της Ενότητας 5, σ. 97–122).
+
+- `st-5-geometria-xr.html`: WebXR για τα γυαλιά Magic Leap 2 και Meta Quest 3, και AR ή προβολή 3D στο tablet Samsung (και σε κάθε άλλη συσκευή),
+  https://makariadis-ic.github.io/Maths---AR/st-5-geometria-xr.html. Αυτόνομο αρχείο (three.js 0.160.0 από το jsDelivr), δεν χρειάζεται `-lib.js` ούτε `.glb`.
+  Η διεύθυνση `st-5-geometria-xr.html?k=0` ανοίγει κατευθείαν μια κατάσταση (από 0 έως 11). Οθόνη: ολισθητές HTML. AR σε tablet: τοποθέτηση με hit-test και ολισθητές HTML. Στα γυαλιά: πάνελ με κουμπιά − και +.
+- Δώδεκα καταστάσεις, μία για κάθε σταθμό, με τα παραδείγματα και τους αριθμούς του βιβλίου:
+  0. Οι πινακίδες του δρόμου σε πραγματικό μέγεθος: 8 πινακίδες του Κώδικα Οδικής Κυκλοφορίας, πλευρές, γωνίες, κορυφές και ονομασία με τα γράμματα των κορυφών· ο κύκλος δεν είναι πολύγωνο (§ 1).
+  1. Το μεταβλητό τετράπλευρο από πολυλωρίδες: γωνία Α από 30° ως 150°, πλευρά ΑΔ από 15 ως 45 εκ., παραλληλόγραμμο ή τραπέζιο, διαγώνιοι ίσες ή κάθετες και ονομασία (τετράγωνο, ορθογώνιο, ρόμβος, παραλληλόγραμμο, τραπέζιο) (§ 2).
+  2. Το γήπεδο του ρομπότ: ο σχεδιαστής (SPIKE Prime) χαράζει ισόπλευρο τρίγωνο, τετράγωνο, κανονικό πεντάγωνο, εξάγωνο και οκτάγωνο, ορθογώνιο, ρόμβο, βέλος και αστέρι· εσωτερική γωνία = 180° − στροφή, συνολική στροφή 360° (720° στο αστέρι) (§ 3).
+  3. Οι γωνίες που ταξιδεύουν: οι 4 γωνίες του χαρταετού (83,6° + 112,3° + 51,8° + 112,3°), ενός ορθογωνίου και ενός τυχαίου τετράπλευρου γεμίζουν τις 360° γύρω από το σημείο Κ (§ 4).
+  4. Ο φράχτης του Blue-Bot σε πλέγμα δαπέδου 15 εκ.: πρόγραμμα με ↑ και ←, 4 ορθές γωνίες, περίμετρος 2 · (μήκος + πλάτος) (§ 5).
+  5. Η κηρήθρα: 1 έως 6 ισόπλευρα τρίγωνα (τρίγωνο, ρόμβος, ισοσκελές τραπέζιο, κανονικό εξάγωνο), 6 · 60° = 360° και 3 · 120° = 360° (§ 6).
+  6. Η ρόδα με τις ακτίνες: ακτίνα 20 ως 35 εκ., διάμετρος δ = 2 · α, χορδή ΑΒ μικρότερη από τη διάμετρο (§ 7).
+  7. Οι όψεις του κτηρίου: τα στερεά των σ. 112–113 από συνδεόμενους κύβους, σε γωνία με δάπεδο και δύο τοίχους· η μπροστινή, η δεξιά και η πάνω όψη ως σκιές (§ 8).
+  8. Από τον ισομετρικό καμβά στο στερεό: τα στερεά των σ. 114–115 και «η σκάλα μου», σχέδιο και στερεό στρώση με στρώση (§ 9).
+  9. Οι συσκευασίες: πρίσματα και πυραμίδες με βάση από 3 ως 8 πλευρές, ανάπτυγμα που ανοίγει, κορυφές, έδρες, ακμές (2ν, ν + 2, 3ν και ν + 1, ν + 1, 2ν) (§ 10).
+  10. Ο Blue-Bot στον Κήπο του Διομήδη: πλέγμα δαπέδου 0–9, οι τοποθεσίες της σ. 119 (Ο, Α, Β, Γ, Δ) και τα σημεία της Εφαρμογής, πρόγραμμα από το Ο ως το P(x, y) (§ 11).
+  11. Η υδρόγειος: παράλληλοι και μεσημβρινοί ανά 20°, η Λάρισα (39,6° Β, 22,4° Α), τα σημεία Α ως Ε της σ. 121 και ελεύθερο σημείο· γεωγραφικό πλάτος και μήκος ως γωνίες (§ 12). Τα περιγράμματα της στεριάς προέρχονται από τα δεδομένα Natural Earth (κοινό κτήμα).
+  Δεν έχει δοκιμαστεί σε Magic Leap 2, Meta Quest 3 και tablet (δοκιμή μόνο σε headless Chrome: όλες οι καταστάσεις και όλες οι τιμές των ολισθητών χωρίς σφάλματα σελίδας).
