@@ -13,7 +13,7 @@
 - `.nojekyll` — λέει στο GitHub Pages να σερβίρει τα αρχεία ως έχουν.
 - 31 μοντέλα `.glb` + 7 `.usdz` (για iPhone).
 - Οι σελίδες WebXR για τα γυαλιά (`pythagoras.html`, `emvada.html`, `klasmata.html`, `gonies-symmetria.html`, `trigona.html`, `trionymo.html`,
-  `mkd-ekp.html`, `analoga.html`, `trigonometria.html`, `oria.html`, `olokliromata.html`, `kanonika-polygona.html`, `parallilogramma.html`, `paralliles-eutheies.html`, `egegrammena-sximata.html`, `trigona-a-lykeiou.html`, `systimata.html`, `proodoi.html`, `polyonyma.html`, `dekadika-pososta.html`, `fysikoi-arithmoi.html`, `protoi-dyadiko.html`, `rhtoi.html`, `eksiswseis.html`, `dianysmata.html`, `eutheia.html`, `metrikes-scheseis.html`, `emvada-b-lykeiou.html`, `symmetria-paralliles.html`, `rolle.html`, `mvt.html`, `kyrtotita.html`, `asymptotes.html`, `migadikoi.html`, `pinakes-orizouses.html`, `grammika-systimata-lykeiou.html`, `metrisi-kyklou.html`, `sfaira-epifaneia-ogkos.html`, `pragmatikoi-rizes.html`, `algebrikes-parastaseis.html`, `ritei-parastaseis.html`, `eksiswseis-paragontopoiisi-anisoseis.html`, `kanonikotites-an2.html`, `kanonikotites-a-gymnasiou.html`, `grammikes-kanonikotites.html`, `emvada-b-gymnasiou.html`, `metasximatismoi.html`, `trigonometria-oxeias-gonias.html`, `vasikes-ennoies.html`, `trigona-tetraplevra.html`, `st-1-arithmoi-prakseis-xr.html`, `st-2-rhtoi-prakseis-xr.html`, `st-3-exisoseis-logoi-analogies-xr.html`, `st-4-statistiki-pithanotites-xr.html`, `st-5-geometria-xr.html`, `st-6-metasximatismoi-xr.html`, `st-7-algebra-xr.html`) και το εργαλείο `kare-kare.html` για βίντεο καρέ-καρέ.
+  `mkd-ekp.html`, `analoga.html`, `trigonometria.html`, `oria.html`, `olokliromata.html`, `kanonika-polygona.html`, `parallilogramma.html`, `paralliles-eutheies.html`, `egegrammena-sximata.html`, `trigona-a-lykeiou.html`, `systimata.html`, `proodoi.html`, `polyonyma.html`, `dekadika-pososta.html`, `fysikoi-arithmoi.html`, `protoi-dyadiko.html`, `rhtoi.html`, `eksiswseis.html`, `dianysmata.html`, `eutheia.html`, `metrikes-scheseis.html`, `emvada-b-lykeiou.html`, `symmetria-paralliles.html`, `rolle.html`, `mvt.html`, `kyrtotita.html`, `asymptotes.html`, `migadikoi.html`, `pinakes-orizouses.html`, `grammika-systimata-lykeiou.html`, `metrisi-kyklou.html`, `sfaira-epifaneia-ogkos.html`, `pragmatikoi-rizes.html`, `algebrikes-parastaseis.html`, `ritei-parastaseis.html`, `eksiswseis-paragontopoiisi-anisoseis.html`, `kanonikotites-an2.html`, `kanonikotites-a-gymnasiou.html`, `grammikes-kanonikotites.html`, `emvada-b-gymnasiou.html`, `metasximatismoi.html`, `trigonometria-oxeias-gonias.html`, `vasikes-ennoies.html`, `trigona-tetraplevra.html`, `st-1-arithmoi-prakseis-xr.html`, `st-2-rhtoi-prakseis-xr.html`, `st-3-exisoseis-logoi-analogies-xr.html`, `st-4-statistiki-pithanotites-xr.html`, `st-5-geometria-xr.html`, `st-6-metasximatismoi-xr.html`, `st-7-algebra-xr.html`, `st-8-metriseis-xr.html`) και το εργαλείο `kare-kare.html` για βίντεο καρέ-καρέ.
 - Η βιβλιοθήκη QR είναι **ενσωματωμένη** μέσα στο `index.html` (δεν χρειάζεται ξεχωριστό αρχείο).
 
 | Μοντέλο | Επίπεδο | AR |
@@ -51,6 +51,7 @@
 | Γεωμετρία του επιπέδου και του χώρου (`st-5-geometria-xr.html`) | ΣΤ΄ Δημοτικού, Ενότητα 5 (§ 1–12), πολλαπλό βιβλίο (Πουκαμισάς) | Γυαλιά XR και tablet Samsung, χωρίς μοντέλο `.glb` |
 | Μετασχηματισμοί (`st-6-metasximatismoi-xr.html`) | ΣΤ΄ Δημοτικού, Ενότητα 6 (§ 1–4), πολλαπλό βιβλίο (Πουκαμισάς) | Γυαλιά XR και tablet Samsung, χωρίς μοντέλο `.glb` |
 | Άλγεβρα: κανονικότητες και συναρτήσεις (`st-7-algebra-xr.html`) | ΣΤ΄ Δημοτικού, Ενότητα 7 (§ 1–4), πολλαπλό βιβλίο (Πουκαμισάς) | Γυαλιά XR και tablet Samsung, χωρίς μοντέλο `.glb` |
+| Μετρήσεις: μήκος κύκλου, εμβαδά και όγκοι (`st-8-metriseis-xr.html`) | ΣΤ΄ Δημοτικού, Ενότητα 8 (§ 1–11), πολλαπλό βιβλίο (Πουκαμισάς) | Γυαλιά XR και tablet Samsung, χωρίς μοντέλο `.glb` |
 | Μιγαδικοί αριθμοί (`migadikoi.html`) | Γ΄ Λυκείου, Μιγαδικοί αριθμοί (εκτός ύλης) | Γυαλιά XR και tablet Samsung, χωρίς μοντέλο `.glb` |
 | Πίνακες και ορίζουσες (`pinakes-orizouses.html`) | Γ΄ Λυκείου, Πίνακες και ορίζουσες (εκτός ύλης) | Γυαλιά XR και tablet Samsung, χωρίς μοντέλο `.glb` |
 | Γραμμικά συστήματα (`grammika-systimata-lykeiou.html`) | Γ΄ Λυκείου, Γραμμικά συστήματα (εκτός ύλης) | Γυαλιά XR και tablet Samsung, χωρίς μοντέλο `.glb` |
@@ -1901,3 +1902,25 @@ g και το επίπεδό της, χρυσό #E8A32C η λύση, πορτο�
   6. Οι κάστορες και η τραμπάλα: 72 κορμοί του φράγματος σε ορθογώνιο x × y για τους διαιρέτες του 72, και τραμπάλα με βαρίδια όπου ισορροπία σημαίνει βαρίδια × θέση = 12 (§ 4, σ. 140).
   7. Οι 24 βόλοι σε σειρές και στήλες (x · y = 24) και τα γρανάζια: το γρανάζι των 24 δοντιών κάνει 2 στροφές και το πίσω γρανάζι με 12, 16, 24, 32 ή 48 δόντια κάνει 4, 3, 2, 1,5 ή 1 (§ 4, σ. 141).
   Δεν έχει δοκιμαστεί σε Magic Leap 2, Meta Quest 3 και tablet (δοκιμή μόνο σε headless Chrome: όλες οι καταστάσεις και όλοι οι συνδυασμοί τιμών των ολισθητών, 2041 συνολικά, χωρίς σφάλματα σελίδας).
+
+## Μετρήσεις στο Κέντρο Καινοτομίας (ΣΤ΄ Δημοτικού, Ενότητα 8, πολλαπλό βιβλίο)
+
+Συνοδεύει τις 12 εφαρμογές GeoGebra «st8-geogebra-01 … 12» του σεναρίου «Μετρήσεις και εφαρμογές τους στο Κέντρο Καινοτομίας ΣΤ΄ Δημοτικού» (12 σταθμοί σε 3 επισκέψεις, ένας για κάθε παράγραφο της Ενότητας 8, σ. 143–166, η § 5 σε δύο σταθμούς: παραλληλόγραμμο και τρίγωνο).
+
+- `st-8-metriseis-xr.html`: WebXR για τα γυαλιά Magic Leap 2 και Meta Quest 3, και AR ή προβολή 3D στο tablet Samsung (και σε κάθε άλλη συσκευή),
+  https://makariadis-ic.github.io/Maths---AR/st-8-metriseis-xr.html. Αυτόνομο αρχείο (three.js 0.160.0 από το jsDelivr), δεν χρειάζεται `-lib.js` ούτε `.glb`.
+  Η διεύθυνση `st-8-metriseis-xr.html?k=0` ανοίγει κατευθείαν μια κατάσταση (από 0 έως 11). Οθόνη: ολισθητές HTML. AR σε tablet: τοποθέτηση με hit-test και ολισθητές HTML. Στα γυαλιά: πάνελ με κουμπιά − και +. Οι καταστάσεις 0, 3 και 7 (ο τροχός, το τετραγωνικό μέτρο, η σκηνή) μπαίνουν στα γυαλιά στο πάτωμα σε πραγματικό μέγεθος.
+- Δώδεκα καταστάσεις, μία για κάθε σταθμό, με τα παραδείγματα και τους αριθμούς του βιβλίου (π = 3,14):
+  0. Ο μετρητικός τροχός: τροχός με διάμετρο 10 έως 60 εκ. κυλά 0 έως 2 στροφές πάνω σε μετροταινία, το αποτύπωμα μιας στροφής είναι 3 διάμετροι και λίγο ακόμη, Μ = 3,14 · δ (§ 1, σ. 144–145).
+  1. Η κάμερα ασφαλείας: δύο κάμερες με γωνίες α και β πάνω σε μοιρογνωμόνιο, πρόσθεση α + β και αφαίρεση α − β, με το είδος της γωνίας (§ 2, σ. 146–147).
+  2. Τα χωράφια του κ. Μιχάλη: χωράφι μήκους 1 έως 12 και πλάτους 1 έως 8 μονάδων (1 μονάδα = 10 μ.) με φράχτη και Blue-Bot, περίμετρος, εμβαδόν και κόστος συρματοπλέγματος 8 € το μέτρο (§ 3, σ. 148–149).
+  3. Το τετραγωνικό μέτρο στο πάτωμα σε πραγματικό μέγεθος: 0 έως 100 πλακάκια του 1 τ.δεκ. και 0 έως 99 τετραγωνάκια του 1 τ.εκ., με μετατροπή σε τ.μ., τ.δεκ., τ.εκ. και τ.χιλ. (§ 4, σ. 150–151).
+  4. Οι θέσεις στάθμευσης: τρεις λοξές θέσεις (κλίμακα 1:20) με βάση, ύψος και κλίση των γραμμών, Ε = β · υ (§ 5, σ. 152–153).
+  5. Το ιστιοφόρο στο λιμάνι του Βόλου (κλίμακα 1:25): μαΐστρα και φλόκος, Ε = β · υ : 2, και ύψος που πέφτει έξω από το τρίγωνο (§ 5, σ. 152–153).
+  6. Το χωράφι του κ. Γιώργου και ο νέος δρόμος: ορθογώνιο τραπέζιο (Β = 12, β = 7,5, υ = 10, Ε = 97,5 τ.μ.), το τρίγωνο του δρόμου, η διάμεσος και το ρομπότ SPIKE Prime (§ 6, σ. 154–155).
+  7. Η σκηνή του κάμπινγκ σε πραγματικό μέγεθος: πυραμίδα με βάση 3 × 1,2 μ. και ύψος 0,8 μ., παράπλευρα ύψη 1 και 1,7 μ., παράπλευρη επιφάνεια 5,04 τ.μ. και ολική 8,64 τ.μ. (§ 7, σ. 156–157).
+  8. Η ταράτσα της αποθήκης: 34 τ.μ. με δύο τρόπους χωρισμού (28 + 6 και 16 + 18) και κόστος μόνωσης (§ 8, σ. 158–159).
+  9. Το κυκλικό πότισμα: ψεκαστήρας με ακτίνα 1 έως 5 μ. και κύκλος σε 4 έως 24 κομμάτια που σχηματίζουν σχεδόν ορθογώνιο 3,14 · α × α (§ 9, σ. 160–161).
+  10. Τα κιβώτια του καταστήματος παιχνιδιών: κιβώτιο από κυβάκια, περίμετρος βάσης, παράπλευρη επιφάνεια (περιτύλιγμα), εμβαδόν βάσης και όγκος (§ 10, σ. 162–163).
+  11. Το ενυδρείο 30 × 15 × 50 εκ. με στάθμη νερού 0 έως 50 εκ. και ο κύβος του 1 λίτρου (1.000 κ.εκ.): 22.500 κ.εκ. = 22,5 λίτρα (§ 11, σ. 164–165).
+  Δεν έχει δοκιμαστεί σε Magic Leap 2, Meta Quest 3 και tablet (δοκιμή μόνο σε headless Chrome: όλες οι καταστάσεις και όλοι οι συνδυασμοί τιμών των ολισθητών, 19.274 συνολικά, χωρίς σφάλματα σελίδας).
