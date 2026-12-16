@@ -13,7 +13,7 @@
 - `.nojekyll` — λέει στο GitHub Pages να σερβίρει τα αρχεία ως έχουν.
 - 31 μοντέλα `.glb` + 7 `.usdz` (για iPhone).
 - Οι σελίδες WebXR για τα γυαλιά (`pythagoras.html`, `emvada.html`, `klasmata.html`, `gonies-symmetria.html`, `trigona.html`, `trionymo.html`,
-  `mkd-ekp.html`, `analoga.html`, `trigonometria.html`, `oria.html`, `olokliromata.html`, `kanonika-polygona.html`, `parallilogramma.html`, `paralliles-eutheies.html`, `egegrammena-sximata.html`, `trigona-a-lykeiou.html`, `systimata.html`, `proodoi.html`, `polyonyma.html`, `dekadika-pososta.html`, `fysikoi-arithmoi.html`, `protoi-dyadiko.html`, `rhtoi.html`, `eksiswseis.html`, `dianysmata.html`, `eutheia.html`, `metrikes-scheseis.html`, `emvada-b-lykeiou.html`, `symmetria-paralliles.html`, `rolle.html`, `mvt.html`, `kyrtotita.html`, `asymptotes.html`, `migadikoi.html`, `pinakes-orizouses.html`, `grammika-systimata-lykeiou.html`, `metrisi-kyklou.html`, `sfaira-epifaneia-ogkos.html`, `pragmatikoi-rizes.html`, `algebrikes-parastaseis.html`, `ritei-parastaseis.html`, `eksiswseis-paragontopoiisi-anisoseis.html`, `kanonikotites-an2.html`, `kanonikotites-a-gymnasiou.html`, `grammikes-kanonikotites.html`, `emvada-b-gymnasiou.html`, `metasximatismoi.html`, `trigonometria-oxeias-gonias.html`, `vasikes-ennoies.html`, `trigona-tetraplevra.html`, `st-1-arithmoi-prakseis-xr.html`, `st-2-rhtoi-prakseis-xr.html`, `st-3-exisoseis-logoi-analogies-xr.html`, `st-4-statistiki-pithanotites-xr.html`, `st-5-geometria-xr.html`, `st-6-metasximatismoi-xr.html`) και το εργαλείο `kare-kare.html` για βίντεο καρέ-καρέ.
+  `mkd-ekp.html`, `analoga.html`, `trigonometria.html`, `oria.html`, `olokliromata.html`, `kanonika-polygona.html`, `parallilogramma.html`, `paralliles-eutheies.html`, `egegrammena-sximata.html`, `trigona-a-lykeiou.html`, `systimata.html`, `proodoi.html`, `polyonyma.html`, `dekadika-pososta.html`, `fysikoi-arithmoi.html`, `protoi-dyadiko.html`, `rhtoi.html`, `eksiswseis.html`, `dianysmata.html`, `eutheia.html`, `metrikes-scheseis.html`, `emvada-b-lykeiou.html`, `symmetria-paralliles.html`, `rolle.html`, `mvt.html`, `kyrtotita.html`, `asymptotes.html`, `migadikoi.html`, `pinakes-orizouses.html`, `grammika-systimata-lykeiou.html`, `metrisi-kyklou.html`, `sfaira-epifaneia-ogkos.html`, `pragmatikoi-rizes.html`, `algebrikes-parastaseis.html`, `ritei-parastaseis.html`, `eksiswseis-paragontopoiisi-anisoseis.html`, `kanonikotites-an2.html`, `kanonikotites-a-gymnasiou.html`, `grammikes-kanonikotites.html`, `emvada-b-gymnasiou.html`, `metasximatismoi.html`, `trigonometria-oxeias-gonias.html`, `vasikes-ennoies.html`, `trigona-tetraplevra.html`, `st-1-arithmoi-prakseis-xr.html`, `st-2-rhtoi-prakseis-xr.html`, `st-3-exisoseis-logoi-analogies-xr.html`, `st-4-statistiki-pithanotites-xr.html`, `st-5-geometria-xr.html`, `st-6-metasximatismoi-xr.html`, `st-7-algebra-xr.html`) και το εργαλείο `kare-kare.html` για βίντεο καρέ-καρέ.
 - Η βιβλιοθήκη QR είναι **ενσωματωμένη** μέσα στο `index.html` (δεν χρειάζεται ξεχωριστό αρχείο).
 
 | Μοντέλο | Επίπεδο | AR |
@@ -50,6 +50,7 @@
 | Στατιστική, πιθανότητες (`st-4-statistiki-pithanotites-xr.html`) | ΣΤ΄ Δημοτικού, Ενότητα 4 (§ 1–6), πολλαπλό βιβλίο (Πουκαμισάς) | Γυαλιά XR και tablet Samsung, χωρίς μοντέλο `.glb` |
 | Γεωμετρία του επιπέδου και του χώρου (`st-5-geometria-xr.html`) | ΣΤ΄ Δημοτικού, Ενότητα 5 (§ 1–12), πολλαπλό βιβλίο (Πουκαμισάς) | Γυαλιά XR και tablet Samsung, χωρίς μοντέλο `.glb` |
 | Μετασχηματισμοί (`st-6-metasximatismoi-xr.html`) | ΣΤ΄ Δημοτικού, Ενότητα 6 (§ 1–4), πολλαπλό βιβλίο (Πουκαμισάς) | Γυαλιά XR και tablet Samsung, χωρίς μοντέλο `.glb` |
+| Άλγεβρα: κανονικότητες και συναρτήσεις (`st-7-algebra-xr.html`) | ΣΤ΄ Δημοτικού, Ενότητα 7 (§ 1–4), πολλαπλό βιβλίο (Πουκαμισάς) | Γυαλιά XR και tablet Samsung, χωρίς μοντέλο `.glb` |
 | Μιγαδικοί αριθμοί (`migadikoi.html`) | Γ΄ Λυκείου, Μιγαδικοί αριθμοί (εκτός ύλης) | Γυαλιά XR και tablet Samsung, χωρίς μοντέλο `.glb` |
 | Πίνακες και ορίζουσες (`pinakes-orizouses.html`) | Γ΄ Λυκείου, Πίνακες και ορίζουσες (εκτός ύλης) | Γυαλιά XR και tablet Samsung, χωρίς μοντέλο `.glb` |
 | Γραμμικά συστήματα (`grammika-systimata-lykeiou.html`) | Γ΄ Λυκείου, Γραμμικά συστήματα (εκτός ύλης) | Γυαλιά XR και tablet Samsung, χωρίς μοντέλο `.glb` |
@@ -1882,3 +1883,21 @@ g και το επίπεδό της, χρυσό #E8A32C η λύση, πορτο�
   6. Η πλατεία με τα πλακάκια: ισόπλευρα τρίγωνα (6 · 60°), τετράγωνα (4 · 90°), κανονικά εξάγωνα (3 · 120°), κανονικά πεντάγωνα με κενό 36° και κανονικά οκτάγωνα με κενά 90° που γεμίζουν με τετράγωνα (135° + 135° + 90° = 360°) (§ 4, σ. 130).
   7. Η δική μου ψηφίδα σε τοίχο: τετράγωνο πλακάκι 20 εκ., δύο τρίγωνα κόβονται και μεταφέρονται στις απέναντι πλευρές, εμβαδόν 400 τ.εκ., ψηφιδωτό με μεταφορές (§ 4, σ. 131).
   Δεν έχει δοκιμαστεί σε Magic Leap 2, Meta Quest 3 και tablet (δοκιμή μόνο σε headless Chrome: όλες οι καταστάσεις και όλοι οι συνδυασμοί τιμών των ολισθητών, 478 συνολικά, χωρίς σφάλματα σελίδας).
+
+## Άλγεβρα: κανονικότητες και συναρτήσεις στο Κέντρο Καινοτομίας (ΣΤ΄ Δημοτικού, Ενότητα 7, πολλαπλό βιβλίο)
+
+Συνοδεύει τις 8 εφαρμογές GeoGebra «st7-geogebra-01 … 08» του σεναρίου «Κανονικότητες και συναρτήσεις στο Κέντρο Καινοτομίας ΣΤ΄ Δημοτικού» (8 σταθμοί σε 2 επισκέψεις, δύο για κάθε παράγραφο της Ενότητας 7, σ. 133–142: ένας για τις Δραστηριότητες και ένας για τις Εφαρμογές).
+
+- `st-7-algebra-xr.html`: WebXR για τα γυαλιά Magic Leap 2 και Meta Quest 3, και AR ή προβολή 3D στο tablet Samsung (και σε κάθε άλλη συσκευή),
+  https://makariadis-ic.github.io/Maths---AR/st-7-algebra-xr.html. Αυτόνομο αρχείο (three.js 0.160.0 από το jsDelivr), δεν χρειάζεται `-lib.js` ούτε `.glb`.
+  Η διεύθυνση `st-7-algebra-xr.html?k=0` ανοίγει κατευθείαν μια κατάσταση (από 0 έως 7). Οθόνη: ολισθητές HTML. AR σε tablet: τοποθέτηση με hit-test και ολισθητές HTML. Στα γυαλιά: πάνελ με κουμπιά − και +. Οι καταστάσεις 2 και 4 (ο εκτυπωτής, ο διανομέας) μπαίνουν στα γυαλιά στο πάτωμα σε πραγματικό μέγεθος.
+- Οκτώ καταστάσεις, μία για κάθε σταθμό, με τα παραδείγματα και τους αριθμούς του βιβλίου:
+  0. Η γιρλάντα της σχολικής γιορτής: το σχήμα ν (1 έως 12) με ν + 1 άσπρες και μοβ κάρτες εναλλάξ (§ 1, σ. 134).
+  1. Η μηχανή των αριθμών: τα αυγά σε θήκες 2 × ν (2 · ν) και η μηχανή «· 2 + 1» για είσοδο x από 0 έως 9 (§ 1, σ. 135).
+  2. Ο εκτυπωτής: το γράφημα y = 20 · x στο πάτωμα σε πραγματικό μέγεθος (1 λεπτό = 40 εκ., 20 σελίδες = 30 εκ.), με χρόνο 0 έως 6 λεπτά και ρυθμό 10 έως 40 σελίδες το λεπτό (§ 2, σ. 136).
+  3. Το πάρτι γενεθλίων του Αντρέα: το κόστος σε ράβδους, ενοίκιο 50 € σταθερό και 10 € το άτομο, για 0 έως 10 άτομα, και οι κανόνες y1 = 10 · x και y2 = 10 · x + 10 (§ 2, σ. 137).
+  4. Ο διανομέας: το Blue-Bot μεταφέρει αχλάδια από το μανάβικο στο εστιατόριο, 15 εκ. σε κάθε βήμα, και η τιμή y = 2 · x για 0 έως 8 κιλά (§ 3, σ. 138).
+  5. Ο χάρακας της αρχής: ο πίνακας με τους πείρους και ένας χάρακας που στρέφεται γύρω από το (0, 0), για τα αχλάδια (ανάλογα) και το ταξί y = 2 · x + 4 (όχι ανάλογα) (§ 3, σ. 139).
+  6. Οι κάστορες και η τραμπάλα: 72 κορμοί του φράγματος σε ορθογώνιο x × y για τους διαιρέτες του 72, και τραμπάλα με βαρίδια όπου ισορροπία σημαίνει βαρίδια × θέση = 12 (§ 4, σ. 140).
+  7. Οι 24 βόλοι σε σειρές και στήλες (x · y = 24) και τα γρανάζια: το γρανάζι των 24 δοντιών κάνει 2 στροφές και το πίσω γρανάζι με 12, 16, 24, 32 ή 48 δόντια κάνει 4, 3, 2, 1,5 ή 1 (§ 4, σ. 141).
+  Δεν έχει δοκιμαστεί σε Magic Leap 2, Meta Quest 3 και tablet (δοκιμή μόνο σε headless Chrome: όλες οι καταστάσεις και όλοι οι συνδυασμοί τιμών των ολισθητών, 2041 συνολικά, χωρίς σφάλματα σελίδας).
