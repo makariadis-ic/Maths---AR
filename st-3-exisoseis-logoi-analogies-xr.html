@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
-<title>Εξισώσεις, λόγοι, αναλογίες | ΣΤ΄ Δημοτικού | Maths - AR</title>
+<title>Εξισώσεις, λόγοι, αναλογίες | Ε΄ – ΣΤ΄ Δημοτικού | Maths - AR</title>
 <style>
 html,body{margin:0;height:100%;background:#eef2f7;font-family:Calibri,Arial,sans-serif;color:#1d2b3a;overflow:hidden}
 #top{position:absolute;left:0;right:0;top:0;padding:8px 12px;background:rgba(255,255,255,.92);z-index:5;border-bottom:1px solid #c9d3e0}
@@ -24,7 +24,7 @@ canvas{display:block}
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script>
 </head>
 <body>
-<div id="top"><h1>Εξισώσεις, λόγοι, αναλογίες (ΣΤ΄ Δημοτικού, Ενότητα 3)</h1><div id="tabs"></div></div>
+<div id="top"><h1>Εξισώσεις, λόγοι, αναλογίες (Ε΄ – ΣΤ΄ Δημοτικού, Κεφάλαιο 3)</h1><div id="tabs"></div></div>
 <div id="btns"><button id="arbtn" style="display:none">Γυαλιά ή AR</button></div>
 <div id="panel"><div id="info"></div><div id="sliders"></div><div id="msg"></div></div>
 <script type="module">
@@ -51,6 +51,7 @@ function child(g,x,z){cyl(g,x,0.45,z,0.13,0.9,0x5b9bd5);ball(g,x,1.32,z,0.13,0xf
 
 // ---------- Ενότητα 3: Εξισώσεις, λόγοι, αναλογίες (πολλαπλό βιβλίο, σ. 59-82) ----------
 // Κάθε κατάσταση ακολουθεί μια παράγραφο του βιβλίου (§ 1 έως § 11) με τους ίδιους αριθμούς.
+// Η κατάσταση 14 ακολουθεί το Μαθ. 52 του βιβλίου της Ε΄ (Εκδόσεις Πατάκη, σ. 155-157).
 const fd=(x,d=2)=>{const p=Math.pow(10,d);return String(Math.round(x*p)/p).replace('.',',')};
 const sg=v=>v<0?'−'+(-v):String(v);
 const gcd=(a,b)=>b?gcd(b,a%b):a;
@@ -71,6 +72,16 @@ const PCT=[
  {t:'Παπούτσια',w:72,m:54,wl:'Αρχική τιμή 72 € = 100%',ml:'Τελική τιμή 54 €',big:'Έκπτωση 25%',l:['Αρχική τιμή 72 €, τελική τιμή 54 €','Έκπτωση = αρχική τιμή − τελική τιμή = 72 − 54 = 18 €','Ποσοστό έκπτωσης = 18 : 72 = 0,25 = 25%']},
  {t:'Πουλόβερ',w:44,m:66,wl:'Τιμή αγοράς 44 € = 100%',ml:'Τιμή πώλησης 66 €',big:'Κέρδος 50%',l:['Τιμή αγοράς 44 €, τιμή πώλησης 66 €','Κέρδος = τιμή πώλησης − τιμή αγοράς = 66 − 44 = 22 €','Ποσοστό κέρδους = 22 : 44 = 0,50 = 50%']},
  {t:'Ερωτηματολόγια',w:500,m:375,wl:'Στάλθηκαν 500 = 100%',ml:'Απαντήθηκαν 375',big:'Δεν απαντήθηκαν 25%',l:['Στάλθηκαν 500 ερωτηματολόγια, απαντήθηκαν 375','Δεν απαντήθηκαν: 500 − 375 = 125','Ποσοστό = 125 : 500 = 0,25 = 25%']}];
+// Ε΄ (Μαθ. 52): σχέση δύο ποσοτήτων, σάκος του βιβλίου και ζυγαριά που γέρνει
+function sgnE(a,b){return a===b?'=':a>b?'>':'<'}
+function sackE(g,x,y,q){const[t,m,hid,fade]=q,s=0.035*Math.cbrt(m/10),op=fade?0.25:undefined,col=0x8c5a3c;
+ const body=new THREE.Mesh(new THREE.SphereGeometry(s,20,14),mat(col,op));body.scale.set(1,0.9,1);body.position.set(x,y+s*0.9,0);g.add(body);
+ const neck=new THREE.Mesh(new THREE.CylinderGeometry(s*0.28,s*0.38,s*0.45,16),mat(col,op));neck.position.set(x,y+s*1.95,0);g.add(neck);
+ const top=new THREE.Mesh(new THREE.CylinderGeometry(s*0.45,s*0.3,s*0.3,16),mat(col,op));top.position.set(x,y+s*2.3,0);g.add(top);
+ label(g,(fade?'− ':'')+t,x,y+s*2.75+0.02,0.03,0.03,hid?'#c0392b':(fade?'#2f5fd0':'#1d2b3a'))}
+function tiltBalance(g,a,leftFn,rightFn){box(g,0,0.01,0,0.36,0.02,0.16,0x5b6470);box(g,0,0.19,0,0.03,0.36,0.03,GREY);
+ const beam=new THREE.Mesh(new THREE.BoxGeometry(0.86,0.018,0.04),mat(0x5b6470));beam.position.set(0,0.375,0);beam.rotation.z=a;g.add(beam);ball(g,0,0.375,0.022,0.016,DARK);
+ [[-0.36,leftFn],[0.36,rightFn]].forEach(([x0,fn])=>{const ex=x0*Math.cos(a),ey=0.375+x0*Math.sin(a);box(g,ex,ey-0.165,0,0.008,0.33,0.008,GREY);cyl(g,ex,ey-0.33,0,0.15,0.008,0x5b6470);fn(ex,ey-0.326)})}
 const S=[
 // § 1
 {name:'Άγνωστοι και μεταβλητές: το θερμόμετρο (§ 1)',tab:'Θερμόμετρο',real:false,view:{yaw:0,dir:[0,0.25,1],k:1.25},params:[{k:'c',l:'Βαθμοί Κελσίου x',min:-80,max:100,step:1,v:20,fmt:v=>sg(v)+' °C'}],
@@ -164,7 +175,34 @@ const S=[
   box(g,X(E.w/2),0.045,0,L,0.03,0.04,ORANGE,0.55);const lo=Math.min(E.w,E.m),hi=Math.max(E.w,E.m);box(g,X((lo+hi)/2),0.065,0,L*(hi-lo)/E.w,0.012,0.042,E.m<E.w?RED:GREEN);
   for(let i=0;i<=Math.floor(10*end/E.w+1e-9);i++){const x=X(E.w*i/10);box(g,x,0.07,0.025,0.003,0.05,0.004,DARK);if(i%2===0)label(g,(10*i)+'%',x,0.12,0.025,0.022)}
   box(g,X(E.m),0.09,0.05,0.006,0.16,0.006,PURPLE);label(g,E.ml,X(E.m),0.2,0.05,0.03,'#7b4fa0');label(g,E.wl,X(E.w),0.02,0.1,0.026);
-  label(g,E.big,X(E.w/2),0.28,0,0.05,E.m<E.w?'#c0392b':'#2e9d3f')}}
+  label(g,E.big,X(E.w/2),0.28,0,0.05,E.m<E.w?'#c0392b':'#2e9d3f')}},
+// Ε΄ Δημοτικού, Μαθ. 52 «Αλγεβρικές σχέσεις» (σ. 155-157): οι ζυγαριές με τους σάκους, ισότητα και ανισότητα
+{name:'Οι ζυγαριές της Ε΄: ισότητα και ανισότητα (Ε΄, Μαθ. 52)',tab:'Ζυγαριές Ε΄',real:false,view:{yaw:0,dir:[0,0.35,1],k:1.25},params:[
+ {k:'z',l:'Ζυγαριά του βιβλίου',min:0,max:1,step:1,v:0,fmt:v=>['α: ισορροπεί','β: γέρνει'][v]},
+ {k:'s',l:'Βήμα',min:0,max:2,step:1,v:0,fmt:v=>['Αρχή','Αφαιρώ και από τα δύο μέρη','Λύση'][v]},
+ {k:'b',l:'Τιμή του Β (ζυγαριά β)',min:4,max:7,step:0.1,v:6,fmt:v=>fd(v,1)}],
+ info(p){const B=Math.round(p.b*10),sy=sgnE(B+24,75),sy2=sgnE(B,51);
+  if(p.z===0)return['Η ζυγαριά ισορροπεί, άρα γράφουμε ισότητα: 4,5 + Α = (2 x 1,5) + 2 = 3 + 2 = 5',
+   p.s>=1?'Αφαιρώ και από τα δύο μέρη το 4,5: 4,5 − 4,5 + Α = 5 − 4,5':'Το micro:bit δείχνει =',
+   p.s===2?'Α = 5 − 4,5 = 0,5. Επαλήθευση: 4,5 + 0,5 = 5':''];
+  return[`Αριστερά: Β + 1,5 + 0,9 = ${fd(B/10,1)} + 2,4 = ${fd((B+24)/10,1)}. Δεξιά: 3 x 2,5 = 7,5`,
+   p.s===0?`Το micro:bit δείχνει ${sy}: Β + 1,5 + 0,9 ${sy} 3 x 2,5`:`Αφαιρώ και από τα δύο μέρη το 2,4: Β + 2,4 − 2,4 ${sy} 7,5 − 2,4, άρα Β ${sy} 5,1`,
+   p.s===2?`Η ανισότητα Β > 5,1 ισχύει για όλους τους αριθμούς που είναι μεγαλύτεροι από το 5,1. Για Β = ${fd(B/10,1)}: ${fd(B/10,1)} ${sy2} 5,1, ${sy2==='>'?'η ανισότητα ισχύει':'η ανισότητα δεν ισχύει'}`:'']},
+ build(p,g){const B=Math.round(p.b*10);let L,R,ls,rs,eq;
+  if(p.z===0){
+   if(p.s===0){ls=[['4,5',45],['Α',5,1]];rs=[['1,5',15],['1,5',15],['2',20]]}
+   else if(p.s===1){ls=[['4,5',45,0,1],['Α',5,1]];rs=[['4,5',45,0,1],['0,5',5]]}
+   else{ls=[['Α',5,1]];rs=[['0,5',5]]}
+   eq=p.s===0?'4,5 + Α = (2 x 1,5) + 2':p.s===1?'4,5 − 4,5 + Α = 5 − 4,5':'Α = 0,5'}
+  else{
+   if(p.s===0){ls=[['Β',B,1],['1,5',15],['0,9',9]];rs=[['2,5',25],['2,5',25],['2,5',25]]}
+   else if(p.s===1){ls=[['Β',B,1],['2,4',24,0,1]];rs=[['2,4',24,0,1],['5,1',51]]}
+   else{ls=[['Β',B,1]];rs=[['5,1',51]]}
+   const sy=sgnE(p.s===0?B+24:B,p.s===0?75:51);eq=p.s===0?`Β + 1,5 + 0,9 ${sy} 3 x 2,5`:p.s===1?`Β + 2,4 − 2,4 ${sy} 7,5 − 2,4`:`Β ${sy} 5,1`}
+  L=ls.filter(q=>!q[3]).reduce((a,q)=>a+q[1],0);R=rs.filter(q=>!q[3]).reduce((a,q)=>a+q[1],0);
+  const d=L-R,ang=d===0?0:Math.sign(d)*Math.min(0.2,0.05+0.006*Math.abs(d)),sym=sgnE(L,R);
+  tiltBalance(g,ang,(x,y)=>ls.forEach((q,i)=>sackE(g,x+(i-(ls.length-1)/2)*0.105,y,q)),(x,y)=>rs.forEach((q,i)=>sackE(g,x+(i-(rs.length-1)/2)*0.105,y,q)));
+  label(g,sym,0,0.47,0.05,0.07,'#ffffff','#1d2b3a');label(g,eq,0,0.62,0,0.055)}}
 ];
 const state={k:0,vals:S.map(s=>Object.fromEntries(s.params.map(q=>[q.k,q.v])))};
 // ---------- Three.js ----------
