@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
-<title>Θετικοί ρητοί αριθμοί και πράξεις | ΣΤ΄ Δημοτικού | Maths - AR</title>
+<title>Θετικοί ρητοί αριθμοί και πράξεις | Ε΄ και ΣΤ΄ Δημοτικού | Maths - AR</title>
 <style>
 html,body{margin:0;height:100%;background:#eef2f7;font-family:Calibri,Arial,sans-serif;color:#1d2b3a;overflow:hidden}
 #top{position:absolute;left:0;right:0;top:0;padding:8px 12px;background:rgba(255,255,255,.92);z-index:5;border-bottom:1px solid #c9d3e0}
@@ -24,7 +24,7 @@ canvas{display:block}
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script>
 </head>
 <body>
-<div id="top"><h1>Θετικοί ρητοί αριθμοί και πράξεις (ΣΤ΄ Δημοτικού, Ενότητα 2)</h1><div id="tabs"></div></div>
+<div id="top"><h1>Θετικοί ρητοί αριθμοί και πράξεις (Ε΄ και ΣΤ΄ Δημοτικού, Κεφάλαιο 2)</h1><div id="tabs"></div></div>
 <div id="btns"><button id="arbtn" style="display:none">Γυαλιά ή AR</button></div>
 <div id="panel"><div id="info"></div><div id="sliders"></div><div id="msg"></div></div>
 <script type="module">
@@ -64,9 +64,41 @@ const CHOC=[[2,5,1,3],[3,4,5,6],[5,8,3,5],[2,3,3,4]];
 const HFR=[[1,12],[1,6],[1,4],[1,3],[5,12],[1,2],[7,12],[2,3],[3,4],[5,6],[11,12]];
 const FRW=[[1,2],[1,3],[2,3],[1,4],[3,4],[2,5],[3,5],[4,6],[5,10],[2,8],[6,10],[9,12]];
 const CAKEA=[[1,2],[2,3],[3,4],[4,5],[5,6]],CAKEB=[[1,2],[1,3],[2,3],[1,4],[3,4]];
-const BOT=[[1,2],[1,1],[3,2],[2,1]],GLS=[[1,6],[1,4],[1,3],[1,2]];
-const GLDIM={6:[0.030,0.059],4:[0.035,0.065],3:[0.038,0.0735],2:[0.040,0.0995]};// εσωτερική ακτίνα και ύψος (m) για όγκο 1/6, 1/4, 1/3, 1/2 λίτρου
+const BOT=[[1,2],[1,1],[3,2],[2,1],[5,4]],GLS=[[1,6],[1,4],[1,3],[1,2],[1,8]];
+const GLDIM={6:[0.030,0.059],4:[0.035,0.065],3:[0.038,0.0735],2:[0.040,0.0995],8:[0.0275,0.0526]};// εσωτερική ακτίνα και ύψος (m) για όγκο 1/6, 1/4, 1/3, 1/2, 1/8 λίτρου
 const CARA=[[7,12],[1,2],[2,3],[3,4],[5,6]],CARB=[[8,15],[3,5],[7,10],[4,5],[9,10]];
+// ---------- Ε΄ Δημοτικού: δεκαδικοί αριθμοί (Μαθ. 26–32) ----------
+const NUMD=[5,80,100,700,540,675,1250,2100];// σε χιλιοστά: 0,005 0,08 0,1 0,7 0,54 0,675 1,25 2,1
+const thS=x=>x>=1000?Math.floor(x/1000)+'.'+String(x%1000).padStart(3,'0'):String(x);
+const dS=t=>{const I=Math.floor(t/1000),F=t%1000;return F?I+','+String(F).padStart(3,'0').replace(/0+$/,''):String(I)};
+const PVN=[['μονάδα','μονάδες'],['δέκατο','δέκατα'],['εκατοστό','εκατοστά'],['χιλιοστό','χιλιοστά']];
+const pvDig=t=>[Math.floor(t/1000),Math.floor(t/100)%10,Math.floor(t/10)%10,t%10];
+const pvParts=t=>pvDig(t).map((x,i)=>x?x+' '+PVN[i][x===1?0:1]:'').filter(Boolean).join(' + ');
+const fracD=t=>t%1000===0?String(t/1000):t%100===0?`${thS(t/100)}/10 = ${thS(t/10)}/100 = ${thS(t)}/1.000`:t%10===0?`${thS(t/10)}/100 = ${thS(t)}/1.000`:`${thS(t)}/1.000`;
+const stripTexC={};function stripTex(col){if(!stripTexC[col])stripTexC[col]=canvasTex(256,26,(c,W,H)=>{c.fillStyle=col;c.fillRect(0,0,W,H);c.strokeStyle='rgba(20,40,80,0.85)';c.lineWidth=3;for(let i=0;i<=10;i++){const x=i*W/10;c.beginPath();c.moveTo(x,0);c.lineTo(x,H);c.stroke()}c.strokeRect(0,0,W,H)});return stripTexC[col]}
+const dMat={};function dienesMat(kind){if(!dMat[kind]){const col=['#9dc3e6','#a9d18e','#f4b183','#ffd966'][kind],G=new THREE.MeshStandardMaterial({map:gridTex(10,col)}),St=new THREE.MeshStandardMaterial({map:stripTex(col)}),One=new THREE.MeshStandardMaterial({map:gridTex(1,col)});dMat[kind]=kind===0?G:kind===1?[St,St,G,G,St,St]:kind===2?[One,One,St,St,St,St]:One}return dMat[kind]}
+// Κομμάτια Dienes σε πραγματικό μέγεθος: 0 μονάδα (κύβος 10 cm), 1 δέκατο (πλάκα 10 × 10 × 1 cm), 2 εκατοστό (ράβδος 10 × 1 × 1 cm), 3 χιλιοστό (κυβάκι 1 cm)
+function dienes(g,kind,x,y,z,rotY){const dims=[[0.1,0.1,0.1],[0.1,0.01,0.1],[0.1,0.01,0.01],[0.01,0.01,0.01]][kind];const m=new THREE.Mesh(new THREE.BoxGeometry(...dims),dienesMat(kind));m.position.set(x,y,z);if(rotY)m.rotation.y=rotY;g.add(m);return m}
+function pvMat(g,t,zc,title){const d=pvDig(t),CW=0.16,X0=-0.32,HD=['Μονάδες (1)','Δέκατα (0,1)','Εκατοστά (0,01)','Χιλιοστά (0,001)'];
+ for(let i=0;i<4;i++){const cx=X0+(i+0.5)*CW;box(g,cx,0.002,zc,CW-0.006,0.004,0.36,i===0?0xdde7f3:0xe2f0d9);label(g,HD[i],cx,0.03,zc+0.2,0.015,'#17365d');label(g,String(d[i]),cx,0.075,zc+0.2,0.036,i===0?'#17365d':'#2e7d32');
+  for(let k=0;k<d[i];k++){if(i===0){const L=k%3,s=Math.floor(k/3);dienes(g,0,cx,0.054+L*0.1,zc+0.11-s*0.11)}else if(i===1)dienes(g,1,cx,0.009+k*0.011,zc+0.08);else if(i===2)dienes(g,2,cx-0.054+k*0.012,0.009,zc+0.03,Math.PI/2);else dienes(g,3,cx-0.054+k*0.012,0.009,zc+0.12)}}
+ box(g,X0+CW,0.05,zc,0.004,0.1,0.36,0xc0392b);label(g,',',X0+CW,0.07,zc+0.2,0.05,'#c0392b','rgba(255,255,255,0)');label(g,title,X0-0.09,0.12,zc,0.026,'#ffffff','rgba(29,43,58,0.85)')}
+const ITEMS=[['Συρραπτικό',618],['Τετράδιο',275],['Διαβήτης',480],['Στιλό',185]],COMBO=[[1,2,3],[0,1,2,3],[0,3],[0,1],[0,2],[1,2]];
+const COMBOL=['τετράδιο, διαβήτης, στιλό','και τα 4','συρραπτικό, στιλό','συρραπτικό, τετράδιο','συρραπτικό, διαβήτης','τετράδιο, διαβήτης'];
+const eur=c=>Math.floor(c/100)+','+String(c%100).padStart(2,'0');
+const COIND={200:0.02575,100:0.02325,50:0.02425,20:0.02225,10:0.01975,5:0.02125,2:0.01875,1:0.01625};
+const change=c=>{const r=[];for(const k of [200,100,50,20,10,5,2,1])while(c>=k){r.push(k);c-=k}return r};
+function coin(g,x,y,z,d,k){const col=k>=100?0xc9ccd1:k>=10?0xd4b04c:0xb87333;cyl(g,x,y+0.0011,z,d/2,0.0022,col);flat(g,k>=100?(k/100)+' €':String(k),x,y+0.0024,z,d*0.72,d*0.36,'#3a2a10',k>=100?'#c9ccd1':k>=10?'#d4b04c':'#b87333')}
+// Τα αντικείμενα του βιβλιοχαρτοπωλείου σε πραγματικό μέγεθος (περίπου)
+function item(g,i,x,y,z){if(i===0){box(g,x,y+0.02,z,0.13,0.04,0.035,0x8b1e1e);box(g,x-0.005,y+0.045,z,0.12,0.012,0.03,0xb03a2e)}
+ else if(i===1){box(g,x,y+0.005,z,0.15,0.008,0.21,0x2f5fd0);flat(g,'ΤΕΤΡΑΔΙΟ',x,y+0.0095,z,0.1,0.025,'#ffffff','#2f5fd0')}
+ else if(i===2){rod(g,[x,y+0.15,z],[x-0.035,y+0.003,z],0.0025,0x7f8c99);rod(g,[x,y+0.15,z],[x+0.035,y+0.003,z],0.0025,0x7f8c99);cyl(g,x,y+0.16,z,0.006,0.02,0x34495e)}
+ else{rod(g,[x-0.07,y+0.006,z],[x+0.06,y+0.006,z],0.0055,0x1d2b3a);rod(g,[x+0.06,y+0.006,z],[x+0.07,y+0.006,z],0.002,0xd0d4da)}}
+const PROD=[['Καρπούζι',48,5],['Ντομάτες',15,8],['Πατάτες',25,6]];
+const tS=t=>t%10?Math.floor(t/10)+','+(t%10):String(t/10);
+function produce(g,q){if(q===0){const t=canvasTex(256,128,(c,W,H)=>{c.fillStyle='#3f8f3a';c.fillRect(0,0,W,H);c.fillStyle='#1f5a22';for(let i=0;i<12;i++){c.beginPath();c.moveTo(i*W/12,0);c.bezierCurveTo(i*W/12+8,H/3,i*W/12-8,2*H/3,i*W/12,H);c.lineTo(i*W/12+9,H);c.bezierCurveTo(i*W/12+1,2*H/3,i*W/12+17,H/3,i*W/12+9,0);c.fill()}});
+  const m=new THREE.Mesh(new THREE.SphereGeometry(1,32,20),new THREE.MeshStandardMaterial({map:t}));m.scale.set(0.1,0.13,0.1);m.rotation.z=Math.PI/2;m.position.set(0,0.172,0.02);g.add(m)}
+ else{box(g,0,0.1,0.02,0.24,0.05,0.18,0xc8a46e);const n=q===1?10:12,r=q===1?0.032:0.03;for(let i=0;i<n;i++){const cx=-0.09+(i%5)*0.045,cz=-0.04+Math.floor(i/5)*0.05+0.02,yy=0.14+(i%2)*0.012;const b=ball(g,cx,yy,cz,r,q===1?0xd0312d:0xb5895a);if(q===2)b.scale.set(1.3,0.85,1)}}}
 const S=[
 {name:'Ο κήπος του κ. Νίκου',real:true,z:-1.6,view:{yaw:0,dir:[0,0.85,0.55],k:1.05},params:[{k:'s',l:'Δείχνω',min:0,max:5,step:1,v:3,fmt:v=>['όλον τον κήπο','πιπεριές','καρότα','πατάτες','ντομάτες','πιπεριές και πατάτες'][v]}],
  info(p){if(p.s===0)return['Κυκλικός κήπος με διάμετρο 2 m, χωρισμένος σε 12 ίσα κομμάτια (δωδέκατα).','Κάθε κομμάτι είναι 1/12 του κήπου και αντιστοιχεί σε 360° : 12 = 30°.','Πιπεριές 1/12, καρότα 2/12, πατάτες 5/12, ντομάτες 4/12: σύνολο 12/12 = 1.'];
@@ -102,8 +134,8 @@ const S=[
  build(p,g){const[a,b]=CAKEA[p.m],[c,d]=CAKEB[p.n],W=0.36,D=0.24,H=0.04;box(g,0,0.003,0,W+0.03,0.006,D+0.03,GREY);
   for(let i=0;i<b;i++)for(let j=0;j<d;j++){if(i>=a)continue;const eaten=j<c;box(g,-W/2+(i+0.5)*W/b,0.006+H/2+(eaten?0.08:0),D/2-(j+0.5)*D/d,W/b-0.004,H,D/d-0.004,eaten?0xc0392b:0xf2c230)}
   label(g,'Σήμερα έφαγαν '+c*a+' από τα '+b*d+' ίσα κομμάτια του ταψιού',0,0.18,-D/2-0.02,0.022,'#c0392b')}},
-{name:'Το μπουκάλι και τα ποτήρια',real:false,view:{yaw:0,dir:[0,0.35,0.94],k:1.0},params:[{k:'m',l:'Μπουκάλι (λίτρα)',min:0,max:3,step:1,v:2,fmt:v=>mixedS(BOT[v][0],BOT[v][1])+(v===1?' λίτρο':' λίτρα')},{k:'g',l:'Ποτήρι (λίτρα)',min:0,max:3,step:1,v:0,fmt:v=>GLS[v].join('/')}],
- info(p){const[pm,qm]=BOT[p.m],[r,s]=GLS[p.g],L=lcmN(qm,s),N=pm*L/qm,M=r*L/s,full=Math.floor(N/M),rest=N%M;return[`${frS(pm,qm)} : ${r}/${s} = ${N}/${L} : ${M}/${L} = ${N} : ${M} = ${mixedS(N,M)}`,rest?`Γεμίζουν ${full} ποτήρια και ένα ακόμη κατά τα ${frS(rest,M)}.`:`Γεμίζουν ακριβώς ${full} ποτήρια.`,`Ποτήρι ${r}/${s} λίτρου: εσωτερική διάμετρος ${Math.round(GLDIM[s][0]*200)} cm, ύψος ${String(Math.round(GLDIM[s][1]*1000)/10).replace('.',',')} cm (πραγματικό μέγεθος).`]},
+{name:'Το μπουκάλι και τα ποτήρια',real:false,view:{yaw:0,dir:[0,0.35,0.94],k:1.0},params:[{k:'m',l:'Μπουκάλι (λίτρα)',min:0,max:4,step:1,v:2,fmt:v=>mixedS(BOT[v][0],BOT[v][1])+(v===1?' λίτρο':' λίτρα')},{k:'g',l:'Ποτήρι (λίτρα)',min:0,max:4,step:1,v:0,fmt:v=>GLS[v].join('/')}],
+ info(p){const[pm,qm]=BOT[p.m],[r,s]=GLS[p.g],L=lcmN(qm,s),N=pm*L/qm,M=r*L/s,full=Math.floor(N/M),rest=N%M;return[`${frS(pm,qm)} : ${r}/${s} = ${N}/${L} : ${M}/${L} = ${N} : ${M} = ${mixedS(N,M)}`,rest?`Γεμίζουν ${full} ποτήρια και ένα ακόμη κατά τα ${frS(rest,M)}.`:`Γεμίζουν ακριβώς ${full} ποτήρια.`,`Ποτήρι ${r}/${s} λίτρου: εσωτερική διάμετρος ${decS(GLDIM[s][0]*200,1)} cm, ύψος ${String(Math.round(GLDIM[s][1]*1000)/10).replace('.',',')} cm (πραγματικό μέγεθος).`]},
  build(p,g){const[pm,qm]=BOT[p.m],[r,s]=GLS[p.g],V=pm/qm,gv=r/s,n=Math.ceil(V/gv-1e-9),[gr,gh]=GLDIM[s];const bh=V/(Math.PI*0.045*0.045*1000);
   const bt=new THREE.Mesh(new THREE.CylinderGeometry(0.045,0.045,0.34,32,1,true),mat(0x9dc3e6,0.35));bt.position.set(-0.28,0.17,0);g.add(bt);cyl(g,-0.28,bh/2,0,0.043,bh,0x5b9bd5);label(g,mixedS(pm,qm)+(pm===qm?' λίτρο':' λίτρα'),-0.28,0.385,0,0.022,'#17365d');
   for(let i=0;i<n;i++){const x=-0.18+i*(2*gr+0.012),fill=Math.min(1,V/gv-i);const gl=new THREE.Mesh(new THREE.CylinderGeometry(gr+0.002,gr,gh,28,1,true),mat(0xcfe3f5,0.35));gl.position.set(x,gh/2,0);g.add(gl);cyl(g,x,gh*fill/2,0,gr-0.001,gh*fill,0x2f8fd0);if(i===n-1&&fill<1)label(g,frS(Math.round((V/gv-i)*1000),1000),x,gh+0.03,0,0.018,'#c0392b')}}},
@@ -123,7 +155,49 @@ const S=[
  build(p,g){const[a,b]=CARA[p.a],[c,d]=CARB[p.b],L=2.4;box(g,0,0.002,0,L,0.004,0.36,0x5f6b7a);box(g,0,0.005,0,L,0.003,0.008,0xffffff);
   for(let i=0;i<=b;i++)box(g,-L/2+i*L/b,0.006,-0.15,0.008,0.004,0.06,0xffe066);for(let i=0;i<=d;i++)box(g,-L/2+i*L/d,0.006,0.15,0.008,0.004,0.06,0xbdd7ee);
   const xa=-L/2+L*a/b,xb=-L/2+L*c/d;box(g,xa-0.06,0.03,-0.09,0.12,0.05,0.08,RED);label(g,'α: '+decS(60*a/b,2)+' km',xa-0.06,0.13,-0.09,0.06,'#ffffff','rgba(192,57,43,0.92)');box(g,xb-0.06,0.03,0.09,0.12,0.05,0.08,BLUE);label(g,'β: '+decS(60*c/d,2)+' km',xb-0.06,0.13,0.09,0.06,'#ffffff','rgba(47,95,208,0.92)');
-  label(g,'Λάρισα',-L/2,0.12,-0.3,0.07,'#17365d');label(g,'Βόλος',L/2,0.12,-0.3,0.07,'#17365d')}}
+  label(g,'Λάρισα',-L/2,0.12,-0.3,0.07,'#17365d');label(g,'Βόλος',L/2,0.12,-0.3,0.07,'#17365d')}},
+{name:'Ο πίνακας θέσης των δεκαδικών',real:false,view:{yaw:0,dir:[0,0.72,0.69],k:1.0},params:[{k:'n',l:'Αριθμός',min:0,max:7,step:1,v:5,fmt:v=>dS(NUMD[v])},{k:'o',l:'Πράξη',min:0,max:2,step:1,v:2,fmt:v=>[': 10','καμία','x 10'][v]}],
+ info(p){const t=NUMD[p.n],o=p.o-1,r=o>0?t*10:o<0?t/10:t,ok=Number.isInteger(r)&&r<10000;
+  const L=[`${dS(t)} = ${pvParts(t)} = ${fracD(t)}`];
+  if(o===0)L.push('Κάθε κομμάτι είναι 10 φορές μικρότερο από το κομμάτι της αμέσως αριστερής στήλης.');
+  else if(ok)L.push(`${dS(t)} ${o>0?'x':':'} 10 = ${dS(r)}: κάθε κομμάτι γίνεται 10 φορές ${o>0?'μεγαλύτερο και πηγαίνει μία στήλη αριστερά':'μικρότερο και πηγαίνει μία στήλη δεξιά'}.`);
+  else L.push(o>0?`${dS(t)} x 10 = ${dS(r)}: το αποτέλεσμα έχει δεκάδες, ενώ ο πίνακας εδώ αρχίζει από τις μονάδες.`:`${dS(t)} : 10 = 0,${String(t).padStart(4,'0')}: χρειάζεται τέταρτο δεκαδικό ψηφίο, ενώ ο πίνακας εδώ τελειώνει στα χιλιοστά.`);
+  L.push('1 μονάδα = 10 δέκατα = 100 εκατοστά = 1.000 χιλιοστά: ο κύβος των 10 cm έχει 1.000 κυβάκια του 1 cm.');return L},
+ build(p,g){const t=NUMD[p.n],o=p.o-1,r=o>0?t*10:o<0?t/10:t,ok=o!==0&&Number.isInteger(r)&&r<10000;
+  pvMat(g,t,ok?0.21:0,'Αριθμός: '+dS(t));if(ok)pvMat(g,r,-0.21,'Αποτέλεσμα: '+dS(r))}},
+{name:'Το βιβλιοχαρτοπωλείο',real:false,view:{yaw:0,dir:[0,0.72,0.69],k:1.0},params:[{k:'c',l:'Αγοράζει',min:0,max:5,step:1,v:0,fmt:v=>COMBOL[v]},{k:'b',l:'Βήμα',min:0,max:3,step:1,v:3,fmt:v=>['οι τιμές','εκτίμηση','ακριβές σύνολο','ρέστα'][v]}],
+ info(p){const C=COMBO[p.c],S=C.reduce((s,i)=>s+ITEMS[i][1],0),E=C.reduce((s,i)=>s+Math.round(ITEMS[i][1]/100),0);
+  const L=[C.map(i=>ITEMS[i][0]+' '+eur(ITEMS[i][1])+' €').join(', ')+'. Ο Μάρκος έχει 10 €.'];
+  if(p.b>=1)L.push(`Εκτίμηση: ${C.map(i=>Math.round(ITEMS[i][1]/100)).join(' + ')} = ${E} € (κάθε τιμή στην πλησιέστερη μονάδα).`);
+  if(p.b>=2)L.push(`Ακριβώς: ${C.map(i=>eur(ITEMS[i][1])).join(' + ')} = ${eur(S)} € (δέκατα κάτω από δέκατα, εκατοστά κάτω από εκατοστά).`);
+  if(p.b>=3)L.push(S<=1000?`Ρέστα: 10,00 − ${eur(S)} = ${eur(1000-S)} € (${change(1000-S).map(k=>eur(k)+' €').join(' + ')}).`:`Τα 10 € δε φτάνουν: ${eur(S)} − 10,00 = ${eur(S-1000)} € λείπουν.`);
+  return L},
+ build(p,g){const C=COMBO[p.c],S=C.reduce((s,i)=>s+ITEMS[i][1],0),E=C.reduce((s,i)=>s+Math.round(ITEMS[i][1]/100),0);
+  box(g,0,0.02,0,0.9,0.04,0.42,0xc8a46e);box(g,0,0.2,-0.23,0.9,0.012,0.16,0xb08850);box(g,-0.44,0.11,-0.23,0.012,0.18,0.16,0xb08850);box(g,0.44,0.11,-0.23,0.012,0.18,0.16,0xb08850);
+  label(g,'Ράφι',0.34,0.33,-0.23,0.022,'#17365d');label(g,'Ταμείο',-0.36,0.13,0.17,0.024,'#17365d');
+  let a=0,b=0;ITEMS.forEach(([nm,c],i)=>{const sel=C.includes(i);const x=sel?-0.33+(a++)*0.17:-0.33+(b++)*0.22,y=sel?0.04:0.206,z=sel?0.04:-0.23;item(g,i,x,y,z);label(g,nm+' '+eur(c)+' €',x,y+(i===2?0.19:0.1),z+(sel?0.08:0.06),0.02,'#ffffff',sel?'rgba(47,95,208,0.92)':'rgba(29,43,58,0.72)')});
+  box(g,0.3,0.041,0.12,0.127,0.002,0.067,0xd98c7a);flat(g,'10 €',0.3,0.043,0.12,0.12,0.06,'#7a2d1d','#f4c5b8');label(g,'Τα 10 € του Μάρκου',0.3,0.1,0.12,0.02,'#c0392b');
+  if(p.b>=1)label(g,'Εκτίμηση: '+E+' €',-0.1,0.42,0.0,0.03,'#8a5a00');
+  if(p.b>=2)label(g,'Σύνολο: '+eur(S)+' €',-0.1,0.36,0.0,0.034,'#17365d');
+  if(p.b>=3){if(S<=1000){let x=0.18;change(1000-S).forEach(k=>{const d=COIND[k];coin(g,x+d/2,0.041,0.185,d,k);x+=d+0.008});label(g,'Ρέστα: '+eur(1000-S)+' €',0.3,0.1,0.21,0.022,'#2e7d32')}else label(g,'Λείπουν '+eur(S-1000)+' €',0.3,0.16,0.12,0.026,'#ffffff','rgba(192,57,43,0.92)')}}},
+{name:'Η λαϊκή αγορά',real:false,view:{yaw:0,dir:[0,0.6,0.8],k:1.0},params:[{k:'q',l:'Προϊόν',min:0,max:2,step:1,v:0,fmt:v=>PROD[v][0]+' '+tS(PROD[v][1])+' κιλά'},{k:'b',l:'Βήμα',min:0,max:3,step:1,v:2,fmt:v=>['ζύγισμα','εκτίμηση','πλαίσιο των εκατοστών','κάθετα'][v]}],
+ info(p){const[n,w,c]=PROD[p.q],pr=w*c,e=Math.round(w/10);const L=[`${n}: ${tS(w)} κιλά προς ${tS(c)} € το κιλό. Στη ζυγαριά 1 κιλό = 30°, άρα ${tS(w)} κιλά = ${3*w}°.`];
+  if(p.b>=1)L.push(`Εκτιμώ: ${tS(w)} ≈ ${e}, ${e} x ${tS(c)} = ${tS(e*c)} €.`);
+  if(p.b>=2)L.push(`Πλαίσιο των εκατοστών: ${w} στήλες x ${c} σειρές = ${pr} τετραγωνάκια = ${pr}/100 = ${eur(pr)}.`);
+  if(p.b>=3)L.push(`Κάθετα: ${w} x ${c} = ${pr}, χωρίζω 1 + 1 = 2 δεκαδικά ψηφία: ${tS(w)} x ${tS(c)} = ${eur(pr)} €.`);
+  return L},
+ build(p,g){const[n,w,c]=PROD[p.q],pr=w*c;
+  box(g,0,0.03,0,0.32,0.06,0.26,0xe8ecf1);cyl(g,0,0.066,0.02,0.15,0.012,0xb9c2cc);box(g,0,0.18,-0.14,0.05,0.24,0.03,0xe8ecf1);
+  const dial=new THREE.Group();dial.position.set(0,0.36,-0.125);g.add(dial);const disk=cyl(dial,0,0,0,0.12,0.012,0xfffaf0);disk.rotation.x=Math.PI/2;
+  for(let i=0;i<=60;i++){const a=(-90+3*i)*Math.PI/180,r0=i%10?(i%5?0.104:0.097):0.088;rod(dial,[r0*Math.sin(a),r0*Math.cos(a),0.008],[0.113*Math.sin(a),0.113*Math.cos(a),0.008],i%10?0.0008:0.0016,DARK)}
+  for(let k=0;k<=6;k++){const a=(-90+30*k)*Math.PI/180;label(dial,String(k),0.074*Math.sin(a),0.074*Math.cos(a),0.012,0.014,'#17365d','rgba(255,255,255,0)')}
+  label(dial,'κιλά',0,-0.035,0.012,0.012,'#17365d','rgba(255,255,255,0)');const aw=(-90+3*w)*Math.PI/180;rod(dial,[0,0,0.014],[0.1*Math.sin(aw),0.1*Math.cos(aw),0.014],0.0022,RED);cyl(dial,0,0,0.012,0.008,0.006,RED).rotation.x=Math.PI/2;
+  produce(g,p.q);label(g,tS(c)+' € το κιλό',0.27,0.12,0.1,0.024,'#ffffff','rgba(46,125,50,0.92)');
+  if(p.b>=1)label(g,'Εκτίμηση: '+tS(Math.round(w/10)*c)+' €',0.27,0.2,0.1,0.022,'#8a5a00');
+  if(p.b>=2){const m=Math.ceil(w/10);for(let j=0;j<m;j++){const cj=Math.min(10,Math.max(0,w-10*j));const t=canvasTex(256,256,(x,W,H)=>{x.fillStyle='#ffffff';x.fillRect(0,0,W,H);x.fillStyle='#ffd966';x.fillRect(0,0,W*cj/10,H);x.fillStyle='#5b9bd5';x.fillRect(0,H*(1-c/10),W*cj/10,H*c/10);x.strokeStyle='rgba(40,50,60,0.8)';x.lineWidth=2;for(let i=0;i<=10;i++){x.beginPath();x.moveTo(i*W/10,0);x.lineTo(i*W/10,H);x.stroke();x.beginPath();x.moveTo(0,i*H/10);x.lineTo(W,i*H/10);x.stroke()}x.lineWidth=8;x.strokeRect(0,0,W,H)});
+    const pl=new THREE.Mesh(new THREE.PlaneGeometry(0.1,0.1),new THREE.MeshBasicMaterial({map:t}));pl.rotation.x=-Math.PI/2;pl.position.set(-0.3+0.06+j*0.115,0.002,0.24);g.add(pl)}
+   label(g,'Πλαίσιο των εκατοστών: '+w+' x '+c+' = '+pr+' τετραγωνάκια = '+eur(pr)+' €',-0.3+0.06+(Math.ceil(w/10)-1)*0.0575,0.06,0.33,0.02,'#17365d')}
+  if(p.b>=2)label(g,'Πληρώνει '+eur(pr)+' €',0,0.56,-0.12,0.03,'#ffffff','rgba(47,95,208,0.92)')}}
 ];
 const state={k:0,vals:S.map(s=>Object.fromEntries(s.params.map(q=>[q.k,q.v])))};
 // ---------- Three.js ----------
