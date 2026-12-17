@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
-<title>Αριθμοί και πράξεις | ΣΤ΄ Δημοτικού | Maths - AR</title>
+<title>Αριθμοί και πράξεις | Ε΄ και ΣΤ΄ Δημοτικού | Maths - AR</title>
 <style>
 html,body{margin:0;height:100%;background:#eef2f7;font-family:Calibri,Arial,sans-serif;color:#1d2b3a;overflow:hidden}
 #top{position:absolute;left:0;right:0;top:0;padding:8px 12px;background:rgba(255,255,255,.92);z-index:5;border-bottom:1px solid #c9d3e0}
@@ -24,7 +24,7 @@ canvas{display:block}
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script>
 </head>
 <body>
-<div id="top"><h1>Αριθμοί και πράξεις (ΣΤ΄ Δημοτικού, Ενότητα 1)</h1><div id="tabs"></div></div>
+<div id="top"><h1>Αριθμοί και πράξεις (Ε΄ και ΣΤ΄ Δημοτικού, Κεφάλαιο 1)</h1><div id="tabs"></div></div>
 <div id="btns"><button id="arbtn" style="display:none">Γυαλιά ή AR</button></div>
 <div id="panel"><div id="info"></div><div id="sliders"></div><div id="msg"></div></div>
 <script type="module">
@@ -71,6 +71,12 @@ function sieveFirst(n){for(let i=0;i<4;i++){const p=SIEVE[i];if(n!==p&&n%p===0)r
 const FT=[48,84,495,360,36,54,150,210];
 function ftSteps(n){const st=[];let q=n;while(q>1){let p=2;while(q%p)p++;if(p===q)break;st.push([p,q/p]);q=q/p}return st}
 function powForm(fs){const c={};fs.forEach(p=>c[p]=(c[p]||0)+1);return Object.keys(c).map(Number).sort((a,b)=>a-b).map(p=>c[p]>1?p+sup(c[p]):String(p)).join(' · ')}
+// ---------- Ε΄ Δημοτικού: αρνητικοί αριθμοί, ελληνικός πολλαπλασιασμός, διαιρετότητα, διαίρεση ----------
+const sgnT=n=>n<0?'\u2212'+(-n):String(n);
+const CITY=[['Ρόδος',10],['Θεσσαλονίκη',0],['Φλώρινα',-7],['Νευροκόπι',-10],['Θεσσαλονίκη',13],['Αλεξάνδρεια',23],['Όσλο',-15],['Μόσχα',-8],['Ναϊρόμπι',35]];
+const MUL=[[2853,325,'Το δώρο των εργατών'],[1350,285,'Οι κάδοι ανακύκλωσης'],[4285,89,'Οι κάδοι απορριμμάτων']];
+const parts=(n,k)=>{const r=[];for(let e=k-1;e>=0;e--)r.push(Math.floor(n/Math.pow(10,e))%10*Math.pow(10,e));return r};
+const DIVN=[56123,32124,1112,148,1329,4184,3315,6711,5400,928,9400,6448,12251,15232,1504,11127,4236,9640,312136,7600,5275,3155,4100,8112,6175,7150,8133,1400,2024,1975];
 // ---------- Καταστάσεις ----------
 const N_NAMES=['1 κυβάκι','Ράβδος','Πλάκα','Κύβος του 1.000','Μεγάλη ράβδος','Μεγάλη πλάκα','Κύβος του εκατομμυρίου'];
 const N_FROM=['η μονάδα','10 κυβάκια','10 ράβδοι','10 πλάκες','10 κύβοι του 1.000','10 μεγάλες ράβδοι','10 μεγάλες πλάκες'];
@@ -165,7 +171,53 @@ const S=[
   node(n,x0,y0,false);
   for(let i=0;i<s;i++){const [pp,q]=st[i],x=x0+i*dx,y=y0-i*dy;rod(g,[x,y,-0.002],[x-dx,y-dy,-0.002],0.0025,GREY);rod(g,[x,y,-0.002],[x+dx,y-dy,-0.002],0.0025,GREY);
    node(pp,x-dx,y-dy,true);node(q,x+dx,y-dy,i===st.length-1)}
-  if(s===st.length){const fs=st.map(x=>x[0]).concat([st[st.length-1][1]]);label(g,n+' = '+powForm(fs),x0+0.1,y0+0.065,0,0.03,'#c0392b')}}}
+  if(s===st.length){const fs=st.map(x=>x[0]).concat([st[st.length-1][1]]);label(g,n+' = '+powForm(fs),x0+0.1,y0+0.065,0,0.03,'#c0392b')}}},
+{name:'Ο ανελκυστήρας και το θερμόμετρο',real:false,view:{yaw:-0.25,dir:[0.25,0.15,0.96],k:0.78},params:[{k:'a',l:'Από τον όροφο',min:-2,max:5,step:1,v:4,fmt:v=>sgnT(v)},{k:'b',l:'Στον όροφο',min:-2,max:5,step:1,v:-2,fmt:v=>sgnT(v)},{k:'c',l:'Θερμόμετρο: πόλη',min:0,max:8,step:1,v:3,fmt:v=>CITY[v][0]+' '+sgnT(CITY[v][1])+' °C'}],
+ info(p){const a=p.a,b=p.b,d=Math.abs(a-b),fl=n=>n===1?'όροφος':'όροφοι';
+  const l1=a===b?'Ο θάλαμος μένει στον ίδιο όροφο.':(a*b<0?`Από τον όροφο ${sgnT(a)} στον όροφο ${sgnT(b)}: ${Math.abs(a)} ως το ισόγειο και ${Math.abs(b)} ακόμη, ${Math.abs(a)} + ${Math.abs(b)} = ${d} ${fl(d)}.`:`Από τον όροφο ${sgnT(a)} στον όροφο ${sgnT(b)}: ${d} ${fl(d)}.`);
+  const [cn,t]=CITY[p.c];
+  return[l1+(b>a?' Ο θάλαμος ανεβαίνει.':b<a?' Ο θάλαμος κατεβαίνει.':''),`${cn}: ${sgnT(t)} °C, ${t<0?'κάτω από το 0: αρνητικός αριθμός':t>0?'πάνω από το 0: θετικός αριθμός':'στο 0: ούτε θετικός ούτε αρνητικός'}.`,'Το 0 του ανελκυστήρα (ισόγειο) και το 0 του θερμομέτρου είναι στο ύψος του εδάφους.']},
+ build(p,g){const H=0.06,xs=-0.2;box(g,0.05,-0.002,0,0.75,0.004,0.3,0x8b6b3a,0.55);label(g,'Έδαφος',0.4,0.025,0.12,0.03,'#8b6b3a');
+  box(g,xs,-0.13+0.25,0,0.16,0.5+0.01,0.12,0xc9d3e0,0.18);box(g,xs,-0.065,0,0.16,0.13,0.12,0x8b6b3a,0.12);
+  for(let f=-2;f<=5;f++){box(g,xs,f*H,0.061,0.16,0.003,0.003,GREY);label(g,sgnT(f),xs-0.13,f*H+0.025,0.06,0.036,f<0?'#2f5fd0':f>0?'#c0392b':'#1d2b3a')}
+  if(p.a!==p.b){box(g,xs-0.035,p.a*H+0.022,0,0.06,0.04,0.09,0x9dc3e6);const lo=Math.min(p.a,p.b)*H,hi=Math.max(p.a,p.b)*H;box(g,xs+0.1,(lo+hi)/2+0.022,0.03,0.006,hi-lo,0.006,PURPLE)}
+  box(g,xs+0.035,p.b*H+0.022,0,0.06,0.04,0.09,ORANGE);label(g,'Θάλαμος',xs+0.035,p.b*H+0.075,0.05,0.03,'#e08a00');
+  const xt=0.25,S=0.008,t=CITY[p.c][1];const tube=new THREE.Mesh(new THREE.CylinderGeometry(0.012,0.012,0.48,20),mat(0xffffff,0.45));tube.position.set(xt,0.04,0);g.add(tube);
+  ball(g,xt,-0.215,0,0.022,RED);const hh=(t+20)*S+0.02;cyl(g,xt,-0.2+hh/2-0.02,0,0.007,hh,RED);
+  for(let v=-20;v<=40;v+=5){box(g,xt+0.022,v*S,0,0.016,0.002,0.002,DARK);label(g,sgnT(v),xt+0.065,v*S,0,0.024,v<0?'#2f5fd0':v>0?'#c0392b':'#1d2b3a')}
+  label(g,CITY[p.c][0]+' '+sgnT(t)+' °C',xt-0.14,t*S,0.02,0.032,'#c0392b')}},
+{name:'Ο ελληνικός πολλαπλασιασμός',real:false,view:{yaw:-0.2,dir:[0.18,0.82,0.55],k:0.78},params:[{k:'p',l:'Πρόβλημα',min:0,max:2,step:1,v:0,fmt:v=>fi(MUL[v][0])+' x '+MUL[v][1]},{k:'s',l:'Βήμα',min:0,max:3,step:1,v:3,fmt:v=>['ανάλυση','γινόμενα','αθροίσματα γραμμών','αποτέλεσμα'][v]}],
+ info(p){const [A,B,t]=MUL[p.p],ca=parts(A,4),cb=parts(B,3),pp=cb.filter(Boolean).map(b=>A*b);
+  return[`${t}: ${fi(A)} x ${B}. ${fi(A)} = ${ca.filter(Boolean).map(fi).join(' + ')} και ${B} = ${cb.filter(Boolean).map(fi).join(' + ')}.`,
+   p.s>=1?'Κάθε πλακίδιο: κεφαλίδα στήλης x κεφαλίδα γραμμής. Το ύψος του δείχνει πόσα ψηφία έχει το γινόμενο.':'Οι μπλε κεφαλίδες είναι τα μέρη του '+fi(A)+', οι πορτοκαλί του '+B+'.',
+   p.s>=3?`Σύνολο: ${pp.map(fi).join(' + ')} = ${fi(A*B)}.`:p.s===2?`Αθροίσματα γραμμών (μερικά γινόμενα): ${pp.map(fi).join(', ')}.`:'']},
+ build(p,g){const [A,B]=MUL[p.p],ca=parts(A,4),cb=parts(B,3),W=0.13,D=0.075,x0=-0.22,z0=-0.1,dg=v=>v?String(v).length:0;
+  ca.forEach((v,c)=>{const x=x0+(c+1)*W;box(g,x,0.004,z0,W-0.008,0.008,D-0.008,v?BLUE:GREY);flat(g,fi(v),x,0.0085,z0,W-0.02,0.034,'#ffffff',v?'#2f5fd0':'#8a94a3')});
+  cb.forEach((v,r)=>{const z=z0+(r+1)*D;box(g,x0,0.004,z,W-0.008,0.008,D-0.008,v?ORANGE:GREY);flat(g,fi(v),x0,0.0085,z,W-0.02,0.034,'#ffffff',v?'#e08a00':'#8a94a3')});
+  box(g,x0,0.004,z0,W-0.008,0.008,D-0.008,0xd9cde8);flat(g,'x',x0,0.0085,z0,0.05,0.04,'#7b4fa0','#d9cde8');
+  if(p.s>=1)cb.forEach((b,r)=>ca.forEach((a2,c)=>{const v=a2*b,h=0.006+0.012*dg(v),x=x0+(c+1)*W,z=z0+(r+1)*D;box(g,x,h/2,z,W-0.012,h,D-0.012,v?0xd9e2f3:0xeeeeee);flat(g,fi(v),x,h+0.0006,z,W-0.022,0.028,v?'#1d2b3a':'#8a94a3','#d9e2f3')}));
+  if(p.s>=2)cb.forEach((b,r)=>{const v=A*b,h=0.006+0.012*dg(v),x=x0+5*W+0.03,z=z0+(r+1)*D;box(g,x,h/2,z,W+0.03,h,D-0.012,GREEN,0.85);flat(g,fi(v),x,h+0.0006,z,W+0.01,0.03,'#ffffff','#2e9d3f')});
+  if(p.s>=3){const v=A*B,h=0.006+0.012*dg(v),x=x0+5*W+0.03,z=z0+4*D+0.01;box(g,x,h/2,z,W+0.03,h,D-0.012,RED,0.9);flat(g,fi(v),x,h+0.0006,z,W+0.01,0.03,'#ffffff','#c0392b');label(g,'Σύνολο',x,h+0.04,z,0.022,'#c0392b')}}},
+{name:'Ο ελεγκτής διαιρετότητας',real:false,view:{yaw:0,dir:[0,0.35,0.94],k:1.0},params:[{k:'n',l:'Αριθμός (βιβλίο Ε΄, σ. 51)',min:0,max:29,step:1,v:18,fmt:v=>fi(DIVN[v])},{k:'m',l:'Μάσκα',min:0,max:2,step:1,v:2,fmt:v=>['χωρίς μάσκα','2 τελευταία ψηφία','3 τελευταία ψηφία'][v]}],
+ info(p){const N=DIVN[p.n],r2=N%100,r3=N%1000,pad=(v,k)=>String(v).padStart(k,'0');
+  const ok=[[4,r2],[8,r3],[25,r2]].map(([d,x])=>[d,x%d===0,x]);
+  return[`${fi(N)}: 2 τελευταία ψηφία ${pad(r2,2)}, 3 τελευταία ψηφία ${pad(r3,3)}.`,ok.map(([d,o,x])=>`${d}: ${o?'✓':'✗'} (${pad(x,d===8?3:2)} : ${d} = ${Math.floor(x/d)}${o?'':', υπ. '+(x%d)})`).join('   '),
+   'Για το 4 και το 25 κοιτάζω τα 2 τελευταία ψηφία, για το 8 τα 3 τελευταία.']},
+ build(p,g){const N=DIVN[p.n],s=0.07;box(g,0,-0.01,0,6*s+0.05,0.02,s+0.04,0xe8d3a8);
+  for(let j=0;j<6;j++){const e=5-j,x=(j-2.5)*s;if(N>=Math.pow(10,e)||e===0){const hl=e<(p.m===2?3:2)&&p.m>0;box(g,x,s/2,0,s-0.006,s-0.006,s-0.006,hl?0xc6e0b4:0xf2f2f2);flat(g,String(digit(N,e)),x,s/2,s/2-0.002,s*0.8,s*0.8,'#1d2b3a',hl?'#c6e0b4':'#f2f2f2',0)}}
+  if(N>=1000)ball(g,(2.5-2.5)*s,0.008,s/2,0.006,DARK);
+  if(p.m>0){const k=6-(p.m===2?3:2);box(g,((k-1)/2-2.5)*s,s/2+0.003,0.004,k*s,s+0.01,s+0.012,0x595959,0.97)}
+  [[4,N%100],[8,N%1000],[25,N%100]].forEach(([d,x],i)=>{const X=(i-1)*0.16,o=x%d===0;cyl(g,X,0.15,-0.06,0.006,0.12,GREY);ball(g,X,0.22,-0.06,0.025,o?GREEN:RED);label(g,'Με το '+d,X,0.27,-0.06,0.024,o?'#2e9d3f':'#c0392b')})}},
+{name:'Το εργοστάσιο λαμπτήρων',real:false,view:{yaw:-0.4,dir:[0.5,0.5,0.7],k:0.95},params:[{k:'s',l:'Βήμα της διαίρεσης 25.640 : 24',min:0,max:4,step:1,v:4,fmt:v=>['αρχή','1ο ψηφίο του πηλίκου','2ο ψηφίο','3ο ψηφίο','4ο ψηφίο'][v]}],
+ info(p){const L=['25.640 λάμπες, 24 λάμπες σε κάθε κουτί. Πόσα κουτιά γεμίζουν;','Το 24 στο 25 χωράει 1 φορά: 1 χιλιάδα κουτιά, μία παλέτα 10 x 10 x 10 = 1.000 κουτιά. Μένει 1.','Κατεβάζω το 6: 16. Το 24 στο 16 δεν χωράει: 0 εκατοντάδες κουτιά. Γράφω 0 στο πηλίκο!','Κατεβάζω το 4: 164. Χωράει 6 φορές (6 x 24 = 144): 6 στοίβες των 10 κουτιών. Μένουν 20.','Κατεβάζω το 0: 200. Χωράει 8 φορές (8 x 24 = 192): 8 κουτιά. Περισσεύουν 8 λάμπες.'];
+  return[L[p.s],p.s>=1?`Πηλίκο μέχρι τώρα: ${['','1','10','106','1.068'][p.s]}. Κουτιά: ${fi([0,1000,1000,1060,1068][p.s])}.`:'',p.s===4?'Επαλήθευση: 24 x 1.068 + 8 = 25.632 + 8 = 25.640.':'']},
+ build(p,g){const bw=0.05,bh=0.03,bd=0.035,col=0xd9a441;box(g,0.1,-0.006,0,1.25,0.012,0.5,0xcfd8e3,0.6);
+  const Bx=(pos)=>{const m=new THREE.InstancedMesh(new THREE.BoxGeometry(bw*0.94,bh*0.92,bd*0.94),mat(col),pos.length);const o=new THREE.Object3D();pos.forEach((q,i)=>{o.position.set(q[0],q[1],q[2]);o.updateMatrix();m.setMatrixAt(i,o.matrix)});g.add(m)};
+  if(p.s>=1){box(g,-0.3,0.008,0,10*bw+0.02,0.016,10*bd+0.02,0x8b6b3a);const pos=[];for(let i=0;i<10;i++)for(let j=0;j<10;j++)for(let k=0;k<10;k++)pos.push([-0.3+(i-4.5)*bw,0.016+bh/2+k*bh,(j-4.5)*bd]);Bx(pos);label(g,'1 παλέτα: 1.000 κουτιά',-0.3,0.37,0,0.045,'#17365d')}
+  if(p.s>=2){box(g,0.1,0.002,0,0.14,0.004,0.14,GREY,0.35);label(g,'0 εκατοντάδες',0.1,0.07,0,0.038,'#c0392b')}
+  if(p.s>=3){const pos=[];for(let t=0;t<6;t++)for(let k=0;k<10;k++)pos.push([0.28+(t%3)*bw*1.15,bh/2+k*bh,(Math.floor(t/3)-0.5)*bd*1.3]);Bx(pos);label(g,'6 στοίβες των 10',0.34,0.37,0,0.038,'#17365d')}
+  if(p.s>=4){const pos=[];for(let u=0;u<8;u++)pos.push([0.52+(u%4)*bw*1.05,bh/2,(Math.floor(u/4)-0.5)*bd*1.2]);Bx(pos);label(g,'8 κουτιά',0.6,0.09,0,0.038,'#17365d');
+   for(let l=0;l<8;l++){const x=0.52+(l%4)*0.03,z=0.11+Math.floor(l/4)*0.03;ball(g,x,0.012,z,0.01,0xfff2a8);cyl(g,x,0.003,z,0.005,0.006,GREY)}label(g,'8 λάμπες περισσεύουν',0.6,0.06,0.17,0.034,'#c0392b')}}}
 ];
 const state={k:0,vals:S.map(s=>Object.fromEntries(s.params.map(q=>[q.k,q.v])))};
 // ---------- Three.js ----------
