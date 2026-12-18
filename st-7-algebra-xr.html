@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
-<title>Άλγεβρα | ΣΤ΄ Δημοτικού | Maths - AR</title>
+<title>Άλγεβρα | Ε΄ – ΣΤ΄ Δημοτικού | Maths - AR</title>
 <style>
 html,body{margin:0;height:100%;background:#eef2f7;font-family:Calibri,Arial,sans-serif;color:#1d2b3a;overflow:hidden}
 #top{position:absolute;left:0;right:0;top:0;padding:8px 12px;background:rgba(255,255,255,.92);z-index:5;border-bottom:1px solid #c9d3e0}
@@ -24,7 +24,7 @@ canvas{display:block}
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script>
 </head>
 <body>
-<div id="top"><h1>Άλγεβρα: κανονικότητες και συναρτήσεις (ΣΤ΄ Δημοτικού, Ενότητα 7)</h1><div id="tabs"></div></div>
+<div id="top"><h1>Άλγεβρα: κανονικότητες και συναρτήσεις (Ε΄ – ΣΤ΄ Δημοτικού, Κεφάλαιο 7)</h1><div id="tabs"></div></div>
 <div id="btns"><button id="arbtn" style="display:none">Γυαλιά ή AR</button></div>
 <div id="panel"><div id="info"></div><div id="sliders"></div><div id="msg"></div></div>
 <script type="module">
@@ -66,6 +66,14 @@ function card(g,x,y,z,w,h,col){box(g,x,y,z,w+0.006,h+0.006,0.003,MAG);box(g,x,y,
 function egg(g,x,y,z,r){const m=new THREE.Mesh(new THREE.SphereGeometry(r,20,14),mat(EGG));m.scale.set(1,1.3,1);m.position.set(x,y,z);g.add(m);return m}
 function gearPts(N,m,cx,cz,ang){const r=N*m/2,ro=r+m,rr=r-1.25*m,p=2*Math.PI/N,P=[];for(let k=0;k<N;k++){const a=k*p+ang;[[rr,-0.25],[ro,-0.12],[ro,0.12],[rr,0.25]].forEach(([R,o])=>P.push([cx+R*Math.cos(a+o*p),cz+R*Math.sin(a+o*p)]))}return P}
 const D72=[1,2,3,4,6,8,9,12,18,24,36,72],D24=[1,2,3,4,6,8,12,24],GT=[12,16,24,32,48];
+const EPAT=[{v:['8','10','14','20','28','38','50','64','80','98'],st:['+2','+4','+6','+8','+10','+12','+14','+16','+18'],rule:'κάθε φορά προσθέτω 2 περισσότερα: +2, +4, +6, +8, ...'},
+ {v:['1','2','4','8','16','32','64','128','256','512'],st:Array(9).fill('x 2'),rule:'κάθε αριθμός είναι ο προηγούμενος x 2'},
+ {v:['11','22','33','44','55','66','77','88','99','110'],st:Array(9).fill('+11'),rule:'κάθε φορά προσθέτω 11'},
+ {v:['0,5','1','1,5','2','2,5','3','3,5','4','4,5','5'],st:Array(9).fill('+0,5'),rule:'κάθε φορά προσθέτω 0,5 (δεκαδικοί)'},
+ {v:['1/4','2/4','3/4','4/4','5/4','6/4','7/4','8/4','9/4','10/4'],st:Array(9).fill('+1/4'),rule:'κάθε φορά προσθέτω 1/4 (κλάσματα)'}];
+const EMAC=[{name:': 10',c1:': 10',inp:[380,80,573,88.6,5,0.5],f:x=>Math.round(x*10)/100},
+ {name:'x 2 και + 5',c1:'x 2',c2:'+ 5',inp:[5,8,14,18,25,10],f:x=>2*x+5},
+ {name:'x 3 και − 5',c1:'x 3',c2:'− 5',inp:[5,2,4,10,20,7],f:x=>3*x-5}];
 const S=[
 // § 1 (σ. 134): Σταθμός 1
 {name:'Η γιρλάντα της γιορτής: βρίσκω τον κανόνα (§ 1, σ. 134)',tab:'Η γιρλάντα',real:false,view:{yaw:0,dir:[0.15,0.55,1],k:0.95},params:[
@@ -165,7 +173,58 @@ const S=[
   else{const N=GT[p.g-1],m=0.0065,a1=-p.r*2*Math.PI,cx1=-0.2,cx2=cx1+m*(24+N)/2,a2=p.r*2*Math.PI*24/N+Math.PI+Math.PI/N;
    flatShape(g,gearPts(24,m,cx1,0,a1),0,0.012,0xd9a066);flatShape(g,gearPts(N,m,cx2,0,a2),0,0.012,0x5d8bd6);
    seg(g,[cx1,0.016,0],[cx1+0.06*Math.cos(a1),0.016,0.06*Math.sin(a1)],0.004,RED);seg(g,[cx2,0.016,0],[cx2+(N*m/2-0.01)*Math.cos(a2-Math.PI-Math.PI/N),0.016,(N*m/2-0.01)*Math.sin(a2-Math.PI-Math.PI/N)],0.004,RED);
-   label(g,'24 δόντια',cx1,0.1,0,0.035);label(g,N+' δόντια',cx2,0.1,0,0.035)}}}
+   label(g,'24 δόντια',cx1,0.1,0,0.035);label(g,N+' δόντια',cx2,0.1,0,0.035)}}},
+// ---------- Έκδοση 2: καταστάσεις της Ε΄ (Μαθ. 48 και 49 του βιβλίου των Εκδόσεων Πατάκη). Στις καταστάσεις αυτές ο πολλαπλασιασμός γράφεται x.
+// Σταθμός 9 (Ε΄): Οι τριγωνικοί αριθμοί
+{name:'Οι τριγωνικοί αριθμοί (Ε΄, Μαθ. 48, σ. 147–148)',tab:'Τριγωνικοί (Ε΄)',real:false,view:{yaw:0,dir:[0.1,0.95,1],k:0.95},params:[
+  {k:'n',l:'Τριγωνικός αριθμός',min:1,max:10,step:1,v:4,fmt:v=>v+'ος'},
+  {k:'m',l:'Μορφή',min:1,max:2,step:1,v:1,fmt:v=>['','Τρίγωνο','Τετράγωνο από δύο σκάλες'][v]}],
+ info(p){const T=k=>k*(k+1)/2,n=p.n;const ex=n<=6?Array.from({length:n},(_,i)=>i+1).join(' + '):'1 + 2 + ... + '+n;
+  if(p.m===1)return ['Ο '+n+'ος τριγωνικός αριθμός έχει '+n+(n===1?' σειρά':' σειρές')+': '+ex+' = '+T(n)+(n===1?' κουκκίδα.':' κουκκίδες.'),
+   n>1?'Η νέα σειρά (κόκκινη) έχει '+n+' κουκκίδες, μία περισσότερη από την προηγούμενη.':'Η πρώτη σειρά έχει 1 κουκκίδα.',
+   'Οι τριγωνικοί αριθμοί: 1, 3, 6, 10, 15, 21, 28, 36, 45, 55. Ο 6ος είναι 21 και ο 10ος 55.'];
+  if(n===1)return ['Ο 1ος τριγωνικός αριθμός είναι τετράγωνο 1 x 1: 1 = 1 x 1.','Σε κάθε τετράγωνο οι ροζ κουκκίδες κάνουν σκάλα: 1, 2, 3, ... σε κάθε σειρά.'];
+  return ['Ροζ: ο '+n+'ος τριγωνικός αριθμός ('+T(n)+'). Μπλε: ο '+(n-1)+'ος ('+T(n-1)+').','Μαζί κάνουν τετράγωνο: '+T(n)+' + '+T(n-1)+' = '+n*n+' = '+n+' x '+n+'.',
+   'Οι ροζ κουκκίδες κάνουν σκάλα με 1, 2, ..., '+n+' κουκκίδες σε κάθε σειρά.']},
+ build(p,g){const n=p.n,s=0.045,r=0.018,RS=s*Math.sqrt(3)/2;
+  if(p.m===1){box(g,0,-0.01,0,0.6,0.02,0.52,WOOD1);const z0=-0.2;
+   for(let k=1;k<=10;k++)for(let j=0;j<k;j++){const x=-(k-1)*s/2+j*s,z=z0+(k-1)*RS;cyl(g,x,0.0005,z,r*0.82,0.002,0x7a5530);if(k<=n)ball(g,x,r*0.9,z,r,k===n?RED:0xe8a0a8)}
+   for(let k=1;k<=n;k++)label(g,String(k),-(k-1)*s/2-s,0.03,z0+(k-1)*RS,0.022,'#8a94a3');
+   label(g,'Ο '+n+'ος: '+n*(n+1)/2,0,0.11,z0-0.05,0.04,'#c0392b')}
+  else{const q=0.04;box(g,0,-0.01,0,0.52,0.02,0.52,WOOD1);const x0=-(n-1)*q/2,z0=-(n-1)*q/2;
+   for(let i=1;i<=n;i++)for(let j=1;j<=n;j++){const x=x0+(j-1)*q,z=z0+(i-1)*q;ball(g,x,0.016,z,0.016,j<=i?0xe8a0a8:0x5d8bd6)}
+   label(g,n+' x '+n+' = '+n*n,0,0.1,z0-0.06,0.04,'#2f5fd0')}}},
+// Σταθμός 1 (Ε΄): Αριθμητικές κανονικότητες στη γιρλάντα
+{name:'Αριθμητικές κανονικότητες στη γιρλάντα (Ε΄, Μαθ. 48, σ. 148)',tab:'Κανονικότητες (Ε΄)',real:false,view:{yaw:0,dir:[0.0,0.35,1],k:0.95},params:[
+  {k:'c',l:'Κανονικότητα',min:1,max:5,step:1,v:1,fmt:v=>['','8, 10, 14, 20, 28, ...','1, 2, 4, 8, 16, ...','11, 22, 33, 44, 55, ...','0,5, 1, 1,5, 2, 2,5, ...','1/4, 2/4, 3/4, 4/4, 5/4, ...'][v]},
+  {k:'t',l:'Κάρτες στη γιρλάντα',min:5,max:10,step:1,v:5,fmt:v=>String(v)}],
+ info(p){const P=EPAT[p.c-1],nx=P.v.slice(5,10).join(', ');
+  return ['Οι 5 κάρτες του βιβλίου: '+P.v.slice(0,5).join(', ')+'.','Κανόνας: '+P.rule+'.',p.t>5?'Οι επόμενες κάρτες (πράσινες): '+P.v.slice(5,p.t).join(', ')+'.':'Οι επόμενες 5 κάρτες: '+nx+'.']},
+ build(p,g){const P=EPAT[p.c-1],n=p.t,w=0.07,h=0.085,sp=0.095,x0=-(9*sp)/2;box(g,0,-0.01,0,1.05,0.02,0.2,WOOD1);
+  [-0.5,0.5].forEach(x=>cyl(g,x,0.15,-0.04,0.008,0.3,WOOD2));seg(g,[-0.5,0.29,-0.04],[0.5,0.29,-0.04],0.003,DARK);
+  for(let k=0;k<10;k++){const x=x0+k*sp;if(k<n){card(g,x,0.235,-0.04,w,h,k<5?WHITE:0xc9efd5);flat(g,P.v[k],x,0.23,-0.033,w*0.92,0.05,'#1d2b3a',k<5?'#ffffff':'#c9efd5',0)}
+   else{box(g,x,0.235,-0.04,w,h,0.002,0xe5e7eb,0.5)}
+   if(k>0&&k<n)label(g,P.st[k-1],x-sp/2,0.32,-0.04,0.026,'#c0392b')}
+  label(g,P.rule,0,0.39,-0.04,0.034,'#1d2b3a')}},
+// Σταθμός 2 (Ε΄): Η μηχανή της συνάρτησης
+{name:'Η μηχανή της συνάρτησης (Ε΄, Μαθ. 49, σ. 149–150)',tab:'Η μηχανή (Ε΄)',real:false,view:{yaw:0,dir:[0.0,0.55,1],k:0.95},params:[
+  {k:'r',l:'Κανόνας',min:1,max:3,step:1,v:1,fmt:v=>['',': 10','x 2 και + 5','x 3 και − 5'][v]},
+  {k:'i',l:'Είσοδος',min:1,max:6,step:1,v:1,fmt:v=>v+'η'}],
+ info(p){const R=EMAC[p.r-1],x=R.inp[p.i-1],y=R.f(x);
+  if(p.r===1)return ['Κανόνας «: 10». Είσοδος '+fd(x,2)+' → έξοδος '+fd(y,2)+', αφού '+fd(x,2)+' : 10 = '+fd(y,2)+'.','Με τη διαίρεση με το 10 κάθε ψηφίο πηγαίνει μία θέση δεξιά στον πίνακα θέσης.',
+   'Αν στη μηχανή μπει ο αριθμός χ, θα προκύψει ο αριθμός χ : 10.'];
+  const m=p.r===2?2:3,a=m*x;return ['Κανόνας «'+R.name+'». Είσοδος '+x+' → έξοδος '+y+'.',m+' x '+x+' = '+a+' και '+a+(p.r===2?' + 5 = ':' − 5 = ')+y+'.',
+   p.r===2?'Οι είσοδοι του βιβλίου 5, 8, 14, 18, 25 δίνουν 15, 21, 33, 41, 55.':'Μία συνάρτηση μπορεί να έχει έναν ή περισσότερους κανόνες (σ. 150).']},
+ build(p,g){const R=EMAC[p.r-1],x=R.inp[p.i-1],y=R.f(x);box(g,0,-0.01,0,1.0,0.02,0.5,WOOD1);
+  box(g,0,0.11,-0.08,0.36,0.22,0.16,0x55637a);flat(g,R.c1,p.r===1?0:-0.08,0.13,0.002,p.r===1?0.16:0.13,0.075,'#1d2b3a','#f4e6f2',0);if(p.r>1)flat(g,R.c2,0.08,0.13,0.002,0.13,0.075,'#1d2b3a','#f4e6f2',0);
+  seg(g,[-0.42,0.11,-0.08],[-0.18,0.11,-0.08],0.008,BLUE);seg(g,[0.18,0.11,-0.08],[0.42,0.11,-0.08],0.008,RED);
+  label(g,'Είσοδος: '+fd(x,2),-0.33,0.2,-0.08,0.04,'#2f5fd0');label(g,'Έξοδος: '+fd(y,2),0.33,0.2,-0.08,0.04,'#c0392b');
+  if(p.r>1){const a=(p.r===2?2:3)*x;label(g,(p.r===2?'2':'3')+' x '+x+' = '+a,0,0.3,-0.08,0.032,'#1d2b3a')}
+  else{const cols=['Ε','Δ','Μ','δ','ε'],cw=0.075,x0=-2*cw,z1=0.1,z2=0.18,dig=v=>{const c=Math.round(v*100);return [Math.floor(c/10000)%10,Math.floor(c/1000)%10,Math.floor(c/100)%10,Math.floor(c/10)%10,c%10]};
+   const di=dig(x),dy=dig(y),lead=a=>{let k=0;while(k<2&&a[k]===0)k++;return k},li=lead(di),lo=lead(dy),ti=a=>{let k=4;while(k>2&&a[k]===0)k--;return k};
+   for(let k=0;k<5;k++){flat(g,cols[k],x0+k*cw,0.002,z1-0.06,0.05,0.035,'#6b7280','#f9fafb');
+    if(k>=li&&k<=ti(di))flat(g,String(di[k]),x0+k*cw,0.002,z1,0.055,0.05,'#2f5fd0','#e8f0fe');if(k>=lo&&k<=ti(dy))flat(g,String(dy[k]),x0+k*cw,0.002,z2,0.055,0.05,'#c0392b','#fdecea')}
+   seg(g,[x0+2.5*cw,0.004,z1-0.08],[x0+2.5*cw,0.004,z2+0.04],0.0025,DARK)}}}
 ];
 function kidSmall(g,x,z){cyl(g,x,0.025,z,0.012,0.05,0x5b9bd5);ball(g,x,0.06,z,0.012,0xf2c9a0)}
 
