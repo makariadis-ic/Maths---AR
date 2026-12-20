@@ -13,7 +13,7 @@
 - `.nojekyll` — λέει στο GitHub Pages να σερβίρει τα αρχεία ως έχουν.
 - 31 μοντέλα `.glb` + 7 `.usdz` (για iPhone).
 - Οι σελίδες WebXR για τα γυαλιά (`pythagoras.html`, `emvada.html`, `klasmata.html`, `gonies-symmetria.html`, `trigona.html`, `trionymo.html`,
-  `mkd-ekp.html`, `analoga.html`, `trigonometria.html`, `oria.html`, `olokliromata.html`, `kanonika-polygona.html`, `parallilogramma.html`, `paralliles-eutheies.html`, `egegrammena-sximata.html`, `trigona-a-lykeiou.html`, `systimata.html`, `proodoi.html`, `polyonyma.html`, `dekadika-pososta.html`, `fysikoi-arithmoi.html`, `protoi-dyadiko.html`, `rhtoi.html`, `eksiswseis.html`, `dianysmata.html`, `eutheia.html`, `metrikes-scheseis.html`, `emvada-b-lykeiou.html`, `symmetria-paralliles.html`, `rolle.html`, `mvt.html`, `kyrtotita.html`, `asymptotes.html`, `migadikoi.html`, `pinakes-orizouses.html`, `grammika-systimata-lykeiou.html`, `metrisi-kyklou.html`, `sfaira-epifaneia-ogkos.html`, `pragmatikoi-rizes.html`, `algebrikes-parastaseis.html`, `ritei-parastaseis.html`, `eksiswseis-paragontopoiisi-anisoseis.html`, `kanonikotites-an2.html`, `kanonikotites-a-gymnasiou.html`, `grammikes-kanonikotites.html`, `emvada-b-gymnasiou.html`, `metasximatismoi.html`, `trigonometria-oxeias-gonias.html`, `vasikes-ennoies.html`, `trigona-tetraplevra.html`, `st-1-arithmoi-prakseis-xr.html`, `st-2-rhtoi-prakseis-xr.html`, `st-3-exisoseis-logoi-analogies-xr.html`, `st-4-statistiki-pithanotites-xr.html`, `st-5-geometria-xr.html`, `st-6-metasximatismoi-xr.html`, `st-7-algebra-xr.html`, `st-8-metriseis-xr.html`) και το εργαλείο `kare-kare.html` για βίντεο καρέ-καρέ.
+  `mkd-ekp.html`, `analoga.html`, `trigonometria.html`, `oria.html`, `olokliromata.html`, `kanonika-polygona.html`, `parallilogramma.html`, `paralliles-eutheies.html`, `egegrammena-sximata.html`, `trigona-a-lykeiou.html`, `systimata.html`, `proodoi.html`, `polyonyma.html`, `dekadika-pososta.html`, `fysikoi-arithmoi.html`, `protoi-dyadiko.html`, `rhtoi.html`, `eksiswseis.html`, `dianysmata.html`, `eutheia.html`, `metrikes-scheseis.html`, `emvada-b-lykeiou.html`, `symmetria-paralliles.html`, `rolle.html`, `mvt.html`, `kyrtotita.html`, `asymptotes.html`, `migadikoi.html`, `pinakes-orizouses.html`, `grammika-systimata-lykeiou.html`, `metrisi-kyklou.html`, `sfaira-epifaneia-ogkos.html`, `pragmatikoi-rizes.html`, `algebrikes-parastaseis.html`, `ritei-parastaseis.html`, `eksiswseis-paragontopoiisi-anisoseis.html`, `kanonikotites-an2.html`, `kanonikotites-a-gymnasiou.html`, `grammikes-kanonikotites.html`, `emvada-b-gymnasiou.html`, `metasximatismoi.html`, `trigonometria-oxeias-gonias.html`, `vasikes-ennoies.html`, `trigona-tetraplevra.html`, `st-1-arithmoi-prakseis-xr.html`, `st-2-rhtoi-prakseis-xr.html`, `st-3-exisoseis-logoi-analogies-xr.html`, `st-4-statistiki-pithanotites-xr.html`, `st-5-geometria-xr.html`, `st-6-metasximatismoi-xr.html`, `st-7-algebra-xr.html`, `st-8-metriseis-xr.html`, `gd-1-fysikoi-arithmoi-xr.html`) και το εργαλείο `kare-kare.html` για βίντεο καρέ-καρέ.
 - Η βιβλιοθήκη QR είναι **ενσωματωμένη** μέσα στο `index.html` (δεν χρειάζεται ξεχωριστό αρχείο).
 
 | Μοντέλο | Επίπεδο | AR |
@@ -44,6 +44,7 @@
 | Ανισότητες και απόλυτες τιμές (`anisotites.html`) | Α΄ Λυκείου, Άλγεβρα, Κεφάλαιο 2, §2.2 έως §2.4 (σενάριο 73) | Γυαλιά XR και tablet Samsung, χωρίς μοντέλο `.glb` |
 | Ανισώσεις 1ου και 2ου βαθμού στην καθημερινότητα (`anisoseis-xr.html`) | Α΄ Λυκείου, Άλγεβρα, §2.3.2, 2.3.3, 2.3.8 έως 2.3.10, 2.4.8 (σενάριο «Ανισώσεις 1ου και 2ου βαθμού», πολλαπλό βιβλίο) | Γυαλιά XR και tablet Samsung, χωρίς μοντέλο `.glb` |
 | Απόλυτες τιμές, νιοστές ρίζες και δυνάμεις με ρητό εκθέτη στην καθημερινότητα (`rizes-dynameis-xr.html`) | Α΄ Λυκείου, Άλγεβρα, §1.1.4 έως 1.1.8, 2.3.3, 2.3.4 (σενάριο «Απόλυτες τιμές, νιοστές ρίζες και δυνάμεις με ρητό εκθέτη», πολλαπλό βιβλίο) | Γυαλιά XR και tablet Samsung, χωρίς μοντέλο `.glb` |
+| Φυσικοί αριθμοί, αξία θέσης, πρόσθεση και αφαίρεση (`gd-1-fysikoi-arithmoi-xr.html`) | Γ΄ και Δ΄ Δημοτικού, Τόμος Γ΄–Δ΄, Κεφάλαιο 1: Γ΄ Μαθ. 1–4, 8–13, 15–19 και Δ΄ Μαθ. 1–5, 8–12, 16, 65, 66 (βιβλία ΙΕΠ και ΙΤΥΕ «Διόφαντος», v1.0) | Μόνο tablet Samsung (AR και προβολή 3D), χωρίς μοντέλο `.glb` |
 | Αριθμοί και πράξεις (`st-1-arithmoi-prakseis-xr.html`) | Ε΄ και ΣΤ΄ Δημοτικού, Κεφάλαιο 1: ΣΤ΄ § 1–11 (Πουκαμισάς) και Ε΄ Μαθ. 1–17, 50, 51 (Πατάκη), πολλαπλό βιβλίο | Γυαλιά XR και tablet Samsung, χωρίς μοντέλο `.glb` |
 | Θετικοί ρητοί αριθμοί και πράξεις (`st-2-rhtoi-prakseis-xr.html`) | Ε΄ και ΣΤ΄ Δημοτικού, Κεφάλαιο 2: ΣΤ΄ § 1–9 και Επαναληπτικό (Πουκαμισάς) και Ε΄ Μαθ. 18–32 (Πατάκη), πολλαπλό βιβλίο | Γυαλιά XR και tablet Samsung, χωρίς μοντέλο `.glb` |
 | Εξισώσεις, λόγοι, αναλογίες (`st-3-exisoseis-logoi-analogies-xr.html`) | Ε΄ και ΣΤ΄ Δημοτικού, Κεφάλαιο 3: ΣΤ΄ § 1–11 (Πουκαμισάς) και Ε΄ Μαθ. 33, 34, 52 (Πατάκη), πολλαπλό βιβλίο | Γυαλιά XR και tablet Samsung, χωρίς μοντέλο `.glb` |
@@ -1758,6 +1759,25 @@ g και το επίπεδό της, χρυσό #E8A32C η λύση, πορτο�
   7. Σχέση εξάρτησης ποσοτικού και κατηγορικού χαρακτηριστικού: ώρες ύπνου ανά στάθμη (ένταση της σχέσης).
   8. Μέση απόλυτη απόκλιση, διασπορά και τυπική απόκλιση ως εμβαδά τετραγώνων (πέμπτη τιμή x5).
   9. Ερμηνεία πολλαπλών θηκογραμμάτων: ταχύτητες δύο πόλεων και όριο 50 km/h (μετατόπιση, διασπορά).
+
+## Φυσικοί αριθμοί, αξία θέσης, πρόσθεση και αφαίρεση στο Κέντρο Καινοτομίας (Γ΄ και Δ΄ Δημοτικού, Κεφάλαιο 1)
+
+Συνοδεύει τις 13 εφαρμογές GeoGebra «gd1-geogebra-01 … 13» του σεναρίου «Φυσικοί αριθμοί, αξία θέσης, πρόσθεση και αφαίρεση στο Κέντρο Καινοτομίας Γ΄ και Δ΄ Δημοτικού» (Τόμος Γ΄–Δ΄, Κεφάλαιο 1, Έκδοση 1: 13 σταθμοί, τρεις επισκέψεις της Γ΄ και δύο της Δ΄, και ο Σταθμός 13 της Δ΄ στην τελευταία της επίσκεψη). Στο `index.html` η σελίδα έχει δική της ενότητα «Γ΄ – Δ΄ Δημοτικού», πριν από την «Ε΄ – ΣΤ΄ Δημοτικού», με δική της καρτέλα στη γραμμή των τάξεων.
+
+- `gd-1-fysikoi-arithmoi-xr.html`: AR στο tablet Samsung και προβολή 3D σε κάθε συσκευή,
+  https://makariadis-ic.github.io/Maths---AR/gd-1-fysikoi-arithmoi-xr.html. Αυτόνομο αρχείο (three.js 0.160.0 από το jsDelivr), δεν χρειάζεται `-lib.js` ούτε `.glb`.
+  Η διεύθυνση `gd-1-fysikoi-arithmoi-xr.html?k=0` ανοίγει κατευθείαν μια κατάσταση (από 0 έως 6). Οθόνη: ολισθητές HTML. AR σε tablet: τοποθέτηση με hit-test και ολισθητές HTML.
+  Για τη Γ΄ και τη Δ΄ η σελίδα ζητά μόνο AR σε tablet: τα γυαλιά Meta Quest 3 (από 10 ετών) και Magic Leap 2 (από 14 ετών) δεν χρησιμοποιούνται, και αν η σελίδα ανοίξει σε γυαλιά η συνεδρία AR κλείνει με μήνυμα.
+- Επτά καταστάσεις, με τους αριθμούς των βιβλίων της Γ΄ και της Δ΄ (ο πολλαπλασιασμός γράφεται x, όπως στα βιβλία):
+  0. Η παραλία: κουτιά των 100, σακούλες των 10 και σκουπίδια, οι ομάδες του βιβλίου 310, 242, 421, 501 και το σύνολο 1.474 (Γ΄, Μαθ. 1, σ. 14–15, Σταθμός 3).
+  1. Κύβοι Dienes ως το 10.000: κύβοι, πλάκες, ράβδοι και κυβάκια με τα πλέγματά τους, π.χ. 2.355 = 23Ε + 55Μ (Γ΄ και Δ΄, Μαθ. 1, Σταθμός 3).
+  2. Από το 10.000 στο 100.000: σειρές από 10 κύβους του 1.000 (μήκος 1 μέτρο) σε πραγματικό μέγεθος, ως το τετράγωνο 1 μ. x 1 μ. του 100.000 (Δ΄, Μαθ. 1, Σταθμός 3).
+  3. Τα χιλιόμετρα του ταξί: ραβδόγραμμα με άξονα από το 0 ή από το 5.400 και διάταξη (Γ΄, Μαθ. 11, σ. 36–37, Σταθμός 5).
+  4. Οι επισκέπτες των ιστότοπων: ραβδόγραμμα, διάταξη και εξήγηση κάθε σύγκρισης ψηφίο προς ψηφίο (Δ΄, Μαθ. 5, σ. 22–23, Σταθμός 5).
+  5. Το πλανητάριο: 670 θέσεις και τα σχολεία των 142, 96, 108, 194 και 127 παιδιών, 670 − 540 = 130 (Γ΄, Μαθ. 15, σ. 46–47, Σταθμός 11).
+  6. Ο ανελκυστήρας και το θερμόμετρο: όροφοι από το −2 ως το 4 και κάθετη αριθμογραμμή από το −10 ως το 10, π.χ. −2 + 5 = 3 (Δ΄, Μαθ. 65 και 66, σ. 160–163, Σταθμός 13).
+  Δεν έχει δοκιμαστεί σε tablet (δοκιμή μόνο σε headless Chrome: και οι 7 καταστάσεις, 1.485 συνδυασμοί τιμών των ολισθητών, όλοι στις μικρές καταστάσεις και δείγμα στις μεγάλες, χωρίς σφάλματα σελίδας).
+- Οι εφαρμογές GeoGebra (αρχεία `.ggb` στον φάκελο του σεναρίου στο Google Drive) ανεβαίνουν στον λογαριασμό https://www.geogebra.org/u/makariadis· μέχρι να δοθούν οι κωδικοί τους, τα QR των φύλλων εργασίας οδηγούν στη σελίδα του λογαριασμού.
 
 ## Αριθμοί και πράξεις στο Κέντρο Καινοτομίας (Ε΄ και ΣΤ΄ Δημοτικού, Κεφάλαιο 1, πολλαπλό βιβλίο)
 
