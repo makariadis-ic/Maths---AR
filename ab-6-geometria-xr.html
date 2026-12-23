@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<title>Χώρος και γεωμετρία: προσανατολισμός, σχήματα, στερεά | Α΄ – Β΄ Δημοτικού | Maths - AR</title>
+<style>
+html,body{margin:0;height:100%;background:#eef2f7;font-family:Calibri,Arial,sans-serif;color:#1d2b3a;overflow:hidden}
+#top{position:absolute;left:0;right:0;top:0;padding:8px 12px;background:rgba(255,255,255,.92);z-index:5;border-bottom:1px solid #c9d3e0}
+#top h1{margin:0 0 6px 0;font-size:18px}
+#tabs button{margin:2px 4px 2px 0;padding:6px 10px;border:1px solid #7f93ad;background:#fff;border-radius:4px;font-size:14px;cursor:pointer}
+#tabs button.on{background:#4F81BD;color:#fff;border-color:#4F81BD}
+#panel{position:absolute;left:0;bottom:0;right:0;padding:10px 14px;background:rgba(255,255,255,.94);z-index:5;border-top:1px solid #c9d3e0;max-height:44%;overflow:auto}
+#info{font-size:20px;line-height:1.35;margin-bottom:8px}
+.row{display:flex;align-items:center;margin:6px 0;font-size:18px;gap:10px}
+.row label{width:240px}
+.row input{flex:1;max-width:320px;height:30px}
+.row span{min-width:150px;font-weight:bold}
+.pm{width:52px;height:44px;font-size:26px;line-height:1;border:0;border-radius:6px;background:#4F81BD;color:#fff;cursor:pointer}
+.tg button{margin:4px 8px 4px 0;padding:10px 16px;font-size:18px;border:2px solid #4F81BD;background:#fff;color:#1d2b3a;border-radius:6px;cursor:pointer}
+.tg button.on{background:#4F81BD;color:#fff}
+#btns{position:absolute;right:12px;top:78px;z-index:6}
+#btns button{display:block;margin-bottom:6px;padding:8px 12px;font-size:15px;border:0;border-radius:4px;background:#C0504D;color:#fff;cursor:pointer}
+#msg{font-size:13px;color:#555}
+canvas{display:block}
+</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script>
+</head>
+<body>
+<div id="top"><h1>Χώρος και γεωμετρία: προσανατολισμός, σχήματα, στερεά (Α΄ – Β΄ Δημοτικού, Κεφάλαιο 6)</h1><div id="tabs"></div></div>
+<div id="btns"><button id="arbtn" style="display:none">AR στο tablet</button></div>
+<div id="panel"><div id="info"></div><div id="sliders"></div><div id="msg"></div></div>
+<script type="module">
+import * as THREE from 'three';
+const BLUE=0x2f5fd0,RED=0xc0392b,GREEN=0x2e9d3f,ORANGE=0xe08a00,PURPLE=0x7b4fa0,GREY=0x8a94a3,DARK=0x1d2b3a,LIGHT=0x9dc3e6;
+// Αριθμός με τελείες ανά τριψήφιο τμήμα
+const fi=n=>String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g,'.');
+// ---------- Βοηθητικά 3D ----------
+const mats={};function mat(col,op){const k=col+'_'+(op??1);if(!mats[k])mats[k]=new THREE.MeshStandardMaterial({color:col,transparent:op!==undefined,opacity:op??1});return mats[k]}
+function box(g,x,y,z,w,h,d,col,op){const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat(col,op));m.position.set(x,y,z);g.add(m);return m}
+function cyl(g,x,y,z,r,h,col){const m=new THREE.Mesh(new THREE.CylinderGeometry(r,r,h,24),mat(col));m.position.set(x,y,z);g.add(m);return m}
+function ball(g,x,y,z,r,col){const m=new THREE.Mesh(new THREE.SphereGeometry(r,20,14),mat(col));m.position.set(x,y,z);g.add(m);return m}
+function canvasTex(w,h,draw){const c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d');draw(x,w,h);const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;return t}
+// Ετικέτα που κοιτάζει πάντα τον θεατή (ύψος h σε m)
+function label(g,text,x,y,z,h,col='#1d2b3a',bg='rgba(255,255,255,0.88)'){const fs=64;const c=document.createElement('canvas');const ctx=c.getContext('2d');ctx.font='bold '+fs+'px Arial';const w=Math.ceil(ctx.measureText(text).width)+28;c.width=w;c.height=fs+28;const x2=c.getContext('2d');x2.fillStyle=bg;x2.fillRect(0,0,c.width,c.height);x2.font='bold '+fs+'px Arial';x2.fillStyle=col;x2.textBaseline='middle';x2.fillText(text,14,c.height/2+2);const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;const s=new THREE.Sprite(new THREE.SpriteMaterial({map:t,depthTest:false}));s.scale.set(h*c.width/c.height,h,1);s.position.set(x,y,z);s.renderOrder=10;g.add(s);return s}
+// Επίπεδη ετικέτα (π.χ. πάνω σε πλακίδιο)
+function flat(g,text,x,y,z,w,h,col='#1d2b3a',bg='#ffffff',rotX=-Math.PI/2){const t=canvasTex(256,Math.round(256*h/w),(c,W,H)=>{c.fillStyle=bg;c.fillRect(0,0,W,H);c.fillStyle=col;c.font='bold '+Math.round(H*0.62)+'px Arial';c.textAlign='center';c.textBaseline='middle';c.fillText(text,W/2,H/2+4)});const m=new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshBasicMaterial({map:t}));m.position.set(x,y,z);m.rotation.x=rotX;g.add(m);return m}
+const fd=(x,d=1)=>{const p=Math.pow(10,d);return String(Math.round(x*p)/p).replace('.',',')};
+const YEL=0xf2c200,WHITE=0xf4f4f4,WOOD1=0xc8955c,WOOD2=0xb07a45,TEAL=0x1aa39a,LGREEN=0x58d68d,LBLUE2=0x5dade2,AMBER=0xf5b041,PINK=0xd9578a,GRASS=0x8fc977,SKY=0x2ea7e0;
+const D2R=Math.PI/180;
+const rot2=(p,c,deg)=>{const a=deg*D2R,x=p[0]-c[0],y=p[1]-c[1];return [c[0]+x*Math.cos(a)-y*Math.sin(a),c[1]+x*Math.sin(a)+y*Math.cos(a)]};
+const XZ=p=>[p[0],-p[1]];
+function flatShape(g,pts,y,h,col,op){const s=new THREE.Shape(pts.map(p=>new THREE.Vector2(p[0],-p[1])));const m=new THREE.Mesh(new THREE.ExtrudeGeometry(s,{depth:h,bevelEnabled:false}),mat(col,op));m.rotation.x=-Math.PI/2;m.position.y=y;g.add(m);return m}
+function vShape(g,pts,x,y,z,d,col,op){const s=new THREE.Shape(pts.map(p=>new THREE.Vector2(p[0],p[1])));const m=new THREE.Mesh(new THREE.ExtrudeGeometry(s,{depth:d,bevelEnabled:false}),mat(col,op));m.position.set(x,y,z);g.add(m);return m}
+function seg(g,a,b,r,col){const A=new THREE.Vector3(...a),B=new THREE.Vector3(...b),L=A.distanceTo(B);if(L<1e-6)return null;const m=new THREE.Mesh(new THREE.CylinderGeometry(r,r,L,12),mat(col));m.position.copy(A).add(B).multiplyScalar(0.5);m.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),B.clone().sub(A).normalize());g.add(m);return m}
+function outline(g,pts,y,r,col,closed=true){for(let i=0;i<pts.length-(closed?0:1);i++){const a=pts[i],b=pts[(i+1)%pts.length];seg(g,[a[0],y,a[1]],[b[0],y,b[1]],r,col)}}
+function dashed(g,pts,y,r,col,closed=true){for(let i=0;i<pts.length-(closed?0:1);i++){const a=pts[i],b=pts[(i+1)%pts.length],L=Math.hypot(b[0]-a[0],b[1]-a[1]),n=Math.max(2,Math.round(L/0.03));for(let k=0;k<n;k+=2){const t0=k/n,t1=Math.min(1,(k+1)/n);seg(g,[a[0]+(b[0]-a[0])*t0,y,a[1]+(b[1]-a[1])*t0],[a[0]+(b[0]-a[0])*t1,y,a[1]+(b[1]-a[1])*t1],r,col)}}}
+function floorArc(g,cx,cz,r,a0,a1,col,y=0.003,op=0.85){if(Math.abs(a1-a0)<0.01)return null;const geo=new THREE.CircleGeometry(r,Math.max(8,Math.ceil(Math.abs(a1-a0)/4)),Math.min(a0,a1)*D2R,Math.abs(a1-a0)*D2R);const m=new THREE.Mesh(geo,new THREE.MeshBasicMaterial({color:col,transparent:true,opacity:op,side:THREE.DoubleSide,depthWrite:false}));m.rotation.x=-Math.PI/2;m.position.set(cx,y,cz);g.add(m);return m}
+function ringArc(g,cx,cz,r,a0,a1,col,y=0.004,w=0.008){if(Math.abs(a1-a0)<0.01)return null;const geo=new THREE.RingGeometry(r-w/2,r+w/2,Math.max(8,Math.ceil(Math.abs(a1-a0)/3)),1,Math.min(a0,a1)*D2R,Math.abs(a1-a0)*D2R);const m=new THREE.Mesh(geo,new THREE.MeshBasicMaterial({color:col,side:THREE.DoubleSide}));m.rotation.x=-Math.PI/2;m.position.set(cx,y,cz);g.add(m);return m}
+function tape(g,a,b,w,col,y=0.004){const L=Math.hypot(b[0]-a[0],b[1]-a[1]);if(L<1e-6)return;const m=new THREE.Mesh(new THREE.BoxGeometry(L,0.004,w),mat(col));m.position.set((a[0]+b[0])/2,y,(a[1]+b[1])/2);m.rotation.y=Math.atan2(-(b[1]-a[1]),b[0]-a[0]);g.add(m)}
+function kid(g,x,z){[-0.07,0.07].forEach(d=>cyl(g,x+d,0.22,z,0.05,0.44,DARK));cyl(g,x,0.76,z,0.14,0.64,0x5b9bd5);ball(g,x,1.26,z,0.14,0xf2c9a0);cyl(g,x,1.1,z,0.05,0.06,0xf2c9a0);label(g,'Παιδί 1,5 μ.',x,1.56,z,0.12)}
+function bluebot(g,x,z,ry=0,col=0x2f8fd0){const b=new THREE.Group();const body=new THREE.Mesh(new THREE.SphereGeometry(0.065,24,16,0,Math.PI*2,0,Math.PI/2),new THREE.MeshStandardMaterial({color:col,transparent:true,opacity:0.88}));body.scale.set(1,0.8,1.15);b.add(body);const base=new THREE.Mesh(new THREE.CylinderGeometry(0.066,0.066,0.012,24),mat(0x1d4f7a));base.scale.set(1,1,1.15);base.position.y=0.006;b.add(base);[-0.028,0.028].forEach(dx=>{const e=new THREE.Mesh(new THREE.SphereGeometry(0.012,12,8),mat(0xffffff));e.position.set(dx,0.03,-0.062);b.add(e)});b.position.set(x,0.012,z);b.rotation.y=ry;g.add(b);return b}
+function gridLines(g,x0,z0,x1,z1,s,col,y=0.003,w=0.003){for(let x=x0;x<=x1+1e-9;x+=s)tape(g,[x,z0],[x,z1],w,col,y);for(let z=z0;z<=z1+1e-9;z+=s)tape(g,[x0,z],[x1,z],w,col,y)}
+function regPoly(P,a,s,n){const pts=[P];let x=P[0],y=P[1],d=a;for(let i=1;i<n;i++){x+=s*Math.cos(d*D2R);y+=s*Math.sin(d*D2R);pts.push([x,y]);d+=360/n}return pts}
+// Αριθμός σε ελληνική μορφή: κόμμα στα δεκαδικά, τελεία ανά τριψήφιο τμήμα
+const gn=(x,d=2)=>{const p=Math.pow(10,d);const v=Math.round(x*p)/p;let s=Math.abs(v).toFixed(d);if(s.includes('.'))s=s.replace(/0+$/,'').replace(/\.$/,'');let [i,f]=s.split('.');i=i.replace(/\B(?=(\d{3})+(?!\d))/g,'.');return (v<0?'−':'')+i+(f?','+f:'')};
+function tri3(g,a,b,c,col,op){const geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.Float32BufferAttribute([...a,...b,...c],3));geo.computeVertexNormals();const m=new THREE.Mesh(geo,new THREE.MeshStandardMaterial({color:col,transparent:op!==undefined,opacity:op??1,side:THREE.DoubleSide}));g.add(m);return m}
+function dash3(g,a,b,r,col,n=0){const L=Math.hypot(b[0]-a[0],b[1]-a[1],b[2]-a[2]);const k=n||Math.max(2,Math.round(L/0.03));for(let i=0;i<k;i+=2){const t0=i/k,t1=Math.min(1,(i+1)/k);seg(g,[a[0]+(b[0]-a[0])*t0,a[1]+(b[1]-a[1])*t0,a[2]+(b[2]-a[2])*t0],[a[0]+(b[0]-a[0])*t1,a[1]+(b[1]-a[1])*t1,a[2]+(b[2]-a[2])*t1],r,col)}}
+// ---------- Τόμος Α΄–Β΄, Κεφάλαιο 6: Χώρος και γεωμετρία: προσανατολισμός, σχήματα, στερεά ----------
+// Στόχοι: διαδρομές, θέσεις, σχήματα, στερεά, όψεις και αναπτύγματα.
+// Για την Α΄ και τη Β΄ η σελίδα ανοίγει σε AR μόνο σε tablet.
+// Σε κάθε αλλαγή αποδεσμεύονται οι γεωμετρίες, τα υλικά και οι υφές του προηγούμενου μοντέλου (εκτός από τα κοινά υλικά)
+function disposeWorld(w){const keep=new Set(Object.values(mats));w.traverse(o=>{if(o.geometry)o.geometry.dispose();const M=o.material?(Array.isArray(o.material)?o.material:[o.material]):[];M.forEach(m=>{if(!keep.has(m)){if(m.map)m.map.dispose();m.dispose()}})})}
+const BRD=0xf4f1ea,INK=0x1d2b3a,OKC=0x2e9d3f,NOC=0xc0392b,HID='κρυφή',SHW='φαίνεται';
+const onoff=(k,l,v=0)=>({k,l,min:0,max:1,step:1,v,tog:true,fmt:x=>x?'Ναι':'Όχι'});
+const num=(k,l,min,max,v,fmt=x=>String(x),step=1)=>({k,l,min,max,step,v,fmt});
+function sub(g,x=0,y=0,z=0){const G=new THREE.Group();G.position.set(x,y,z);g.add(G);return G}
+// Πλακίδιο πάνω στο δάπεδο με λεπτό περίγραμμα
+function tile(g,x,z,s,col,h=0.008,y=0){box(g,x+s/2,y+h/2,z+s/2,s*0.94,h,s*0.94,col)}
+// Κυβάκι με σκούρες ακμές
+function cube(g,x,y,z,s,col){const m=box(g,x,y,z,s*0.985,s*0.985,s*0.985,col);const e=new THREE.LineSegments(new THREE.EdgesGeometry(m.geometry),new THREE.LineBasicMaterial({color:INK}));e.position.copy(m.position);g.add(e)}
+function angleModel(g,x,a,L,col,y=0.01,shade=true){const e=[Math.cos(a*D2R),-Math.sin(a*D2R)];seg(g,[x,y,0],[x+L,y,0],0.012,col);seg(g,[x,y,0],[x+L*e[0],y,L*e[1]],0.012,col);ball(g,x,y,0,0.016,INK);if(shade)floorArc(g,x,0,0.12,0,a,col,y-0.006,0.4)}
+const angName=a=>Math.abs(a-90)<1?'ορθή':a<90?'οξεία':'αμβλεία';
+// Εικόνα πάνω σε επίπεδο (π.χ. αριθμοπίνακας), σχεδιασμένη σε canvas
+function board(g,x,y,z,w,h,px,draw,rotX=-Math.PI/2){const t=canvasTex(px,Math.round(px*h/w),draw);const m=new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshBasicMaterial({map:t}));m.position.set(x,y,z);m.rotation.x=rotX;g.add(m);return m}
+// Παιδί με ύψος H σε μέτρα
+function child(g,x,z,H,col,name){const r=H*0.095;[-1,1].forEach(d=>cyl(g,x+d*H*0.045,H*0.2,z,H*0.032,H*0.4,DARK));cyl(g,x,H*0.57,z,H*0.1,H*0.4,col);[-1,1].forEach(d=>seg(g,[x+d*H*0.1,H*0.72,z],[x+d*H*0.16,H*0.45,z],H*0.024,col));ball(g,x,H-r,z,r,0xf2c9a0);if(name)label(g,name,x,H+0.09,z,0.1)}
+const pl1=(n,a,b)=>n===1?'1 '+a:n+' '+b;
+// Γραμμές πάνω στα υλικά Dienes
+function lines(g,pts,col=INK){const geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.Float32BufferAttribute(pts.flat(),3));const m=new THREE.LineSegments(geo,new THREE.LineBasicMaterial({color:col}));g.add(m);return m}
+const HEc=0xe8b52e,DEc=0xd9574a,MOc=0x3f74d1;
+// Πλάκα 100, ράβδος 10 και κυβάκι 1 (το x, z είναι η πίσω αριστερή γωνία)
+function dPlate(g,x,y,z,s,top=true){box(g,x+5*s,y+s/2,z+5*s,10*s,s*0.94,10*s,HEc);const P=[],t=y+s*0.985;if(top)for(let i=0;i<=10;i++){P.push([x+i*s,t,z],[x+i*s,t,z+10*s],[x,t,z+i*s],[x+10*s,t,z+i*s])}const f=z+10*s+0.0008;for(let i=0;i<=10;i++)P.push([x+i*s,y,f],[x+i*s,t,f]);P.push([x,y+0.001,f],[x+10*s,y+0.001,f]);lines(g,P,0x7a5a00)}
+function dRod(g,x,y,z,s,col=DEc){box(g,x+s/2,y+s/2,z+5*s,s*0.94,s*0.94,10*s,col);const P=[],t=y+s*0.985;for(let i=0;i<=10;i++)P.push([x+0.03*s,t,z+i*s],[x+0.97*s,t,z+i*s]);P.push([x+0.03*s,t,z],[x+0.03*s,t,z+10*s],[x+0.97*s,t,z],[x+0.97*s,t,z+10*s]);lines(g,P,0x5e1a12)}
+function dUnit(g,x,y,z,s,col=MOc){cube(g,x+s/2,y+s/2,z+s/2,s,col)}
+// Εκατοντάδες, δεκάδες, μονάδες πάνω στο τραπέζι. Επιστρέφει τις θέσεις των ετικετών
+function dienes(g,x0,E,D,M,s,o={}){const gap=o.gap??1.6;for(let i=0;i<E;i++)dPlate(g,x0,i*s,0,s,i===E-1);const xD=x0+(o.noE?0:10*s+0.12);for(let i=0;i<D;i++)dRod(g,xD+i*gap*s,0,0,s);const xM=xD+Math.max(o.minD??9,D)*gap*s+0.08;for(let i=0;i<M;i++)dUnit(g,xM+Math.floor(i/5)*1.5*s,0,10*s-1*s-(i%5)*1.5*s,s);return{xD,xM}}
+// Πινακίδα με γράμματα που χωράνε πάντα στο πλάτος της
+function sign(g,text,x,y,z,w,h,col='#1d2b3a',bg='#ffffff',rotX=-Math.PI/2){return board(g,x,y,z,w,h,512,(c,W,H)=>{c.fillStyle=bg;c.fillRect(0,0,W,H);c.fillStyle=col;c.textAlign='center';c.textBaseline='middle';let f=Math.round(H*0.66);do{c.font='bold '+f+'px Arial';f-=4}while(c.measureText(text).width>W*0.92&&f>20);c.fillText(text,W/2,H/2+f*0.05)},rotX)}
+const ARW={R:'→',L:'←',U:'↑',D:'↓'},PRG=[['RRDDDL','μπάλα'],['RRRRDD','κώνος'],['DDRRRUR','αστέρι'],['RDRDRDR','σημαία']];
+const GN=['Α','Β','Γ','Δ'];
+function pyramid(g,x,y,z,r,h,n,col,ry=0){const m=new THREE.Mesh(new THREE.ConeGeometry(r,h,n),new THREE.MeshStandardMaterial({color:col,flatShading:true}));m.position.set(x,y+h/2,z);m.rotation.y=ry;g.add(m);return m}
+function edges(g,m){const e=new THREE.LineSegments(new THREE.EdgesGeometry(m.geometry,20),new THREE.LineBasicMaterial({color:INK}));e.position.copy(m.position);e.rotation.copy(m.rotation);g.add(e)}
+const SOL=[['Κύβος','6 έδρες, 12 ακμές, 8 κορυφές. Όλες οι έδρες είναι τετράγωνα.','Δεν κυλάει.'],['Ορθογώνιο παραλληλεπίπεδο','6 έδρες, 12 ακμές, 8 κορυφές. Οι έδρες είναι ορθογώνια παραλληλόγραμμα.','Δεν κυλάει.'],['Τετραγωνική πυραμίδα','5 έδρες: 1 τετράγωνο και 4 τρίγωνα.','Δεν κυλάει.'],['Τριγωνική πυραμίδα','4 έδρες και όλες είναι τρίγωνα.','Δεν κυλάει.'],['Τριγωνικό πρίσμα','5 έδρες: 2 τρίγωνα και 3 ορθογώνια.','Δεν κυλάει.'],['Κύλινδρος','2 κύκλοι και μία καμπύλη επιφάνεια.','Κυλάει.'],['Κώνος','1 κύκλος και μία καμπύλη επιφάνεια.','Κυλάει γύρω από τη μύτη του.'],['Σφαίρα','Μόνο καμπύλη επιφάνεια.','Κυλάει προς όλες τις μεριές.']];
+function solid(g,k,x,z,s,col){let m;const M=c=>new THREE.MeshStandardMaterial({color:c,flatShading:k<5});if(k===0)m=new THREE.Mesh(new THREE.BoxGeometry(s,s,s),M(col));if(k===1)m=new THREE.Mesh(new THREE.BoxGeometry(1.5*s,0.8*s,0.9*s),M(col));if(k===2){m=new THREE.Mesh(new THREE.ConeGeometry(s*0.8,1.2*s,4),M(col));m.rotation.y=Math.PI/4}if(k===3)m=new THREE.Mesh(new THREE.ConeGeometry(s*0.75,1.1*s,3),M(col));if(k===4){const h=s*0.9,sh=new THREE.Shape([new THREE.Vector2(-s*0.6,0),new THREE.Vector2(s*0.6,0),new THREE.Vector2(0,h)]);const G=new THREE.ExtrudeGeometry(sh,{depth:1.3*s,bevelEnabled:false});G.translate(0,-h/2,-0.65*s);m=new THREE.Mesh(G,M(col))}if(k===5)m=new THREE.Mesh(new THREE.CylinderGeometry(s*0.5,s*0.5,1.2*s,40),M(col));if(k===6)m=new THREE.Mesh(new THREE.ConeGeometry(s*0.6,1.3*s,40),M(col));if(k===7)m=new THREE.Mesh(new THREE.SphereGeometry(s*0.55,32,20),M(col));const H=[s,0.8*s,1.2*s,1.1*s,0.9*s,1.2*s,1.3*s,1.1*s][k];m.position.set(x,H/2,z);g.add(m);if(k<5)edges(g,m);return m}
+const PLACES=[['Πάρκο',2,1,0x2e9d3f],['Σχολείο',5,3,0xe8b52e],['Δημαρχείο',1,2,0x7a4fa3],['Φούρνος',7,4,0x7c5139],['Παιδική χαρά',3,5,0x1aa39a],['Αγορά',7,1,0x3f74d1]];
+// Διαδρομές: F μπροστά, R στροφή δεξιά, L στροφή αριστερά (αρχή: σπίτι, στήλη 1, σειρά 5, κοιτάζει δεξιά)
+const ROUTE=[['Σχολείο','FFFFLFF'],['Πάρκο','FLFFFF'],['Φούρνος','LFRFFFFFF'],['Αγορά','FFFFFFLFFFF']];
+const S=[
+// Σταθμός 1: Α΄ Μαθ. 1
+{name:'Το Blue-Bot ακολουθεί τα βέλη (Α΄, Μαθ. 1)',tab:'Τα βέλη',real:true,view:{yaw:0,dir:[0,1.8,1],k:0.9},params:[
+  num('q','Οδηγίες',1,4,1,x=>'Κάρτα '+x),num('t','Βήμα',0,7,0),onoff('s','Απάντηση')],
+ info(p){const [c,g]=PRG[p.q-1],t=Math.min(p.t,c.length);return['Οδηγίες: '+[...c].map(x=>ARW[x]).join('  '),t?'Έκανε '+pl1(t,'βήμα','βήματα')+' από τα '+c.length+'. Το επόμενο βέλος: '+(t<c.length?ARW[c[t]]:'κανένα')+'.':'Πού θα φτάσει το ρομπότ; Πες το πριν ξεκινήσει.',p.s?'Φτάνει εδώ: '+g+'.':'']},
+ build(p,g){const s=0.15,X=c=>-0.525+c*s,Z=r=>-0.3+r*s,[code]=PRG[p.q-1],t=Math.min(p.t,code.length);box(g,X(3),-0.005,Z(1.5),7*s+0.02,0.006,4*s+0.02,INK);for(let r=0;r<4;r++)for(let c=0;c<7;c++)box(g,X(c),-0.001,Z(r),s*0.96,0.004,s*0.96,(r+c)%2?0xf4f1ea:0xffffff);
+  const goal=PRG.map(([cc])=>{let c=0,r=0;for(const m of cc){if(m==='R')c++;if(m==='L')c--;if(m==='D')r++;if(m==='U')r--}return[c,r]});const [bc,br]=goal[0],q=0.04;ball(g,X(bc)+q,0.03,Z(br)-q,0.03,0xd9574a);const [cc,cr]=goal[1];const k=new THREE.Mesh(new THREE.ConeGeometry(0.03,0.08,24),mat(0xe8923a));k.position.set(X(cc)+q,0.04,Z(cr)-q);g.add(k);
+  const [sc,sr]=goal[2],st=[];for(let i=0;i<10;i++){const a=Math.PI/2+i*Math.PI/5,R=i%2?0.015:0.034;st.push([X(sc)+q+R*Math.cos(a),Z(sr)-q-R*Math.sin(a)])}flatShape(g,st,0.002,0.02,0xe8b52e);const [fc,fr]=goal[3];cyl(g,X(fc)+q,0.07,Z(fr)-q,0.005,0.14,INK);box(g,X(fc)+q-0.032,0.115,Z(fr)-q,0.06,0.045,0.004,0x2e9d3f);
+  let c=0,r=0,ry=-Math.PI/2;for(let i=0;i<t;i++){const m=code[i],c0=c,r0=r;if(m==='R'){c++;ry=-Math.PI/2}if(m==='L'){c--;ry=Math.PI/2}if(m==='D'){r++;ry=Math.PI}if(m==='U'){r--;ry=0}tape(g,[X(c0),Z(r0)],[X(c),Z(r)],0.014,0x2f5fd0,0.004)}bluebot(g,X(c),Z(r),ry)}},
+// Σταθμός 2: Β΄ Μαθ. 5, 26
+{name:'Θέσεις στον πίνακα στο δάπεδο (Β΄, Μαθ. 5, 26)',tab:'Θέσεις',real:true,view:{yaw:0,dir:[0,1.6,1],k:0.9},params:[
+  num('r','Σειρά',0,2,1,x=>GN[x]),num('c','Στήλη',1,4,2),num('k','Στερεό',0,2,0,x=>['Κύβος','Πυραμίδα','Κύλινδρος'][x]),onoff('s','Απάντηση')],
+ info(p){return['Σε ποια θέση είναι το στερεό; Πες πρώτα τη σειρά και μετά τη στήλη.',p.s?'Θέση '+GN[p.r]+p.c+': '+['πρώτη','δεύτερη','τρίτη'][p.r]+' σειρά, '+['πρώτη','δεύτερη','τρίτη','τέταρτη'][p.c-1]+' στήλη.':'']},
+ build(p,g){const s=0.3,X=c=>-0.6+(c-0.5)*s,Z=r=>-0.45+(r+0.5)*s;box(g,-0.075,-0.006,0.075,5*s+0.03,0.006,4*s+0.03,BRD);for(let r=0;r<3;r++){box(g,-0.6-0.1,0,Z(r),0.16,0.004,s*0.92,0x9dc3e6);flat(g,GN[r],-0.7,0.004,Z(r),0.12,0.12,'#1d2b3a','#9dc3e6');for(let c=1;c<=4;c++)box(g,X(c),0,Z(r),s*0.95,0.004,s*0.95,p.s&&r===p.r&&c===p.c?0xfbe9a8:p.s&&(r===p.r||c===p.c)?0xe8f1fa:0xffffff)}for(let c=1;c<=4;c++){box(g,X(c),0,0.54,s*0.92,0.004,0.16,0x9dc3e6);flat(g,String(c),X(c),0.004,0.54,0.12,0.12,'#1d2b3a','#9dc3e6')}
+  solid(g,[0,2,5][p.k],X(p.c),Z(p.r),0.13,[0x2e9d3f,0xd9574a,0xe8923a][p.k])}},
+// Σταθμός 3: Α΄ Μαθ. 33 και Β΄ Μαθ. 18, 26
+{name:'Τα γεωμετρικά στερεά (Α΄, Μαθ. 33 και Β΄, Μαθ. 18, 26)',tab:'Στερεά',real:false,view:{yaw:-0.4,dir:[0,0.55,1],k:0.9},params:[
+  num('k','Στερεό',1,8,1),num('a','Γύρισέ το',0,350,0,x=>x+' μοίρες',10),num('v','Στέκεται',0,1,0,x=>x?'Πλαγιαστό':'Όρθιο'),onoff('n','Το όνομα'),onoff('s','Έδρες και κύλισμα')],
+ info(p){const s=SOL[p.k-1];return['Ποιο στερεό είναι; Ποια σχήματα βλέπεις στις έδρες του;',p.n?s[0]+'.':'',p.s?s[1]+' '+s[2]:'']},
+ build(p,g){const k=p.k-1,s=0.26;cyl(g,0,-0.008,0,0.32,0.012,0xf0ede4);const G=sub(g);G.rotation.y=p.a*D2R;const I=sub(G);const m=solid(I,k,0,0,s,[0xe8923a,0x2e9d3f,0xd9574a,0x7a4fa3,0x1aa39a,0xd8649a,0x3aa655,0x2f8fd0][k]);if(p.v){if(k===4){m.parent.rotation.z=0;I.rotation.x=0;I.rotation.z=2*Math.PI/3;I.position.y=0;I.updateMatrixWorld(true)}else I.rotation.x=Math.PI/2;I.updateMatrixWorld(true);const b=new THREE.Box3().setFromObject(I);I.position.y-=b.min.y;if(k===6||k===2||k===3){I.rotation.x=0;const al=k===6?Math.atan(0.6/1.3):k===2?Math.atan(0.8*Math.SQRT1_2/1.2):Math.atan(0.375/1.1);I.position.y=0;I.rotation.x=Math.PI/2+al;if(k===3)I.children.forEach(o=>{o.rotation.y=Math.PI});I.updateMatrixWorld(true);const b2=new THREE.Box3().setFromObject(I,true);I.position.y-=b2.min.y}}if(p.n)label(g,SOL[k][0],0,0.52,0,0.07)}},
+// Σταθμός 4: Α΄ Μαθ. 2, 23
+{name:'Σχήματα με καλαμάκια και πλαστελίνη (Α΄, Μαθ. 2, 23)',tab:'Καλαμάκια',real:false,view:{yaw:0,dir:[0,1.8,1],k:0.9},params:[
+  num('n','Καλαμάκια',3,8,4),num('w','Μορφή',0,2,0,x=>['Ίσα καλαμάκια','Μακρόστενο','Λοξό'][x]),onoff('c','Μέτρα'),onoff('s','Το όνομα')],
+ info(p){const nm=['Τρίγωνο','Τετράπλευρο','Πεντάγωνο','Εξάγωνο','Επτάγωνο','Οκτάγωνο'][p.n-3],ex=p.n===4?[' Είναι τετράγωνο.',' Είναι ορθογώνιο παραλληλόγραμμο.',''][p.w]:'';return['Έφτιαξα σχήμα με '+p.n+' καλαμάκια και μπάλες από πλαστελίνη. Πόσες πλευρές και πόσες γωνίες έχει;',p.c?p.n+' πλευρές και '+p.n+' γωνίες.':'',p.s?nm+'.'+ex:'']},
+ build(p,g){const n=p.n,P=[],R=0.27;for(let i=0;i<n;i++){const a=(n===4?45:90)+360*i/n;let x=R*Math.cos(a*D2R),z=-R*Math.sin(a*D2R);if(p.w===1){x*=1.6;z*=0.75}if(p.w===2)x+=-z*0.45+(i===0?0.09:0);P.push([x,z])}box(g,0,-0.012,0,1.15,0.012,0.7,BRD);P.forEach((a,i)=>{const b=P[(i+1)%n];seg(g,[a[0],0.03,a[1]],[b[0],0.03,b[1]],0.011,[0x7a4fa3,0x2f5fd0,0xe8923a,0x2e9d3f][i%4]);if(p.c){const mx=(a[0]+b[0])/2,mz=(a[1]+b[1])/2;label(g,String(i+1),mx*1.02,0.075,mz*1.02,0.05,'#2f5fd0')}});P.forEach(a=>ball(g,a[0],0.03,a[1],0.03,0xd9574a))}},
+// Σταθμός 5: Α΄ Μαθ. 25 και Β΄ Μαθ. 5
+{name:'Το Blue-Bot στον χάρτη της πόλης (Α΄, Μαθ. 25 και Β΄, Μαθ. 5)',tab:'Ο χάρτης',real:true,view:{yaw:0,dir:[0,1.6,1],k:0.9},params:[
+  num('q','Προορισμός',0,3,0,x=>ROUTE[x][0]),num('t','Εντολή',0,12,0),onoff('s','Όλες οι εντολές')],
+ info(p){const [n,c]=ROUTE[p.q],t=Math.min(p.t,c.length),W={F:'μπροστά',R:'στροφή δεξιά',L:'στροφή αριστερά'};return['Από το σπίτι στον προορισμό: '+n+'. Ποια είναι η επόμενη εντολή;',t?'Εντολή '+t+' από '+c.length+': '+W[c[t-1]]+'.'+(t===c.length?' Έφτασε!':''):'Το ρομπότ κοιτάζει δεξιά.',p.s?[...c].map(x=>({F:'↑',R:'↷',L:'↶'})[x]).join(' ')+'  (↑ μπροστά, ↷ στροφή δεξιά, ↶ στροφή αριστερά)':'']},
+ build(p,g){const s=0.15,X=c=>-0.525+(c-1)*s,Z=r=>-0.3+(r-1)*s;box(g,X(4),-0.005,Z(3),7*s+0.02,0.006,5*s+0.02,INK);for(let r=1;r<=5;r++)for(let c=1;c<=7;c++)box(g,X(c),-0.001,Z(r),s*0.97,0.004,s*0.97,0xf7f7f2);const house=(c,r,col,t)=>{box(g,X(c)+0.02,0.03,Z(r)-0.035,0.06,0.06,0.05,col);const f=new THREE.Mesh(new THREE.ConeGeometry(0.052,0.035,4),mat(0x8a4b3a));f.rotation.y=Math.PI/4;f.position.set(X(c)+0.02,0.078,Z(r)-0.035);g.add(f);label(g,t,X(c)+0.02,0.13,Z(r)-0.035,0.042)};house(1,5,0xd9574a,'Σπίτι');PLACES.forEach(([n,c,r,col])=>{if(n==='Πάρκο'){cyl(g,X(c)+0.02,0.03,Z(r)-0.035,0.008,0.06,0x7c5139);ball(g,X(c)+0.02,0.08,Z(r)-0.035,0.036,col);label(g,n,X(c)+0.02,0.14,Z(r)-0.035,0.042)}else house(c,r,col,n)});
+  const code=ROUTE[p.q][1],t=Math.min(p.t,code.length);let c=1,r=5,h=1;const D=[[0,-1],[1,0],[0,1],[-1,0]];for(let i=0;i<t;i++){const m=code[i];if(m==='R')h=(h+1)%4;else if(m==='L')h=(h+3)%4;else{const a=[X(c),Z(r)+0.03];c+=D[h][0];r+=D[h][1];tape(g,a,[X(c),Z(r)+0.03],0.012,0x2f5fd0,0.004)}}const G=sub(g,X(c)-0.0,0,Z(r)+0.03);G.scale.setScalar(0.8);bluebot(G,0,0,[0,-Math.PI/2,Math.PI,Math.PI/2][h])}},
+// Σταθμός 6: Α΄ Μαθ. 12
+{name:'Σχήματα με τρία κομμάτια τάνγκραμ (Α΄, Μαθ. 12)',tab:'Τάνγκραμ',real:false,view:{yaw:0,dir:[0,2.2,1],k:0.9},params:[
+  num('k','Σχήμα',0,2,0,x=>['Α','Β','Γ'][x]),num('t','Βάλε τα κομμάτια στη θέση τους',0,4,0,x=>['Αρχή','Λίγο','Μισά','Σχεδόν','Έτοιμο'][x]),onoff('s','Απάντηση')],
+ info(p){return['Σκέπασε το γκρι σχήμα με το τετράγωνο και τα δύο ίδια τρίγωνα.',p.s?['Έφτιαξα τετράπλευρο (τραπέζιο).','Έφτιαξα ορθογώνιο παραλληλόγραμμο.','Έφτιαξα τρίγωνο.'][p.k]+' Χρησιμοποίησα 3 κομμάτια: 1 τετράγωνο και 2 τρίγωνα.':'Ποιο κομμάτι θα βάλεις πρώτο;']},
+ build(p,g){const s=0.2,f=p.t/4,O=[-0.55,0.16];const W=(x,y)=>[O[0]+s*x,O[1]-s*y];box(g,0,-0.012,0,1.3,0.012,0.66,BRD);const out=[[[0,0],[3,0],[2,1],[1,1]],[[0,0],[2,0],[2,1],[0,1]],[[0,0],[2,0],[0,2]]][p.k].map(q=>W(...q));flatShape(g,out,-0.001,0.003,0xb7bfc7);
+  const T=[[[1.5,0.5,0],[2/3,1/3,90],[2+1/3,1/3,0]],[[0.5,0.5,0],[1+1/3,2/3,-90],[1+2/3,1/3,90]],[[0.5,0.5,0],[1+1/3,1/3,0],[1/3,1+1/3,0]]][p.k],A=[[3.9,1.6,0],[5.2,1.5,0],[4.6,0.1,0]];const sq=[[-.5,-.5],[.5,-.5],[.5,.5],[-.5,.5]],tr=[[-1/3,-1/3],[2/3,-1/3],[-1/3,2/3]];[[sq,0x3f74d1],[tr,0xe8b52e],[tr,0xd9574a]].forEach(([P,c],i)=>{const a=A[i],b=T[i],x=a[0]+(b[0]-a[0])*f,y=a[1]+(b[1]-a[1])*f,w=(a[2]+(b[2]-a[2])*f)*D2R;const pts=P.map(([u,v])=>W(x+0.97*(u*Math.cos(w)-v*Math.sin(w)),y+0.97*(u*Math.sin(w)+v*Math.cos(w))));flatShape(g,pts,0.004+(f>0&&f<1?0.02*(i+1):0),0.012,c)})}},
+// Σταθμός 7: Α΄ Μαθ. 34 και Β΄ Μαθ. 19
+{name:'Κατασκευές με κυβάκια και οι όψεις τους (Α΄, Μαθ. 34 και Β΄, Μαθ. 19)',tab:'Κυβάκια',real:false,view:{yaw:-0.6,dir:[0,0.75,1],k:0.9},params:[
+  num('a','Πίσω αριστερά',0,3,2),num('b','Πίσω δεξιά',0,3,2),num('c','Μπροστά αριστερά',0,3,1),num('d','Μπροστά δεξιά',0,3,2),onoff('v','Οι όψεις'),onoff('s','Πόσα είναι;')],
+ info(p){const N=p.a+p.b+p.c+p.d;return['Ο αριθμός δείχνει πόσα κυβάκια έχει κάθε στήλη. Γύρισε την κατασκευή και κοίταξέ την από παντού.',p.v?'Κίτρινο: από πάνω. Πορτοκαλί: από μπροστά. Μπλε: από δεξιά.':'',p.s?p.a+' + '+p.b+' + '+p.c+' + '+p.d+' = '+pl1(N,'κυβάκι','κυβάκια')+'.':'']},
+ build(p,g){const s=0.1,H=[[p.a,p.b],[p.c,p.d]];box(g,0,-0.006,0,0.62,0.008,0.62,BRD);for(let r=0;r<2;r++)for(let c=0;c<2;c++){for(let h=0;h<H[r][c];h++)cube(g,(c-0.5)*s,(h+0.5)*s,(r-0.5)*s,s,0xe8923a)}flat(g,'Μπροστά',0,0.0,0.24,0.2,0.055,'#c26e14');
+  flat(g,'Δεξιά',0.235,0.0,0,0.13,0.055,'#2f5fd0').rotation.z=Math.PI/2;if(p.v){const q=0.09,cell=(x,y,z,w,h,d,c)=>{const m=box(g,x,y,z,w*0.94,h*0.94,d*0.94,c)};for(let r=0;r<2;r++)for(let c=0;c<2;c++)if(H[r][c])cell(-0.51+c*q,0.004,-0.045+r*q,q,0.01,q,0xe8b52e);label(g,'Από πάνω',-0.465,0.04,0.15,0.055,'#8a6400');
+   for(let c=0;c<2;c++)for(let h=0;h<Math.max(H[0][c],H[1][c]);h++)cell(-0.045+c*q,0.045+h*q,-0.42,q,q,0.01,0xe8923a);label(g,'Από μπροστά',0,0.34,-0.42,0.055,'#c26e14');for(let r=0;r<2;r++)for(let h=0;h<Math.max(H[r][0],H[r][1]);h++)cell(0.44,0.045+h*q,-0.045+r*q,0.01,q,q,0x3f74d1);label(g,'Από δεξιά',0.44,0.34,0,0.055,'#2f5fd0')}}},
+// Σταθμός 8: Β΄ Μαθ. 18, 26, 36
+{name:'Ανοίγω το κουτί: το ανάπτυγμα (Β΄, Μαθ. 18, 26, 36)',tab:'Ανάπτυγμα',real:false,view:{yaw:0,dir:[0.25,1.2,1],k:0.9},params:[
+  num('k','Στερεό',0,2,0,x=>['Κύβος','Ορθογώνιο παραλληλεπίπεδο','Τετραγωνική πυραμίδα'][x]),num('t','Άνοιξέ το',0,10,0,x=>x===0?'Κλειστό':x===10?'Ανοιχτό':'Ανοίγει'),onoff('s','Πόσα τετράγωνα;')],
+ info(p){return[p.k===2?'Το ανάπτυγμα της πυραμίδας έχει 1 τετράγωνο και 4 τρίγωνα.':'Το ανάπτυγμα έχει 6 έδρες. Ποιες έδρες είναι ίσες;',p.s?(p.k===0?'Κάθε έδρα έχει 4 τετράγωνα: 6 x 4 = 24 τετράγωνα.':p.k===1?'6 + 6 + 3 + 3 + 2 + 2 = 22 τετράγωνα.':'Έδρες: 1 + 4 = 5.'):'']},
+ build(p,g){const u=0.1,f=1-p.t/10;box(g,0,-0.012,0,p.k===2?0.75:1.05,0.012,p.k===2?0.75:0.75,BRD);const face=(G,w,h,nx,nz,col)=>{box(G,w/2,0,h/2,w*0.995,0.006,h*0.995,col);const P=[];for(let i=0;i<=nx;i++)P.push([i*w/nx,0.0036,0],[i*w/nx,0.0036,h],[i*w/nx,-0.0036,0],[i*w/nx,-0.0036,h]);for(let i=0;i<=nz;i++)P.push([0,0.0036,i*h/nz],[w,0.0036,i*h/nz],[0,-0.0036,i*h/nz],[w,-0.0036,i*h/nz]);lines(G,P)};
+  if(p.k<2){const [a,b,c]=p.k===0?[2,2,2]:[3,2,1],A=a*u,B=b*u,C=c*u,q=f*Math.PI/2;const R=sub(g,-A/2-(1-f)*(A+C)/2*0.6,0.004,-B/2);face(R,A,B,a,b,0xd9574a);const F=sub(R,0,0,B);F.rotation.x=-q;face(F,A,C,a,c,0x3f74d1);const K=sub(R,0,0,0);K.rotation.x=q;const K2=sub(K,0,0,-C);face(K2,A,C,a,c,0x3f74d1);const L=sub(R,0,0,0);L.rotation.z=-q;const L2=sub(L,-C,0,0);face(L2,C,B,c,b,0xe8b52e);const Q=sub(R,A,0,0);Q.rotation.z=q;face(Q,C,B,c,b,0xe8b52e);const T=sub(Q,C,0,0);T.rotation.z=q;face(T,A,B,a,b,0xd9574a)}
+  else{const A=0.24,H=0.22,R=sub(g,-A/2,0.004,-A/2),q=f*(Math.PI-Math.acos((A/2)/H));face(R,A,A,2,2,0xd9574a);const tri=(G,col)=>{const m=new THREE.Mesh(new THREE.ExtrudeGeometry(new THREE.Shape([new THREE.Vector2(0,0),new THREE.Vector2(A,0),new THREE.Vector2(A/2,H)]),{depth:0.005,bevelEnabled:false}),mat(col));m.rotation.x=Math.PI/2;m.position.y=0.0025;G.add(m);const e=new THREE.LineSegments(new THREE.EdgesGeometry(m.geometry),new THREE.LineBasicMaterial({color:INK}));e.rotation.copy(m.rotation);e.position.copy(m.position);G.add(e)};
+   [[0,A,0],[A,A,Math.PI/2],[A,0,Math.PI],[0,0,-Math.PI/2]].forEach(([x,z,ry],i)=>{const Y=sub(R,x,0,z);Y.rotation.y=ry;const X=sub(Y);X.rotation.x=-q;tri(X,i%2?0xe8b52e:0x3f74d1)})}}}
+];
+
+const state={k:0,vals:S.map(s=>Object.fromEntries(s.params.map(q=>[q.k,q.v])))};
+// ---------- Three.js ----------
+const renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.setSize(innerWidth,innerHeight);renderer.xr.enabled=true;renderer.xr.setReferenceSpaceType('local-floor');document.body.appendChild(renderer.domElement);
+const scene=new THREE.Scene();scene.add(new THREE.HemisphereLight(0xffffff,0x667788,1.1));const dl=new THREE.DirectionalLight(0xffffff,1.2);dl.position.set(1,2,1.5);scene.add(dl);
+const camera=new THREE.PerspectiveCamera(50,innerWidth/innerHeight,.005,200);camera.position.set(0,.6,1.55);
+const anchor=new THREE.Group();scene.add(anchor);let world=new THREE.Group();anchor.add(world);
+let yaw=-0.5,target=new THREE.Vector3(0,.2,0),dist=1.5;
+let vdir=new THREE.Vector3(0.62,0.45,0.65).normalize();
+function fit(){const v=S[state.k].view;vdir.set(...v.dir).normalize();anchor.updateMatrixWorld(true);const b=new THREE.Box3().setFromObject(world);if(b.isEmpty())return;const W=innerWidth,H=innerHeight,tp=document.getElementById('top').offsetHeight,bt=document.getElementById('panel').offsetHeight,Hv=Math.max(120,H-tp-bt);camera.aspect=W/H;camera.updateProjectionMatrix();target.copy(b.getCenter(new THREE.Vector3()));const sz=b.getSize(new THREE.Vector3());let d=Math.max(sz.x,sz.y,sz.z)*v.k+0.05;const P=[];for(const x of [b.min.x,b.max.x])for(const y of [b.min.y,b.max.y])for(const z of [b.min.z,b.max.z])P.push(new THREE.Vector3(x,y,z));const t=Math.tan(THREE.MathUtils.degToRad(camera.fov/2));// Η κατασκευή χωράει ολόκληρη στο ορατό μέρος της οθόνης (ανάμεσα στις καρτέλες και στο πάνελ)
+for(let it=0;it<8;it++){camera.position.copy(target).addScaledVector(vdir,d);camera.lookAt(target);camera.updateMatrixWorld();let x0=1e9,x1=-1e9,y0=1e9,y1=-1e9;P.forEach(p=>{const q=p.clone().project(camera);const px=(q.x+1)/2*W,py=(1-q.y)/2*H;x0=Math.min(x0,px);x1=Math.max(x1,px);y0=Math.min(y0,py);y1=Math.max(y1,py)});const ppm=H/(2*d*t),right=new THREE.Vector3().setFromMatrixColumn(camera.matrixWorld,0),up=new THREE.Vector3().setFromMatrixColumn(camera.matrixWorld,1);target.addScaledVector(right,((x0+x1)/2-W/2)/ppm).addScaledVector(up,-((y0+y1)/2-(tp+Hv/2))/ppm);d*=Math.max((x1-x0)/(0.9*W),(y1-y0)/(0.86*Hv))}dist=d}
+function rebuild(){anchor.remove(world);disposeWorld(world);world=new THREE.Group();anchor.add(world);const st=S[state.k];st.build(state.vals[state.k],world);updateUI();if(!renderer.xr.isPresenting){anchor.position.set(0,0,0);anchor.rotation.y=yaw;fit()}else placeXR();vrPanel.draw()}
+// ---------- Οθόνη ----------
+const tabs=document.getElementById('tabs'),sl=document.getElementById('sliders'),info=document.getElementById('info');
+S.forEach((s,i)=>{const b=document.createElement('button');b.textContent=(i+1)+'. '+(s.tab||s.name);b.title=s.name;b.onclick=()=>setState(i);tabs.appendChild(b)});
+function placeBtns(){document.getElementById('btns').style.top=(document.getElementById('top').offsetHeight+8)+'px'}addEventListener('resize',placeBtns);
+function setState(i){state.k=((i%S.length)+S.length)%S.length;yaw=S[state.k].view.yaw;history.replaceState(null,'','?k='+state.k);buildSliders();rebuild()}
+function buildSliders(){sl.innerHTML='';const tg=document.createElement('div');tg.className='tg';S[state.k].params.forEach(q=>{const vals=state.vals[state.k];
+ if(q.tog){const b=document.createElement('button');b.textContent=q.l;const up=()=>b.classList.toggle('on',!!vals[q.k]);up();b.onclick=()=>{vals[q.k]=vals[q.k]?0:1;up();rebuild()};tg.appendChild(b);return}
+ const r=document.createElement('div');r.className='row';r.innerHTML=`<label>${q.l}</label><button class="pm" aria-label="Λιγότερο">−</button><input type="range" min="${q.min}" max="${q.max}" step="${q.step}" value="${vals[q.k]}"><button class="pm" aria-label="Περισσότερο">+</button><span></span>`;const inp=r.querySelector('input'),sp=r.querySelector('span'),[mi,pl]=r.querySelectorAll('.pm');sp.textContent=q.fmt(+inp.value);const set=v=>{v=Math.max(q.min,Math.min(q.max,v));inp.value=v;vals[q.k]=+inp.value;sp.textContent=q.fmt(+inp.value);rebuild()};inp.oninput=()=>set(+inp.value);mi.onclick=()=>set(vals[q.k]-q.step);pl.onclick=()=>set(vals[q.k]+q.step);sl.appendChild(r)});if(tg.children.length)sl.appendChild(tg)}
+function updateUI(){[...tabs.children].forEach((b,i)=>b.classList.toggle('on',i===state.k));info.innerHTML=S[state.k].info(state.vals[state.k]).filter(Boolean).join('<br>')}
+let drag=null;renderer.domElement.addEventListener('pointerdown',e=>{drag=e.clientX});addEventListener('pointerup',()=>{drag=null});addEventListener('pointermove',e=>{if(drag!==null&&!renderer.xr.isPresenting){yaw+=(e.clientX-drag)*.01;drag=e.clientX;anchor.rotation.y=yaw}});
+addEventListener('wheel',e=>{if(!renderer.xr.isPresenting){dist*=e.deltaY>0?1.1:0.9}});
+addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);if(!renderer.xr.isPresenting)fit()});
+// ---------- Πάνελ στα γυαλιά ----------
+const vrPanel=(()=>{const cv=document.createElement('canvas');cv.width=1024;cv.height=640;const ctx=cv.getContext('2d');const tex=new THREE.CanvasTexture(cv);const mesh=new THREE.Mesh(new THREE.PlaneGeometry(.8,.5),new THREE.MeshBasicMaterial({map:tex,transparent:true}));mesh.visible=false;let btns=[];
+function draw(){btns=[];ctx.fillStyle='rgba(255,255,255,.95)';ctx.fillRect(0,0,1024,640);ctx.fillStyle='#1d2b3a';const tt=(state.k+1)+'. '+S[state.k].name;for(const fs of [34,30,27,24]){ctx.font='bold '+fs+'px Arial';if(ctx.measureText(tt).width<=976||fs===24)break}ctx.fillText(tt,24,48);ctx.font='26px Arial';S[state.k].info(state.vals[state.k]).forEach((t,i)=>wrap(t,24,96+i*44,980));
+ let y=270;S[state.k].params.forEach(q=>{ctx.fillStyle='#1d2b3a';ctx.font='26px Arial';ctx.fillText(q.l,24,y+34);{const tv=q.fmt(state.vals[state.k][q.k]);for(const fs of [26,22,19]){ctx.font=fs+'px Arial';if(ctx.measureText(tv).width<=300||fs===19)break}ctx.fillText(tv,470,y+34);ctx.font='26px Arial'}button(790,y,90,56,'−',()=>step(q,-1));button(900,y,90,56,'+',()=>step(q,1));y+=76});
+ button(24,560,200,60,'Προηγούμενο',()=>setState(state.k-1));button(260,560,200,60,'Επόμενο',()=>setState(state.k+1));button(540,560,200,60,'Περιστροφή',()=>{yaw+=.4;anchor.rotation.y=yaw});tex.needsUpdate=true}
+function wrap(t,x,y,maxw){ctx.fillStyle='#1d2b3a';for(const fs of [26,23,20,18,16]){ctx.font=fs+'px Arial';if(ctx.measureText(t).width<=maxw||fs===16){ctx.fillText(t,x,y);break}}ctx.font='26px Arial'}
+function button(x,y,w,h,t,fn){ctx.fillStyle='#4F81BD';ctx.fillRect(x,y,w,h);ctx.fillStyle='#fff';ctx.font='bold 26px Arial';ctx.textAlign='center';ctx.fillText(t,x+w/2,y+h/2+9);ctx.textAlign='left';btns.push({x,y,w,h,fn})}
+function step(q,d){const v=state.vals[state.k];v[q.k]=Math.max(q.min,Math.min(q.max,Math.round((v[q.k]+d*q.step)/q.step)*q.step));rebuild()}
+function hit(uv){const x=uv.x*1024,y=(1-uv.y)*640;const b=btns.find(b=>x>=b.x&&x<=b.x+b.w&&y>=b.y&&y<=b.y+b.h);if(b)b.fn()}
+return{mesh,draw,hit}})();
+scene.add(vrPanel.mesh);vrPanel.mesh.position.set(0,1.4,-1);
+// ---------- WebXR ----------
+const arbtn=document.getElementById('arbtn'),msg=document.getElementById('msg');let hitTestSource=null,reticle=null,handheld=false,placed=false;
+reticle=new THREE.Mesh(new THREE.RingGeometry(.07,.09,32).rotateX(-Math.PI/2),new THREE.MeshBasicMaterial({color:0x2e9d3f}));reticle.matrixAutoUpdate=false;reticle.visible=false;scene.add(reticle);
+// Στα γυαλιά: οι καταστάσεις πραγματικού μεγέθους μπαίνουν στο δάπεδο, οι υπόλοιπες στο ύψος του τραπεζιού
+function placeXR(){if(handheld)return;anchor.rotation.y=0;if(S[state.k].real){anchor.scale.setScalar(1);anchor.position.set(0,0,S[state.k].xrz??-1.4)}else{anchor.scale.setScalar(1);anchor.position.set(-0.2,1.0,-1.0)}}
+const raycaster=new THREE.Raycaster(),ctrls=[0,1].map(i=>{const c=renderer.xr.getController(i);const ray=new THREE.Line(new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(),new THREE.Vector3(0,0,-1.5)]),new THREE.LineBasicMaterial({color:0x2f5fd0}));c.add(ray);c.addEventListener('select',()=>onSelect(c));scene.add(c);return c});
+function onSelect(c){if(handheld){if(reticle.visible){anchor.position.setFromMatrixPosition(reticle.matrix);placed=true}return}const m=new THREE.Matrix4().extractRotation(c.matrixWorld);raycaster.ray.origin.setFromMatrixPosition(c.matrixWorld);raycaster.ray.direction.set(0,0,-1).applyMatrix4(m);const h=raycaster.intersectObject(vrPanel.mesh);if(h.length&&h[0].uv)vrPanel.hit(h[0].uv)}
+// Α΄ και Β΄ Δημοτικού: AR μόνο σε tablet (τα γυαλιά έχουν όριο ηλικίας 10 ή 14 ετών)
+async function startXR(){let mode=null;if(navigator.xr){if(await navigator.xr.isSessionSupported('immersive-ar'))mode='immersive-ar'}
+ if(!mode){msg.textContent='Δεν υπάρχει υποστήριξη AR σε αυτή τη συσκευή (προβολή 3D στην οθόνη).';return}
+ const opt={optionalFeatures:['local-floor','hit-test','dom-overlay'],domOverlay:{root:document.body}};const session=await navigator.xr.requestSession(mode,opt);await renderer.xr.setSession(session);
+ handheld=!!session.domOverlayState&&session.domOverlayState.type==='screen';if(!handheld){await session.end();msg.textContent='Για την Α΄ και τη Β΄ Δημοτικού η σελίδα ανοίγει σε AR μόνο σε tablet.';return}document.getElementById('top').style.display=handheld?'block':'none';document.getElementById('panel').style.display=handheld?'block':'none';
+ if(handheld){const rs=await session.requestReferenceSpace('viewer');hitTestSource=await session.requestHitTestSource({space:rs});anchor.position.set(0,-10,0);anchor.rotation.y=0}
+ else{vrPanel.mesh.visible=true;vrPanel.mesh.position.set(.55,1.3,-0.9);vrPanel.mesh.rotation.y=-0.35;placeXR();vrPanel.draw()}
+ session.addEventListener('end',()=>{hitTestSource=null;reticle.visible=false;handheld=false;vrPanel.mesh.visible=false;document.getElementById('top').style.display='block';document.getElementById('panel').style.display='block';anchor.position.set(0,0,0);rebuild()})}
+arbtn.onclick=()=>startXR().catch(e=>{msg.textContent='Σφάλμα WebXR: '+e.message});
+if(navigator.xr){navigator.xr.isSessionSupported('immersive-ar').catch(()=>false).then(a=>{if(a)arbtn.style.display='block'})}
+renderer.setAnimationLoop((t,frame)=>{if(frame&&hitTestSource){const rs=renderer.xr.getReferenceSpace();const r=frame.getHitTestResults(hitTestSource);if(r.length){const p=r[0].getPose(rs);reticle.visible=true;reticle.matrix.fromArray(p.transform.matrix)}else reticle.visible=false}
+ if(!renderer.xr.isPresenting){camera.position.copy(target).addScaledVector(vdir,dist);camera.lookAt(target)}renderer.render(scene,camera)});
+// ---------- Εκκίνηση ----------
+const q=new URLSearchParams(location.search).get('k');state.k=Math.max(0,Math.min(S.length-1,parseInt(q??'0')||0));yaw=S[state.k].view.yaw;
+buildSliders();rebuild();placeBtns();
+window.__XR={S,state,setState,rebuild,info:(k,v)=>S[k].info(v),vrPanel};
+</script>
+</body></html>
